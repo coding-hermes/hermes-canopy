@@ -1,0 +1,98 @@
+{
+  "channel": "stable",
+  "artifacts": [
+    {
+      "version": "0.3.0",
+      "platform": {
+        "os": "darwin",
+        "arch": "amd64",
+        "mode": "embed"
+      },
+      "url": "https://github.com/coding-hermes/hermes-canopy/releases/download/v0.3.0/canopyd_darwin_amd64",
+      "sha256": "7697057520486266bbf3e223d90c166b5155ad82518eb08957ac17bf3471d5ec",
+      "signature": "/6SH7VVGbmssLkxWDynGNpgb8kQJJwE5XdlzirWeguNvGEJ2+0i90NtM8lMIrnyUqIOYK93GBOzRhlwKTrCmAA==",
+      "channel": "stable",
+      "published_at": "2026-11-29T17:51:07Z"
+    },
+    {
+      "version": "0.3.0",
+      "platform": {
+        "os": "darwin",
+        "arch": "arm64",
+        "mode": "embed"
+      },
+      "url": "https://github.com/coding-hermes/hermes-canopy/releases/download/v0.3.0/canopyd_darwin_arm64",
+      "sha256": "fffee425fefb4b55946940894a2479ce4675d305409191aefc391c80c0ec2168",
+      "signature": "gybVQUcgIvSk0/2o4iLHxFlyiJsQpnU664ZyFc6VN0cwODSgQQ3Rb9FalGKoW+ZCWR9m+IRQ8gBDjsRU7DaOCg==",
+      "channel": "stable",
+      "published_at": "2026-11-29T17:51:07Z"
+    },
+    {
+      "version": "0.3.0",
+      "platform": {
+        "os": "linux",
+        "arch": "amd64",
+        "mode": "embed"
+      },
+      "url": "https://github.com/coding-hermes/hermes-canopy/releases/download/v0.3.0/canopyd_linux_amd64",
+      "sha256": "da99d49583d979ac822f1ae4ee808996f19ecc448b0a9d9591296c84eaea9672",
+      "signature": "bUjxqbWVnkPdWo2HXilLdCpkEdphHXe4x6+VxgKU0hcluBQtikbk87uAcHIVOHBbo/NgjV1MXhNfE5a5QYM4CA==",
+      "channel": "stable",
+      "published_at": "2026-11-29T17:51:07Z"
+    },
+    {
+      "version": "0.3.0",
+      "platform": {
+        "os": "linux",
+        "arch": "amd64",
+        "mode": "installer"
+      },
+      "url": "https://github.com/coding-hermes/hermes-canopy/releases/download/v0.3.0/canopy-0.3.0-1.x86_64.rpm",
+      "sha256": "ea2c5709325400b368bde9ff2d2ca5d95970454770f9c69fd8ba0809e05f79c2",
+      "signature": "k0woBULpdDqsystw4BmljwolvP0afn6za3LT9+KMYVzZ+jKaVNYPf1ZyjVezMD1Bm4M9w6Pfz9/RZveD/7g6Aw==",
+      "channel": "stable",
+      "published_at": "2026-11-29T17:51:07Z"
+    },
+    {
+      "version": "0.3.0",
+      "platform": {
+        "os": "linux",
+        "arch": "amd64",
+        "mode": "installer"
+      },
+      "url": "https://github.com/coding-hermes/hermes-canopy/releases/download/v0.3.0/canopy_0.3.0_amd64.deb",
+      "sha256": "4eb28ea9c8d0deffcd2b88c0d24be31d4aab155ed3f5ca2ece9c3c0e9f39231a",
+      "signature": "3LustO547jJ+IxhlWM2bNDZsfaF4nLmp2ez8wMHplCGectDiU6cX/0ivG6GM3ezJDWJyDQlr9z3P25ZWxexXDg==",
+      "channel": "stable",
+      "published_at": "2026-11-29T17:51:07Z"
+    },
+    {
+      "version": "0.3.0",
+      "platform": {
+        "os": "linux",
+        "arch": "arm64",
+        "mode": "embed"
+      },
+      "url": "https://github.com/coding-hermes/hermes-canopy/releases/download/v0.3.0/canopyd_linux_arm64",
+      "sha256": "a4b912227cec8eac94be8d6833d57a9d8c7e6fdf23ec0ea37879e29b44bf534f",
+      "signature": "tKbhI/bGKEVWbb7p2kRBmKyzkNFWkO+y7eb559vN8A/qaxulhAllMzVvTvaSjbi7QOovxn2UBPyYx/T/PLRNAQ==",
+      "channel": "stable",
+      "published_at": "2026-11-29T17:51:07Z"
+    },
+    {
+      "version": "0.3.0",
+      "platform": {
+        "os": "windows",
+        "arch": "amd64",
+        "mode": "embed"
+      },
+      "url": "https://github.com/coding-hermes/hermes-canopy/releases/download/v0.3.0/canopyd_windows_amd64.exe",
+      "sha256": "0993d3b10d33f291c23c56c9cf11e34e20d8bc0e1887a52510dc521a2ff1fc3f",
+      "signature": "ptX4RFUWWO2dvIsFk0VpXHLEkG9qInDd518HddAkHIdaDJLK2SyC8WB4y24FXrSPLsMjQRT+6aQ9P706vMiBDg==",
+      "channel": "stable",
+      "published_at": "2026-11-29T17:51:07Z"
+    }
+  ],
+  "generated_at": "2026-11-29T17:51:07Z",
+  "manifest_signature": "VaHF3MPySc7TErPG6cRD+cC9OpSatm0dHyHANELeDzqpLGE7/qq6oTe8DX37ruOpAJDSUrhQ9GNqO5MEZYJTBg=="
+}
