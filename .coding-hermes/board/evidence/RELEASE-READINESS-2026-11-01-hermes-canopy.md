@@ -4,22 +4,24 @@ Target
 - Repository: coding-hermes/hermes-canopy
 - Canonical remote: git@github.com:coding-hermes/hermes-canopy.git
 - Default branch: master
-- Candidate SHA: edebec762f9959fb641d98a80a95aba35f2dd950 (supersession chain: e26777ca → 40b687d1f99ea3979247f5d79d43798ef00793b8 on 2026-11-21 → edebec762f9959fb641d98a80a95aba35f2dd950 on 2026-11-26; each pass's readings live in its delta section below)
+- Candidate SHA: 1853a57359f42c454ccac791cc1072aed7874f01 (supersession chain: e26777ca → 40b687d1f99ea3979247f5d79d43798ef00793b8 on 2026-11-21 → edebec762f9959fb641d98a80a95aba35f2dd950 on 2026-11-26 → 1853a57359f42c454ccac791cc1072aed7874f01 on 2026-11-29; each pass's readings live in its delta section below)
 - git ls-remote, GitHub branch API, and origin/master agree on this SHA.
-- Existing release tag: v0.2.0, remote peeled commit 65663f2c9551528f6fa2d32bc849da0bc6c1ff15.
-- Release range: v0.2.0..edebec762f9959fb641d98a80a95aba35f2dd950, 293 non-merge commits (2026-11-26 fire; was 157 at the 2026-11-01 fire).
+- Existing release tag: v0.2.0, remote peeled commit 65663f2c9551528f6fa2d32bc849da0bc6c1ff15 (unchanged at ls-remote 8a5fbaa8 — tag not moved).
+- Release range: v0.2.0..1853a57359f42c454ccac791cc1072aed7874f01, 317 non-merge commits (2026-11-29 fire; was 293 at the 2026-11-26 fire, 157 at the 2026-11-01 fire).
 
-Commit census
-- feat: 4
-- fix: 20
+Commit census (2026-11-29 fire at 1853a573; earlier fires' counts live in their delta sections)
+- feat: 11
+- fix: 30
 - perf: 0
-- chore: 5
-- docs: 15
-- test: 1
+- chore: 34
+- docs: 24
+- test: 3
+- ci: 1
 - refactor: 0
-- other: 112
-- breaking footer: none found
-- breaking subject marker: none found
+- other: 214
+- breaking footer: none found (grep rc=1, empty)
+- breaking subject marker: none found (grep rc=1, empty)
+- Sum check: 103 conventional + 214 bookkeeping/repo-custom = 317 total non-merge.
 - Proposed semver: v0.3.0 (minor), not authorized for tagging.
 
 CI
@@ -283,5 +285,70 @@ duplicate work the owner already holds. Unblock path: set RELEASE_SIGNING_KEY (o
 step explicitly), obtain owner authorization naming the version and baseline SHA, then cut via the
 tag push described in docs/releases/README.md — the tag push IS the publication action; do not run
 gh release create beside it.
+
+---
+
+## Sweep 2026-11-29 (tick hermes-canopy-releng-2026-11-29-15-28-21)
+
+Candidate superseded to 1853a57359f42c454ccac791cc1072aed7874f01 = local HEAD = origin/master
+(fetched with --no-tags; a fetch of refs/heads/main is refused remotely — the default branch is
+master). Re-measure, not carry: the tip advanced past edebec76 with a real product-path delta.
+
+Product delta edebec76..1853a573: exactly 2 Go paths — internal/transport/webrtc_production.go and
+internal/transport/webrtc_production_test.go — the REVIEW-CANOPY-005 pion determinism fix (product
+commit 313c21a3031f1280d2556895390a19d8483b30cf, merged 2026-11-26 after the edebec76 candidate was
+bound). All other changed paths (35 total) are board/evidence/bookkeeping (.coding-hermes,
+.gitignore, .gitreins/tasks.yaml).
+
+Census: see the refreshed header block — 317 non-merge, feat 11 / fix 30 / docs 24 / chore 34 /
+test 3 / ci 1 / perf 0 / other 214, zero breaking markers (both structural checks rc=1 empty).
+Proposed bump v0.3.0 minor, NOT authorized.
+
+CI at the exact candidate SHA: run 46238351020, check-run 141269321779, job build
+(ubuntu-latest, 1.25) completed success. One annotation, warning-level: Node.js 20 actions
+deprecation (checkout@v4, setup-go@v5, setup-node@v4, golangci-lint-action@v7 forced to Node 24) —
+toolchain notice, no gate change. Every Build run 11-26..11-29 succeeded (45850566420 through
+46238351020), so board/evidence carriers are not path-filtered out.
+
+GitReins: .gitreins/history/2026-11-26/{26dcafb7,626d8a64,8b3c36a1}/verdict.json all carry
+commit=313c21a3031f1280d2556895390a19d8483b30cf. 26dcafb7 passed=true tier2_skipped=false (verdict
+id aea6ce9e, tier1+tier2 COMPLETE/PASS per the REVIEW-CANOPY-005 closeout); 626d8a64 passed=true;
+8b3c36a1 passed=false = the documented z.ai-429 provider death ("NOT merits" per the row's
+foreman_note), superseded by same-commit PASS. grep -rl 1853a573 .gitreins/history → no matches
+(rc=1): no verdict names the tip. Binding: 313c21a3 is an ancestor of 1853a573 and
+git diff --name-only 313c21a3..1853a573 returns only bookkeeping paths (zero Go) — the tier1+tier2
+PASS carries to the tip as BOUND-VIA-ANCESTOR. CI remains the release authority.
+
+Deployed: systemd user unit canopy-canopyd active, MainPID 1822594, /proc/1822594/exe →
+/home/kara/bin/canopyd, started 2026-11-28 06:00:40 -05, NRestarts 0. Live /healthz: version
+v0.2.0-333-g6598d8e7, commit 6598d8e7, build_time 2026-11-28T11:00:01Z, status ok,
+schema_version 49 = embedded_migrations 49, db up. Version string is clean (no -dirty). Go-path
+delta 6598d8e7..1853a573 is empty → deployment candidate-equivalent on shipped behaviour
+(redeployed 11-28; supersedes the 11-26 pid 433553 reading).
+
+Gate arms at 1853a573: arm 1 PASS (git status --porcelain empty at sweep time); arm 2 PASS
+re-verified (grep -cE '^## \[v?0\.3\.0\]' CHANGELOG.md = 1); arm 4 PASS (exact-head run
+46238351020 success); arm 6 PASS-equivalent (deployed binary candidate-aligned on Go paths, clean
+version string); arm 3 FAIL (gh secret list rc=0 prints nothing — RELEASE_SIGNING_KEY still
+absent, INT-CI-005 premise re-verified live 2026-11-29); arm 5 FAIL (gh release list shows only
+v0.1.0 — v0.2.0 still has no Release object).
+
+Known-issue inventory for future v0.3.0 notes (all own open rows): QA-HERMES-CANOPY-43-R2 (filed
+2026-11-29 from battery hermes-canopy-qa-2026-11-29-04-27-34 at 2409a1b8: full suite segfaults
+under ulimit -v 3145728KB on a clean JIT agent — internal/card/duckdb, internal/handler,
+internal/transport; uncapped suite green; hosted CI unaffected), QA-HERMES-CANOPY-063 (P2:
+production compose image builds canopyd without -tags embedui → API-only stack, root GET 404),
+QA-HERMES-CANOPY-062 (P3 harness: node bootstrap dies on a /tmp write error misreported as
+offline), CAN-OPS-006 (P3 deferred attribution, review 2026-12-12). Dogfood: PROMISING-BUT-ROUGH
+carried (run 17, 2026-10-20) + DF-HERMES-CANOPY-101 ci-pass canary FAIL (2026-11-20); no new
+dogfood evidence since the 11-26 fire.
+
+Decision: NO-GO / NO-CUT carried, candidate rebound to 1853a573. No tag created, no tag moved, no
+Release published, no worker dispatched (WAVE_BUDGET 2 unused — no worker-executable gap exists:
+the signing credential, the cut authorization and the v0.2.0 Release reconcile are owner
+decisions, and every finding already owns an open row, so no RELEASE-* row was filed). Unblock
+path unchanged: set RELEASE_SIGNING_KEY (INT-CI-005), obtain owner authorization naming the
+version and baseline SHA, then cut via the tag push per docs/releases/README.md — the tag push IS
+the publication action; do not run gh release create beside it.
 
 
