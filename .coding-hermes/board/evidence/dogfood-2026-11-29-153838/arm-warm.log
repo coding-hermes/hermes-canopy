@@ -1,0 +1,12 @@
+{"level":"info","version":"dev","http_addr":"127.0.0.1:18121","db_host":"127.0.0.1","message":"canopyd starting"}
+{"level":"info","http_addr":"127.0.0.1:18121","message":"embedded web UI enabled: serving the built SPA on the API port"}
+{"level":"info","user_id":"00000000-0000-0000-0000-000000000001","message":"dev JWT user already present"}
+{"level":"info","workspace_id":"00000000-0000-0000-0000-000000000010","profile_name":"dev-hermes","message":"dev workspace + profile already present"}
+{"level":"info","file_root":"/home/kara/.hermes/cache/scratch/df29/files","message":"file viewer storage ready"}
+{"level":"info","addr":"127.0.0.1:18121","message":"HTTP server listening"}
+2026/11/29 11:02:13 [karaHermes-mde-7840hs/OIEHiKn6os-000001] "GET http://127.0.0.1:18121/health HTTP/1.1" from 127.0.0.1:44048 - 200 268B in 540.571µs
+2026/11/29 11:02:13 [karaHermes-mde-7840hs/OIEHiKn6os-000002] "GET http://127.0.0.1:18121/ HTTP/1.1" from 127.0.0.1:44054 - 200 941B in 15.829µs
+2026/11/29 11:02:13 [karaHermes-mde-7840hs/OIEHiKn6os-000003] "GET http://127.0.0.1:18121/health HTTP/1.1" from 127.0.0.1:44068 - 200 268B in 554.186µs
+2026/11/29 11:02:13 [karaHermes-mde-7840hs/OIEHiKn6os-000004] "GET http://127.0.0.1:18121/health HTTP/1.1" from 127.0.0.1:44078 - 200 268B in 1.525094ms
+{"level":"info","signal":"terminated","message":"shutting down"}
+{"level":"info","message":"canopyd stopped"}

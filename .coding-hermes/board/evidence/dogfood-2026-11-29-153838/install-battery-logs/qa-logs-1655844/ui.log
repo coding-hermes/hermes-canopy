@@ -1,0 +1,11 @@
+
+> frontend@0.0.0 dev
+> vite --port 3111
+
+
+  VITE v8.1.5  ready in 457 ms
+
+  ➜  Local:   http://localhost:3111/
+  ➜  Network: http://78.46.173.180:3111/
+  ➜  Network: http://172.17.0.1:3111/
+  ➜  Network: http://100.115.67.116:3111/

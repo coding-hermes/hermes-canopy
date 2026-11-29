@@ -1,0 +1,21 @@
+# Perf samples — desktop shell (FTR-06 Phase 5), 2026-11-29
+# HEAD fb49d27b, 16 cores (Ryzen 7 7840HS), loadavg 8.14 11.60 10.96 at measurement
+# go1.26.5, wails3 v3.0.0-beta.34, CGO_ENABLED=0 for the server-mode cell
+# Warm = Go build cache warm, DB migrated. Cold = brand-new scratch DB (49 migrations).
+
+make validate-wails-desktop            wall 0.04 s   rc=0   (python3 source-level contract)
+make test-wails-desktop-contract       wall 4.29 s   user 14.74 s  sys 2.70 s  maxrss 235852 KB  rc=0
+make build-wails                       wall 0.06 s   rc=2   fail-loud at prereq check (expected; GTK4 SDKs absent)
+server-mode shell build (go build)     wall 0.50 s   (warm cache; 15,308,515-byte binary)
+apt-get -s install (3 SDK packages)    resolves on Ubuntu 26.04/resolute (dry run, no install)
+
+shell -> supervised child /health 200  warm DB   131 ms
+shell -> supervised child /health 200  fresh DB  3485 ms   (49 migrations)
+child GET / (embedui canopyd)          200 text/html, 941 bytes, 14.8-15.8 us server time
+child GET / (API-only canopyd)         404, 65-byte JSON envelope (ROUTE_NOT_FOUND path)
+Wails server-mode root                 200 (server holds the port; app assets are empty by design)
+SIGTERM shell -> child port closed     2/2 arms (warm + cold; sockets 18121/18122 gone)
+
+VERDICT: nothing user-feelable. A desktop launch costs ~0.13 s warm and ~3.5 s on a
+first-run database — below any perceptible threshold, and the build/test cells are
+seconds. No PERF row filed.

@@ -1,0 +1,1 @@
+canopy-desktop: wailsbridge: resolve canopyd: exec: "canopyd": executable file not found in $PATH (install canopyd on PATH or pass -canopyd)

@@ -8,7 +8,7 @@ description: >-
   GAP-071, casing split, docs drift). Load this before touching the stack.
   Written from the 2026-08-17, 08-27, 09-10, 09-14, 09-16, 09-20, 09-21,
   09-22, 09-23, 09-24, 10-20, 10-23 and 11-20 deep dogfood runs.
-version: 2.10.0
+version: 2.11.0
 category: software-development
 ---
 
@@ -144,11 +144,65 @@ also omits topics (DF-54).
 | MCP | `POST /api/v1/mcp` JSON-RPC 2.0 | `tools/list` → list_trees, get_tree, create_node, list_topics, get_graph_stats, list_approvals, list_cards — **see the MCP section below before wiring a real client** |
 | Gateway | `GET /api/v1/gateway/status` etc. | canopyd proxies the live Hermes gateway; key held server-side |
 
-## Native-packaging boundary (verified 2026-10-26)
+## Desktop shell — Wails v3, Mode B (verified 2026-11-29, HEAD fb49d27b, run 20)
 
-The embedded single-binary path remains the working local desktop-like fallback: `make build-ui` followed by `./bin/canopyd serve` serves the PWA and API from one process. In a clean detached worktree at HEAD 85f5e250, the build completed in 10.202s wall after installing frontend dependencies; an isolated scratch server returned `/health` 200 and `/` the embedded 688-byte shell. A real browser authenticated with the documented development JWT, opened `/trees`, and created a tree with a root message; the UI showed 1 conversation tree, 1 node, and 1 member.
+The Phase 5 scaffold is now IN the tree (landed `7bc72a06`, 2026-11-23):
+`cmd/canopy-desktop/` (nested Go module, `go 1.26.0`, `replace ../..`),
+`wails.json`, `internal/wailsbridge/` (backend supervisor + signed release-feed
+adapter + `DesktopService` IPC), generated `frontend/wailsjs/` bindings,
+`scripts/validate-wails-desktop.py`, and the `validate-wails-desktop` /
+`test-wails-desktop-contract` / `build-wails` Make targets. Read
+`docs/DESKTOP-WAILS.md` first; it is honest about what is host-gated.
 
-FTR-06 Phase 5 is not shipped at this HEAD. Do not claim `wails dev`, `wails build`, Wails IPC, signed DMG/MSI artifacts, or Wails updater behavior. The spec's Phase 5 requirements are still unverified: `cmd/canopy-desktop/`, `wails.json`, `build-wails`, native CI, and Wails use of the shared `latest.json`. The fresh bunker battery was partial: agent 82225e36 on bunker-mvp reached the install cells but fresh-install hit `no space left on device`, Node/npm was unavailable, and later safety/verification cells were skipped or unverified. This is not a product install PASS.
+What was measured on a 16-core Ryzen host (go1.26.5, `wails3 v3.0.0-beta.34`,
+NO GTK4/WebKitGTK SDKs):
+
+- `make validate-wails-desktop` → OK in 0.04 s.
+- `make test-wails-desktop-contract` → ok, 4.29 s wall (compile included).
+- `make build-wails` → rc=2 with the intended fail-loud prerequisite message
+  (Linux needs `pkg-config gtk4 webkitgtk-6.0`); the documented
+  `sudo apt install libgtk-4-dev libwebkitgtk-6.0-dev libsoup-3.0-dev` resolves
+  on Ubuntu 26.04.
+- The server-mode shell (`CGO_ENABLED=0 go build -tags server,production`) is a
+  REAL supervisor: it resolves canopyd, starts `canopyd serve` on a loopback
+  port, health-polls it, and points the window URL at the child
+  (`cmd/canopy-desktop/main.go:167`). Child ready = 131 ms warm, 3.5 s on a
+  brand-new DB (49 migrations); SIGTERM stops the child cleanly.
+- With an `-tags embedui` canopyd the window URL serves the SPA (200
+  text/html, 941 B). With the repo's shipped `bin/canopyd` (`make build`,
+  API-only) it is a 404 — see pitfalls.
+
+Pitfalls (rows filed, all three measured not guessed):
+
+- **DF-102 (P1):** `docs/DESKTOP-WAILS.md` provisioning never builds canopyd
+  with `-tags embedui`, so the documented Mode B path opens a window on a 404.
+  The shell does not preflight the child's `/`. Fix your run: `make build-ui`
+  first, then build the shell, then pass `-canopyd bin/canopyd`.
+- **DF-103 (P2):** the `-canopyd` flag help says "next to this binary, then
+  PATH" but `ResolveBackendBinary` (internal/wailsbridge/backend.go:243) is
+  PATH-only. Launching `bin/canopy-desktop` with the sibling `bin/canopyd`
+  present still fails `exec: "canopyd": executable file not found in $PATH`
+  unless the dir is on PATH or you pass `-canopyd`.
+- **DF-104 (P3):** the documented build injects no ldflags —
+  `canopy-desktop -version` prints `dev (commit , built )`, and that same
+  string is the Wails updater's `CurrentVersion`.
+
+Working recipe for a Linux host without the WebView SDKs (what actually ran
+here; the native window itself still needs the SDKs and is NOT verified):
+
+```bash
+make build-ui                                   # bin/canopyd WITH the SPA
+cd cmd/canopy-desktop
+CGO_ENABLED=0 go build -tags server,production -o ../../bin/canopy-desktop .
+cd ../..
+DB_HOST=127.0.0.1 DB_PORT=5437 DB_USER=canopy DB_PASSWORD=canopy DB_NAME=<scratch> \
+  ./bin/canopy-desktop -canopyd "$PWD/bin/canopyd" -addr 127.0.0.1:18111
+```
+
+Server mode starts a Wails HTTP server (default :8080, `WAILS_SERVER_PORT`
+overrides) whose assets are empty by design — the app content is the child's
+SPA on `-addr`. Native `.dmg`/`.msi` packaging, code signing, and the updater
+restart-swap remain host-gated per the doc.
 
 ## Embedded single-binary SPA (verified 2026-10-20, HEAD 7eecdfac, run 17)
 

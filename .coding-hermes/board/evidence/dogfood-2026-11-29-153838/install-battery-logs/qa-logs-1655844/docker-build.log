@@ -1,0 +1,208 @@
+DOCKER_HOST=unix:///run/bunker/12414c35/docker.sock
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  49.69MB
+Step 1/23 : FROM node:22-alpine AS frontend-builder
+22-alpine: Pulling from library/node
+177fffbd7f51: Pulling fs layer
+87aaee1f6667: Pulling fs layer
+e868d1035e50: Pulling fs layer
+881fc932939e: Pulling fs layer
+177fffbd7f51: Download complete
+881fc932939e: Download complete
+e868d1035e50: Download complete
+bf6e4951a281: Download complete
+87aaee1f6667: Download complete
+468bdce65ff1: Download complete
+881fc932939e: Pull complete
+177fffbd7f51: Pull complete
+e868d1035e50: Pull complete
+87aaee1f6667: Pull complete
+Digest: sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+Status: Downloaded newer image for node:22-alpine
+ ---> 1314fb30ec37
+Step 2/23 : WORKDIR /src/frontend
+ ---> Running in 3c6738175829
+ ---> Removed intermediate container 3c6738175829
+ ---> e9a107487ca3
+Step 3/23 : COPY frontend/package.json frontend/package-lock.json* ./
+ ---> e2212553ec26
+Step 4/23 : RUN npm ci
+ ---> Running in 16d0f0b9988f
+
+added 166 packages, and audited 167 packages in 8s
+
+40 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (2 moderate, 4 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+[91mnpm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[0m ---> Removed intermediate container 16d0f0b9988f
+ ---> 5e553b82c55e
+Step 5/23 : COPY frontend/ .
+ ---> c4c70f250ea9
+Step 6/23 : RUN npm run build
+ ---> Running in d228d1792fde
+
+> frontend@0.0.0 build
+> tsc -b && vite build && vite build --config vite.sw.config.ts
+
+vite v8.1.5 building client environment for production...
+[2Ktransforming...✓ 2158 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               0.94 kB │ gzip:  0.44 kB
+dist/assets/graph-vendor-DLioOiRN.css        15.41 kB │ gzip:  2.56 kB
+dist/assets/index-Dx5dPJSh.css               78.55 kB │ gzip: 13.01 kB
+dist/assets/nodeShortId--0svLeGL.js           0.53 kB │ gzip:  0.33 kB
+dist/assets/rolldown-runtime-Bh1tDfsg.js      0.56 kB │ gzip:  0.36 kB
+dist/assets/useGatewayRuns-VDuUbFh1.js        5.62 kB │ gzip:  2.31 kB
+dist/assets/AgentsPage-BKqtp11b.js            9.81 kB │ gzip:  2.75 kB
+dist/assets/WorkspacePage-C-iVeX43.js        10.05 kB │ gzip:  3.22 kB
+dist/assets/PeersPage-CZcjXWhL.js            10.29 kB │ gzip:  3.10 kB
+dist/assets/TopicsPage-CeyY5a2A.js           14.57 kB │ gzip:  3.97 kB
+dist/assets/DashboardPage-Btua4CkG.js        14.99 kB │ gzip:  4.14 kB
+dist/assets/ReviewPage-Dm1DPoWx.js           17.20 kB │ gzip:  4.74 kB
+dist/assets/topicProposalStore-BLjN-Rss.js   19.71 kB │ gzip:  7.55 kB
+dist/assets/TreesPage-BRVkXsR8.js            22.70 kB │ gzip:  6.30 kB
+dist/assets/ApprovalPanel-B7aaWk7R.js        22.82 kB │ gzip:  5.80 kB
+dist/assets/icons-vendor-CevAJzF7.js         22.86 kB │ gzip:  7.70 kB
+dist/assets/CardsPage-CNs3Ldun.js            29.98 kB │ gzip:  7.88 kB
+dist/assets/NodesPage-Buh2kFum.js            53.07 kB │ gzip: 13.22 kB
+dist/assets/types-D10y6-wH.js                56.47 kB │ gzip: 12.91 kB
+dist/assets/index-BmBcA-xN.js               135.40 kB │ gzip: 40.05 kB
+dist/assets/TreeView-BFjU8ZuC.js            144.78 kB │ gzip: 40.95 kB
+dist/assets/react-vendor-lt9syuCT.js        189.64 kB │ gzip: 59.65 kB
+dist/assets/graph-vendor-BU_S_m31.js        262.31 kB │ gzip: 83.01 kB
+
+✓ built in 1.11s
+vite v8.1.5 building client environment for production...
+[2Ktransforming...✓ 3 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/sw.js  6.13 kB │ gzip: 2.25 kB
+
+✓ built in 32ms
+ ---> Removed intermediate container d228d1792fde
+ ---> f95fc3457961
+Step 7/23 : FROM golang:1.25-alpine AS go-builder
+1.25-alpine: Pulling from library/golang
+4f4fb700ef54: Pulling fs layer
+91ca672d117c: Pulling fs layer
+fbbf4aee6bbb: Pulling fs layer
+2129e38f8eb9: Pulling fs layer
+55afa1ecc21d: Pulling fs layer
+fbbf4aee6bbb: Download complete
+55afa1ecc21d: Download complete
+4f4fb700ef54: Download complete
+91ca672d117c: Download complete
+55afa1ecc21d: Pull complete
+311687a911db: Download complete
+3c3f89a6cbd8: Download complete
+2129e38f8eb9: Download complete
+fbbf4aee6bbb: Pull complete
+4f4fb700ef54: Pull complete
+91ca672d117c: Pull complete
+2129e38f8eb9: Pull complete
+Digest: sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+Status: Downloaded newer image for golang:1.25-alpine
+ ---> 1ae0735f00da
+Step 8/23 : RUN apk add --no-cache git ca-certificates tzdata
+ ---> Running in ac89463939e8
+( 1/13) Installing brotli-libs (1.2.1-r0)
+( 2/13) Installing c-ares (1.34.9-r0)
+( 3/13) Installing libunistring (1.4.2-r0)
+( 4/13) Installing libidn2 (2.3.8-r0)
+( 5/13) Installing nghttp2-libs (1.70.0-r0)
+( 6/13) Installing libpsl (0.21.5-r3)
+( 7/13) Installing zstd-libs (1.6.0-r1)
+( 8/13) Installing libcurl (8.23.0-r0)
+( 9/13) Installing libexpat (2.11.0-r0)
+(10/13) Installing pcre2 (10.49-r0)
+(11/13) Installing git (2.54.1-r0)
+(12/13) Installing git-init-template (2.54.1-r0)
+(13/13) Installing tzdata (2026f-r0)
+Executing busybox-1.37.0-r31.trigger
+OK: 21.0 MiB in 30 packages
+ ---> Removed intermediate container ac89463939e8
+ ---> 4584ea5cc36a
+Step 9/23 : WORKDIR /src
+ ---> Running in 2cb66071eca1
+ ---> Removed intermediate container 2cb66071eca1
+ ---> 495d50fb1c30
+Step 10/23 : COPY go.mod go.sum ./
+ ---> 88fb8a9caf76
+Step 11/23 : RUN go mod download
+ ---> Running in 8dc8b02f1f97
+ ---> Removed intermediate container 8dc8b02f1f97
+ ---> c4da66f2c0f0
+Step 12/23 : COPY . .
+ ---> bff7e48b558d
+Step 13/23 : COPY --from=frontend-builder /src/frontend/dist ./frontend/dist
+ ---> c985df106c45
+Step 14/23 : ARG CANOPY_VERSION=dev
+ ---> Running in e8b465cf915e
+ ---> Removed intermediate container e8b465cf915e
+ ---> 797c52dbd61c
+Step 15/23 : ARG CANOPY_COMMIT=unknown
+ ---> Running in b6b372eea9ad
+ ---> Removed intermediate container b6b372eea9ad
+ ---> c9feb8c2181a
+Step 16/23 : ARG CANOPY_BUILD_TIME=unknown
+ ---> Running in 0fba5c328c9d
+ ---> Removed intermediate container 0fba5c328c9d
+ ---> 4e9e97a4500a
+Step 17/23 : RUN CGO_ENABLED=0 go build     -ldflags="-X main.version=${CANOPY_VERSION} -X main.commit=${CANOPY_COMMIT} -X main.buildTime=${CANOPY_BUILD_TIME}"     -o /build/canopyd ./cmd/canopyd
+ ---> Running in 2033679e3feb
+ ---> Removed intermediate container 2033679e3feb
+ ---> 5de9a9827f3e
+Step 18/23 : FROM alpine:3.21
+3.21: Pulling from library/alpine
+871d48e9bf6b: Pulling fs layer
+871d48e9bf6b: Download complete
+3544a6103257: Download complete
+871d48e9bf6b: Pull complete
+55971c3da804: Download complete
+Digest: sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+Status: Downloaded newer image for alpine:3.21
+ ---> bc21487101ae
+Step 19/23 : RUN apk add --no-cache ca-certificates tzdata
+ ---> Running in f197658e69fb
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/APKINDEX.tar.gz
+(1/2) Installing ca-certificates (20261020-r0)
+(2/2) Installing tzdata (2026f-r0)
+Executing busybox-1.37.0-r14.trigger
+Executing ca-certificates-20261020-r0.trigger
+OK: 8 MiB in 17 packages
+ ---> Removed intermediate container f197658e69fb
+ ---> 06917fcee363
+Step 20/23 : COPY --from=go-builder /build/canopyd /usr/local/bin/canopyd
+ ---> 28ae249ed82f
+Step 21/23 : EXPOSE 8080
+ ---> Running in 91ea130b2425
+ ---> Removed intermediate container 91ea130b2425
+ ---> 44e88e27be42
+Step 22/23 : ENTRYPOINT ["canopyd"]
+ ---> Running in 31b901e5550f
+ ---> Removed intermediate container 31b901e5550f
+ ---> a226aed1aa39
+Step 23/23 : CMD ["serve"]
+ ---> Running in 203cbd67e537
+ ---> Removed intermediate container 203cbd67e537
+ ---> 328c965fa46f
+Successfully built 328c965fa46f

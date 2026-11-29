@@ -1,0 +1,42 @@
+PARENT_CAP=unlimited
+SUBSHELL_CAP=3145728
+CAP_EFFECTIVE=3145728 CAP_REQUESTED=3145728
+?   	github.com/coding-hermes/hermes-canopy	[no test files]
+ok  	github.com/coding-hermes/hermes-canopy/cmd/canopyd	0.709s
+?   	github.com/coding-hermes/hermes-canopy/cmd/release-tool	[no test files]
+ok  	github.com/coding-hermes/hermes-canopy/internal/calendar	0.103s
+ok  	github.com/coding-hermes/hermes-canopy/internal/card	1.094s
+ok  	github.com/coding-hermes/hermes-canopy/internal/card/duckdb	0.297s
+ok  	github.com/coding-hermes/hermes-canopy/internal/card/iteration	0.338s
+ok  	github.com/coding-hermes/hermes-canopy/internal/cardexport	0.584s
+ok  	github.com/coding-hermes/hermes-canopy/internal/collaboration	0.003s
+ok  	github.com/coding-hermes/hermes-canopy/internal/config	0.009s
+ok  	github.com/coding-hermes/hermes-canopy/internal/context	0.107s
+ok  	github.com/coding-hermes/hermes-canopy/internal/ctxaccuracy	0.009s
+ok  	github.com/coding-hermes/hermes-canopy/internal/db	0.009s
+ok  	github.com/coding-hermes/hermes-canopy/internal/db/sqlite	1.343s
+ok  	github.com/coding-hermes/hermes-canopy/internal/deploycheck	0.009s
+ok  	github.com/coding-hermes/hermes-canopy/internal/dist	0.050s
+ok  	github.com/coding-hermes/hermes-canopy/internal/federation	0.013s
+ok  	github.com/coding-hermes/hermes-canopy/internal/fileviewer	0.009s
+ok  	github.com/coding-hermes/hermes-canopy/internal/gateway	0.956s
+ok  	github.com/coding-hermes/hermes-canopy/internal/handler	6.779s
+ok  	github.com/coding-hermes/hermes-canopy/internal/hermes	1.307s
+ok  	github.com/coding-hermes/hermes-canopy/internal/mls	0.007s
+ok  	github.com/coding-hermes/hermes-canopy/internal/plugin	0.014s
+ok  	github.com/coding-hermes/hermes-canopy/internal/reference	0.004s
+ok  	github.com/coding-hermes/hermes-canopy/internal/relay	2.217s
+ok  	github.com/coding-hermes/hermes-canopy/internal/retrieval	0.007s
+ok  	github.com/coding-hermes/hermes-canopy/internal/search	0.004s
+ok  	github.com/coding-hermes/hermes-canopy/internal/server	3.736s
+ok  	github.com/coding-hermes/hermes-canopy/internal/service	0.013s
+ok  	github.com/coding-hermes/hermes-canopy/internal/session	0.903s
+ok  	github.com/coding-hermes/hermes-canopy/internal/sse	6.863s
+ok  	github.com/coding-hermes/hermes-canopy/internal/sync	0.005s
+ok  	github.com/coding-hermes/hermes-canopy/internal/telemetry	0.158s
+ok  	github.com/coding-hermes/hermes-canopy/internal/testutil	0.005s
+ok  	github.com/coding-hermes/hermes-canopy/internal/transport	0.931s
+ok  	github.com/coding-hermes/hermes-canopy/internal/updater	0.014s
+ok  	github.com/coding-hermes/hermes-canopy/internal/wailsbridge	0.934s
+ok  	github.com/coding-hermes/hermes-canopy/internal/webui	0.008s
+ok  	github.com/coding-hermes/hermes-canopy/migrations	0.035s

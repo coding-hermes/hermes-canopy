@@ -1,0 +1,3 @@
+[90m4:21PM[0m [32mINF[0m [1mcanopyd starting[0m [36mdb_host=[0mlocalhost [36mhttp_addr=[0m:8080 [36mversion=[0mdev
+[90m4:21PM[0m [32mINF[0m [1mweb UI not embedded — API only (build with `make build-ui` for one binary serving UI + API)[0m
+PostgreSQL required/unreachable — see docs/INTEGRATION.md §2 (docker compose up -d postgres) or set CANOPY_DB_URL
