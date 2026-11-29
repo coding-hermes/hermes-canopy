@@ -4,13 +4,15 @@
 
 _Nothing yet._
 
-## [v0.3.0] - 2026-11-22 (prep — no tag cut yet)
+## [v0.3.0] - 2026-11-29
 
-Range: `v0.2.0`..`d3113afe` — 249 non-merge commits (11 `feat`, 29 `fix`,
+Range: `v0.2.0`..`eef91bef` — 322 non-merge commits (11 `feat`, 29 `fix`,
 23 `docs`, 23 `chore`, 3 `test`, 1 `ci`, plus 6 non-conventional product
 commits, with the remaining 153 board, releng, foreman, QA, dogfood and
 gitreins bookkeeping commits summarized here rather than listed). No
 `BREAKING CHANGE` footer and no `!` type token in the range; semver minor.
+First release published with a signed manifest (Ed25519, pinned at
+`internal/updater/release_public_key.txt`).
 
 ### Added
 
