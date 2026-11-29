@@ -1,0 +1,818 @@
+QA-6 hygiene: removed stale agent-workspace venv (/home/bunker-4c6fb29f/qa-hermes-canopy/.venv) before act replay
+time="2026-11-29T05:45:30+01:00" level=info msg="Using docker host 'unix:///run/bunker/4c6fb29f/docker.sock', and daemon socket 'unix:///run/bunker/4c6fb29f/docker.sock'"
+[Build/build] ⭐ Run Set up job
+[Build/build] 🚀  Start image=catthehacker/ubuntu:act-latest
+[Build/build]   🐳  docker pull image=postgres:16-alpine platform= username= forcePull=true
+[Build/build]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+[Build/build] Cleaning up services for job build
+[Build/build] Cleaning up network for job build, and network name is: act-Build-build-75c1633f7e6841be275e2c4040eaa0dd33d71ab392b6b6b2483256e051756329-build-network
+[Build/build]   🐳  docker pull image=postgres:16-alpine platform= username= forcePull=false
+[Build/build]   🐳  docker create image=postgres:16-alpine platform= entrypoint=[] cmd=[] network="act-Build-build-75c1633f7e6841be275e2c4040eaa0dd33d71ab392b6b6b2483256e051756329-build-network"
+[Build/build]   🐳  docker run image=postgres:16-alpine platform= entrypoint=[] cmd=[] network="act-Build-build-75c1633f7e6841be275e2c4040eaa0dd33d71ab392b6b6b2483256e051756329-build-network"
+[Build/build]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[Build/build]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[Build/build] container health of 496e87659669b810eb335984c12a21dd11fbc750d3b9145c250e16547b8ebdcd (postgres:16-alpine) is starting
+[Build/build] container health of 496e87659669b810eb335984c12a21dd11fbc750d3b9145c250e16547b8ebdcd (postgres:16-alpine) is starting
+[Build/build] container health of 496e87659669b810eb335984c12a21dd11fbc750d3b9145c250e16547b8ebdcd (postgres:16-alpine) is healthy
+[Build/build]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[Build/build]   ✅  Success - Set up job
+[Build/build]   ☁  git clone 'https://github.com/actions/setup-go' # ref=v5
+[Build/build]   ☁  git clone 'https://github.com/golangci/golangci-lint-action' # ref=v7
+[Build/build]   ☁  git clone 'https://github.com/actions/setup-node' # ref=v4
+[Build/build] 🧪  Matrix: map[go-version:1.25 os:ubuntu-latest]
+[Build/build] ⭐ Run Main actions/checkout@v4
+[Build/build]   🐳  docker cp src=/home/bunker-4c6fb29f/qa-hermes-canopy/. dst=/home/bunker-4c6fb29f/qa-hermes-canopy
+[Build/build]   ✅  Success - Main actions/checkout@v4 [1.917635806s]
+[Build/build] ⭐ Run Main actions/setup-go@v5
+[Build/build]   🐳  docker cp src=/home/bunker-4c6fb29f/.cache/act/actions-setup-go@v5/ dst=/var/run/act/actions/actions-setup-go@v5/
+[Build/build]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-go@v5/dist/setup/index.js] user= workdir=
+[Build/build]   | Setup go version spec 1.25
+[Build/build]   | Attempting to download 1.25...
+[Build/build]   | (node:32) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[Build/build]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[Build/build]   | matching 1.25...
+[Build/build]   | Acquiring 1.25.14 from https://github.com/actions/go-versions/releases/download/1.25.14-32325191436/go-1.25.14-linux-x64.tar.gz
+[Build/build]   | Extracting Go...
+[Build/build]   | [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /tmp/80afb28d-1a78-489c-8e95-97decfa29af9 -f /tmp/9b95261e-6094-437b-9dd7-fb624b95f7a0
+[Build/build]   | Successfully extracted go to /tmp/80afb28d-1a78-489c-8e95-97decfa29af9
+[Build/build]   | Adding to the cache ...
+[Build/build]   | Successfully cached go to /opt/hostedtoolcache/go/1.25.14/x64
+[Build/build]   | Added go to the path
+[Build/build]   | Successfully set up Go version 1.25
+[Build/build]   | [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOMODCACHE
+[Build/build]   | [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOCACHE
+[Build/build]   | /root/go/pkg/mod
+[Build/build]   | /root/.cache/go-build
+[Build/build]   | Cache is not found
+[Build/build]   ❓ add-matcher /run/act/actions/actions-setup-go@v5/matchers.json
+[Build/build]   | go version go1.25.14 linux/amd64
+[Build/build]   | 
+[Build/build]   ❓  ::group::go env
+[Build/build]   | AR='ar'
+[Build/build]   | CC='gcc'
+[Build/build]   | CGO_CFLAGS='-O2 -g'
+[Build/build]   | CGO_CPPFLAGS=''
+[Build/build]   | CGO_CXXFLAGS='-O2 -g'
+[Build/build]   | CGO_ENABLED='1'
+[Build/build]   | CGO_FFLAGS='-O2 -g'
+[Build/build]   | CGO_LDFLAGS='-O2 -g'
+[Build/build]   | CXX='g++'
+[Build/build]   | GCCGO='gccgo'
+[Build/build]   | GO111MODULE=''
+[Build/build]   | GOAMD64='v1'
+[Build/build]   | GOARCH='amd64'
+[Build/build]   | GOAUTH='netrc'
+[Build/build]   | GOBIN=''
+[Build/build]   | GOCACHE='/root/.cache/go-build'
+[Build/build]   | GOCACHEPROG=''
+[Build/build]   | GODEBUG=''
+[Build/build]   | GOENV='/root/.config/go/env'
+[Build/build]   | GOEXE=''
+[Build/build]   | GOEXPERIMENT=''
+[Build/build]   | GOFIPS140='off'
+[Build/build]   | GOFLAGS=''
+[Build/build]   | GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2935927870=/tmp/go-build -gno-record-gcc-switches'
+[Build/build]   | GOHOSTARCH='amd64'
+[Build/build]   | GOHOSTOS='linux'
+[Build/build]   | GOINSECURE=''
+[Build/build]   | GOMOD='/home/bunker-4c6fb29f/qa-hermes-canopy/go.mod'
+[Build/build]   | GOMODCACHE='/root/go/pkg/mod'
+[Build/build]   | GONOPROXY=''
+[Build/build]   | GONOSUMDB=''
+[Build/build]   | GOOS='linux'
+[Build/build]   | GOPATH='/root/go'
+[Build/build]   | GOPRIVATE=''
+[Build/build]   | GOPROXY='https://proxy.golang.org,direct'
+[Build/build]   | GOROOT='/opt/hostedtoolcache/go/1.25.14/x64'
+[Build/build]   | GOSUMDB='sum.golang.org'
+[Build/build]   | GOTELEMETRY='local'
+[Build/build]   | GOTELEMETRYDIR='/root/.config/go/telemetry'
+[Build/build]   | GOTMPDIR=''
+[Build/build]   | GOTOOLCHAIN='auto'
+[Build/build]   | GOTOOLDIR='/opt/hostedtoolcache/go/1.25.14/x64/pkg/tool/linux_amd64'
+[Build/build]   | GOVCS=''
+[Build/build]   | GOVERSION='go1.25.14'
+[Build/build]   | GOWORK=''
+[Build/build]   | PKG_CONFIG='pkg-config'
+[Build/build]   | 
+[Build/build]   ❓  ::endgroup::
+[Build/build]   ✅  Success - Main actions/setup-go@v5 [10.694606661s]
+[Build/build]   ⚙  ::set-output:: cache-hit=false
+[Build/build]   ⚙  ::set-output:: go-version=1.25.14
+[Build/build]   ⚙  ::add-path:: /opt/hostedtoolcache/go/1.25.14/x64/bin
+[Build/build]   ⚙  ::add-path:: /root/go/bin
+[Build/build] ⭐ Run Main Tidy
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[Build/build]   | go: downloading github.com/google/uuid v1.6.0
+[Build/build]   | go: downloading github.com/go-chi/chi/v5 v5.3.2
+[Build/build]   | go: downloading github.com/golang-migrate/migrate/v4 v4.20.1
+[Build/build]   | go: downloading github.com/golang-jwt/jwt/v5 v5.3.1
+[Build/build]   | go: downloading github.com/jackc/pgx/v5 v5.11.0
+[Build/build]   | go: downloading github.com/marcboeker/go-duckdb v1.8.5
+[Build/build]   | go: downloading github.com/stretchr/testify v1.12.1
+[Build/build]   | go: downloading modernc.org/sqlite v1.58.0
+[Build/build]   | go: downloading github.com/rs/zerolog v1.35.1
+[Build/build]   | go: downloading github.com/gorilla/websocket v1.5.3
+[Build/build]   | go: downloading github.com/nats-io/nats.go v1.53.1
+[Build/build]   | go: downloading github.com/pion/webrtc/v4 v4.2.20
+[Build/build]   | go: downloading github.com/prometheus/client_golang v1.24.1
+[Build/build]   | go: downloading github.com/prometheus/client_model v0.6.2
+[Build/build]   | go: downloading github.com/klauspost/compress v1.19.1
+[Build/build]   | go: downloading google.golang.org/protobuf v1.36.11
+[Build/build]   | go: downloading go.yaml.in/yaml/v3 v3.0.5
+[Build/build]   | go: downloading github.com/mattn/go-colorable v0.1.14
+[Build/build]   | go: downloading github.com/rs/xid v1.6.0
+[Build/build]   | go: downloading golang.org/x/sys v0.47.0
+[Build/build]   | go: downloading github.com/mattn/go-isatty v0.0.24
+[Build/build]   | go: downloading github.com/cespare/xxhash/v2 v2.3.0
+[Build/build]   | go: downloading github.com/prometheus/procfs v0.21.1
+[Build/build]   | go: downloading github.com/prometheus/common v0.70.1
+[Build/build]   | go: downloading github.com/beorn7/perks v1.0.1
+[Build/build]   | go: downloading github.com/lib/pq v1.10.9
+[Build/build]   | go: downloading golang.org/x/sync v0.22.0
+[Build/build]   | go: downloading github.com/jackc/puddle/v2 v2.2.2
+[Build/build]   | go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+[Build/build]   | go: downloading golang.org/x/text v0.40.0
+[Build/build]   | go: downloading github.com/jackc/pgpassfile v1.0.0
+[Build/build]   | go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+[Build/build]   | go: downloading go.uber.org/goleak v1.3.0
+[Build/build]   | go: downloading github.com/kylelemons/godebug v1.1.0
+[Build/build]   | go: downloading github.com/google/go-cmp v0.7.0
+[Build/build]   | go: downloading github.com/dhui/dktest v0.4.6
+[Build/build]   | go: downloading github.com/moby/moby/client v0.4.1
+[Build/build]   | go: downloading github.com/containerd/errdefs v1.0.0
+[Build/build]   | go: downloading go.yaml.in/yaml/v2 v2.4.4
+[Build/build]   | go: downloading github.com/nats-io/nuid v1.0.1
+[Build/build]   | go: downloading github.com/nats-io/nkeys v0.4.15
+[Build/build]   | go: downloading golang.org/x/crypto v0.54.0
+[Build/build]   | go: downloading github.com/docker/go-connections v0.7.0
+[Build/build]   | go: downloading github.com/docker/docker v28.5.2+incompatible
+[Build/build]   | go: downloading github.com/pion/dtls/v3 v3.1.8
+[Build/build]   | go: downloading github.com/pion/ice/v4 v4.4.2
+[Build/build]   | go: downloading github.com/pion/interceptor v0.1.48
+[Build/build]   | go: downloading github.com/pion/logging v0.2.4
+[Build/build]   | go: downloading github.com/pion/turn/v5 v5.1.0
+[Build/build]   | go: downloading github.com/pion/datachannel v1.6.2
+[Build/build]   | go: downloading github.com/pion/transport/v4 v4.1.0
+[Build/build]   | go: downloading github.com/pion/srtp/v3 v3.0.13
+[Build/build]   | go: downloading github.com/pion/sdp/v3 v3.0.19
+[Build/build]   | go: downloading github.com/pion/sctp v1.11.1
+[Build/build]   | go: downloading github.com/pion/rtcp v1.2.17
+[Build/build]   | go: downloading github.com/pion/rtp v1.10.5
+[Build/build]   | go: downloading github.com/pion/randutil v0.1.0
+[Build/build]   | go: downloading github.com/pion/stun/v4 v4.0.0
+[Build/build]   | go: downloading golang.org/x/net v0.57.0
+[Build/build]   | go: downloading golang.org/x/time v0.15.0
+[Build/build]   | go: downloading github.com/opencontainers/go-digest v1.0.0
+[Build/build]   | go: downloading github.com/moby/moby/api v1.54.2
+[Build/build]   | go: downloading github.com/opencontainers/image-spec v1.1.1
+[Build/build]   | go: downloading github.com/distribution/reference v0.6.0
+[Build/build]   | go: downloading github.com/containerd/errdefs/pkg v0.3.0
+[Build/build]   | go: downloading go.opentelemetry.io/otel/trace v1.44.0
+[Build/build]   | go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0
+[Build/build]   | go: downloading github.com/Microsoft/go-winio v0.6.2
+[Build/build]   | go: downloading github.com/wlynxg/anet v0.0.5
+[Build/build]   | go: downloading go.opentelemetry.io/otel v1.44.0
+[Build/build]   | go: downloading go.opentelemetry.io/otel/metric v1.44.0
+[Build/build]   | go: downloading github.com/felixge/httpsnoop v1.1.0
+[Build/build]   | go: downloading github.com/pion/mdns/v2 v2.2.0
+[Build/build]   | go: downloading github.com/moby/docker-image-spec v1.3.1
+[Build/build]   | go: downloading github.com/docker/go-units v0.5.0
+[Build/build]   | go: downloading github.com/go-logr/logr v1.4.3
+[Build/build]   | go: downloading github.com/go-logr/stdr v1.2.2
+[Build/build]   | go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+[Build/build]   | go: downloading github.com/morikuni/aec v1.0.0
+[Build/build]   | go: downloading github.com/moby/term v0.5.2
+[Build/build]   | go: downloading github.com/pkg/errors v0.9.1
+[Build/build]   | go: downloading github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c
+[Build/build]   | go: downloading github.com/google/pprof v0.0.0-20260802141513-ef3492d7dac3
+[Build/build]   | go: downloading modernc.org/libc v1.75.6
+[Build/build]   | go: downloading modernc.org/mathutil v1.7.1
+[Build/build]   | go: downloading modernc.org/fileutil v1.4.0
+[Build/build]   | go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+[Build/build]   | go: downloading github.com/dustin/go-humanize v1.0.1
+[Build/build]   | go: downloading github.com/ncruces/go-strftime v1.0.0
+[Build/build]   | go: downloading modernc.org/goabi0 v0.2.0
+[Build/build]   | go: downloading golang.org/x/tools v0.48.0
+[Build/build]   | go: downloading modernc.org/memory v1.12.1
+[Build/build]   | go: downloading modernc.org/ccgo/v4 v4.35.0
+[Build/build]   | go: downloading modernc.org/cc/v4 v4.29.2
+[Build/build]   | go: downloading modernc.org/token v1.1.0
+[Build/build]   | go: downloading modernc.org/sortutil v1.2.1
+[Build/build]   | go: downloading modernc.org/strutil v1.2.1
+[Build/build]   | go: downloading modernc.org/opt v0.2.0
+[Build/build]   | go: downloading modernc.org/gc/v2 v2.6.5
+[Build/build]   | go: downloading golang.org/x/mod v0.38.0
+[Build/build]   | go: downloading modernc.org/gc/v3 v3.1.5
+[Build/build]   | go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+[Build/build]   | go: downloading github.com/apache/arrow-go/v18 v18.1.0
+[Build/build]   | go: downloading github.com/go-viper/mapstructure/v2 v2.2.1
+[Build/build]   | go: downloading golang.org/x/exp v0.0.0-20250128182459-e0ece0dbea4c
+[Build/build]   | go: downloading golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da
+[Build/build]   | go: downloading github.com/goccy/go-json v0.10.5
+[Build/build]   | go: downloading gonum.org/v1/gonum v0.15.1
+[Build/build]   | go: downloading github.com/google/flatbuffers v25.1.24+incompatible
+[Build/build]   | go: downloading github.com/pierrec/lz4/v4 v4.1.22
+[Build/build]   | go: downloading github.com/apache/thrift v0.24.0
+[Build/build]   | go: downloading github.com/klauspost/asmfmt v1.3.2
+[Build/build]   | go: downloading github.com/minio/c2goasm v0.0.0-20190812172519-36a3d3bbc4f3
+[Build/build]   | go: downloading github.com/minio/asm2plan9s v0.0.0-20200509001527-cdd76441f9d8
+[Build/build]   | go: downloading golang.org/x/telemetry v0.0.0-20260708182218-49f421fb7959
+[Build/build]   | go: downloading github.com/zeebo/xxh3 v1.0.2
+[Build/build]   | go: downloading github.com/golang/snappy v0.0.4
+[Build/build]   | go: downloading github.com/andybalholm/brotli v1.1.1
+[Build/build]   | go: downloading github.com/zeebo/assert v1.3.0
+[Build/build]   | go: downloading github.com/klauspost/cpuid/v2 v2.2.9
+[Build/build]   ✅  Success - Main Tidy [17.069865291s]
+[Build/build] ⭐ Run Main Build
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[Build/build]   | go build -ldflags="-X main.version=6fe59c0 -X main.commit=6fe59c0e -X main.buildTime=2026-11-29T04:48:11Z" -o bin/canopyd ./cmd/canopyd
+[Build/build]   ✅  Success - Main Build [1m0.760936887s]
+[Build/build] ⭐ Run Main README docs drift check
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/4] user= workdir=
+[Build/build]   | bash scripts/docs-check.sh
+[Build/build]   | docs-check: PASS (18 docs pages, 17 canopyd commands, 28 Makefile targets, 37 environment variables)
+[Build/build]   ✅  Success - Main README docs drift check [5.430028637s]
+[Build/build] ⭐ Run Main Vet
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/5] user= workdir=
+[Build/build]   ✅  Success - Main Vet [54.806971194s]
+[Build/build] ⭐ Run Main golangci-lint
+[Build/build]   🐳  docker cp src=/home/bunker-4c6fb29f/.cache/act/golangci-golangci-lint-action@v7/ dst=/var/run/act/actions/golangci-golangci-lint-action@v7/
+[Build/build]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/golangci-golangci-lint-action@v7/dist/run/index.js] user= workdir=
+[Build/build]   ❓  ::group::prepare environment
+[Build/build]   | Checking for go.mod: go.mod
+[Build/build]   | (node:12295) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[Build/build]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[Build/build]   | Cache not found for input keys: golangci-lint.cache-Linux-2969-653621a7d1639caaf1da259bb681769a31240a85, golangci-lint.cache-Linux-2969-
+[Build/build]   | Finding needed golangci-lint version...
+[Build/build]   | Installation mode: binary
+[Build/build]   | Installing golangci-lint binary v2.12.2...
+[Build/build]   | Downloading binary https://github.com/golangci/golangci-lint/releases/download/v2.12.2/golangci-lint-2.12.2-linux-amd64.tar.gz ...
+[Build/build]   | [command]/usr/bin/tar xz --overwrite --warning=no-unknown-keyword --overwrite -C /root -f /tmp/7bca4bd9-1c4a-4524-80d6-8f0c509d3e2b
+[Build/build]   | Installed golangci-lint into /root/golangci-lint-2.12.2-linux-amd64/golangci-lint in 702ms
+[Build/build]   | Prepared env in 740ms
+[Build/build]   ❓  ::endgroup::
+[Build/build]   ❓  ::group::run golangci-lint
+[Build/build]   | Running [/root/golangci-lint-2.12.2-linux-amd64/golangci-lint config path] in [/home/bunker-4c6fb29f/qa-hermes-canopy] ...
+[Build/build]   | Running [/root/golangci-lint-2.12.2-linux-amd64/golangci-lint config verify] in [/home/bunker-4c6fb29f/qa-hermes-canopy] ...
+[Build/build]   | Running [/root/golangci-lint-2.12.2-linux-amd64/golangci-lint run  --timeout=2m] in [/home/bunker-4c6fb29f/qa-hermes-canopy] ...
+[Build/build]   | 0 issues.
+[Build/build]   | 
+[Build/build]   | golangci-lint found no issues
+[Build/build]   | Ran golangci-lint in 32471ms
+[Build/build]   ❓  ::endgroup::
+[Build/build]   ✅  Success - Main golangci-lint [35.534572498s]
+[Build/build]   ⚙  ::add-path:: /root/golangci-lint-2.12.2-linux-amd64
+[Build/build] ⭐ Run Main Test (short)
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/7] user= workdir=
+[Build/build]   | ?   	github.com/coding-hermes/hermes-canopy	[no test files]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/cmd/canopyd	0.920s
+[Build/build]   | ?   	github.com/coding-hermes/hermes-canopy/cmd/release-tool	[no test files]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/calendar	0.393s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/card	1.066s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/card/duckdb	0.798s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/card/iteration	0.705s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/cardexport	0.888s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/collaboration	0.007s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/config	0.009s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/context	0.398s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/ctxaccuracy	0.012s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/db	0.184s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/db/sqlite	1.676s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/deploycheck	0.012s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/dist	0.093s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/federation	0.085s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/fileviewer	0.087s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/gateway	1.306s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/handler	6.557s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/hermes	1.369s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/mls	0.082s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/plugin	0.182s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/reference	0.086s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/relay	2.483s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/retrieval	0.092s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/search	0.180s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/server	4.201s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/service	0.190s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/session	1.034s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/sse	6.730s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/sync	0.181s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/telemetry	0.587s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/testutil	0.745s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/transport	1.061s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/updater	0.191s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/wailsbridge	1.204s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/webui	0.187s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/migrations	0.384s
+[Build/build]   ✅  Success - Main Test (short) [45.670658336s]
+[Build/build] ⭐ Run Main Context-selection accuracy (GAP-098)
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/8] user= workdir=
+[Build/build]   | === RUN   TestGoldenSet_DerivesParentIDChain
+[Build/build]   | --- PASS: TestGoldenSet_DerivesParentIDChain (0.00s)
+[Build/build]   | === RUN   TestGoldenSet_Fixture_ScoresExactly
+[Build/build]   | --- PASS: TestGoldenSet_Fixture_ScoresExactly (0.00s)
+[Build/build]   | === RUN   TestGoldenSet_Fixture_DroppedAncestryIsMiss
+[Build/build]   | --- PASS: TestGoldenSet_Fixture_DroppedAncestryIsMiss (0.00s)
+[Build/build]   | === RUN   TestGoldenSet_EdgeOnlyAncestryIsDiagnosticNotMiss
+[Build/build]   | --- PASS: TestGoldenSet_EdgeOnlyAncestryIsDiagnosticNotMiss (0.00s)
+[Build/build]   | === RUN   TestGoldenSet_MissingCompiledResultCountsAllExpected
+[Build/build]   | --- PASS: TestGoldenSet_MissingCompiledResultCountsAllExpected (0.00s)
+[Build/build]   | === RUN   TestGoldenSet_Fixture_PrintsAccuracy
+[Build/build]   | SELECTION_ACCURACY=100.00%
+[Build/build]   | --- PASS: TestGoldenSet_Fixture_PrintsAccuracy (0.00s)
+[Build/build]   | PASS
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/ctxaccuracy	0.009s
+[Build/build]   ✅  Success - Main Context-selection accuracy (GAP-098) [1.41231267s]
+[Build/build] ⭐ Run Main Integration tests
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/9] user= workdir=
+[Build/build]   | ?   	github.com/coding-hermes/hermes-canopy	[no test files]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/cmd/canopyd	0.069s [no tests to run]
+[Build/build]   | ?   	github.com/coding-hermes/hermes-canopy/cmd/release-tool	[no test files]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/calendar	0.064s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/card	0.062s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/card/duckdb	0.035s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/card/iteration	0.028s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/cardexport	0.031s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/collaboration	0.008s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/config	0.008s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/context	0.030s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/ctxaccuracy	0.028s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/db	0.028s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/db/sqlite	0.009s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/deploycheck	0.009s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/dist	0.008s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/federation	0.027s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/fileviewer	0.010s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/gateway	0.008s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/handler	0.034s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/hermes	0.027s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/mls	0.028s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/plugin	0.011s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/reference	0.027s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/relay	0.027s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/retrieval	0.035s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/search	0.026s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/server	0.032s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/service	0.031s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/session	0.028s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/sse	0.028s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/sync	0.026s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/telemetry	0.028s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/testutil	2.861s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/transport	0.037s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/updater	0.027s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/wailsbridge	0.028s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/webui	0.026s [no tests to run]
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/migrations	0.028s [no tests to run]
+[Build/build]   ✅  Success - Main Integration tests [16.436192108s]
+[Build/build] ⭐ Run Main MCP SDK canary pin check
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/10] user= workdir=
+[Build/build]   | MCP-CANARY-PIN: PASS (install mcp>=1.30.0,<1.31.0 covers canary 1.30.0..1.31.0)
+[Build/build]   ✅  Success - Main MCP SDK canary pin check [213.941283ms]
+[Build/build] ⭐ Run Main MCP SDK canary
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/11] user= workdir=
+[Build/build]   | Collecting mcp<1.31.0,>=1.30.0
+[Build/build]   |   Downloading mcp-1.30.0-py3-none-any.whl.metadata (9.3 kB)
+[Build/build]   | Collecting anyio>=4.5 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+[Build/build]   | Collecting httpx-sse>=0.4 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading httpx_sse-0.4.3-py3-none-any.whl.metadata (9.7 kB)
+[Build/build]   | Collecting httpx<1.0.0,>=0.27.1 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+[Build/build]   | Collecting jsonschema>=4.20.0 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+[Build/build]   | Collecting pydantic-settings>=2.5.2 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading pydantic_settings-2.16.3-py3-none-any.whl.metadata (4.0 kB)
+[Build/build]   | Collecting pydantic<3.0.0,>=2.12.0 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+[Build/build]   | Collecting pyjwt>=2.10.1 (from pyjwt[crypto]>=2.10.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+[Build/build]   | Collecting python-multipart>=0.0.9 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+[Build/build]   | Collecting sse-starlette>=1.6.1 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading sse_starlette-3.7.1-py3-none-any.whl.metadata (15 kB)
+[Build/build]   | Collecting starlette>=0.48.0 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+[Build/build]   | Collecting typing-extensions>=4.9.0 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+[Build/build]   | Collecting typing-inspection>=0.4.1 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+[Build/build]   | Collecting uvicorn>=0.31.1 (from mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+[Build/build]   | Collecting certifi (from httpx<1.0.0,>=0.27.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+[Build/build]   | Collecting httpcore==1.* (from httpx<1.0.0,>=0.27.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+[Build/build]   | Collecting idna (from httpx<1.0.0,>=0.27.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+[Build/build]   | Collecting h11>=0.16 (from httpcore==1.*->httpx<1.0.0,>=0.27.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+[Build/build]   | Collecting annotated-types>=0.6.0 (from pydantic<3.0.0,>=2.12.0->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+[Build/build]   | Collecting pydantic-core==2.50.5 (from pydantic<3.0.0,>=2.12.0->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+[Build/build]   | Collecting attrs>=22.2.0 (from jsonschema>=4.20.0->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+[Build/build]   | Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.20.0->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+[Build/build]   | Collecting referencing>=0.28.4 (from jsonschema>=4.20.0->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+[Build/build]   | Collecting rpds-py>=0.25.0 (from jsonschema>=4.20.0->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading rpds_py-2026.9.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+[Build/build]   | Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.5.2->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+[Build/build]   | Collecting cryptography>=3.4.0 (from pyjwt[crypto]>=2.10.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+[Build/build]   | Collecting cffi>=2.0.0 (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+[Build/build]   | Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+[Build/build]   | Collecting click>=7.0 (from uvicorn>=0.31.1->mcp<1.31.0,>=1.30.0)
+[Build/build]   |   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+[Build/build]   | Downloading mcp-1.30.0-py3-none-any.whl (234 kB)
+[Build/build]   | Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+[Build/build]   | Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+[Build/build]   | Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+[Build/build]   | Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+[Build/build]   |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 58.0 MB/s eta 0:00:00
+[Build/build]   | Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+[Build/build]   | Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+[Build/build]   | Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+[Build/build]   | Downloading httpx_sse-0.4.3-py3-none-any.whl (9.0 kB)
+[Build/build]   | Downloading idna-3.20-py3-none-any.whl (69 kB)
+[Build/build]   | Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+[Build/build]   | Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+[Build/build]   | Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+[Build/build]   | Downloading pydantic_settings-2.16.3-py3-none-any.whl (82 kB)
+[Build/build]   | Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+[Build/build]   | Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+[Build/build]   |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 82.7 MB/s eta 0:00:00
+[Build/build]   | Downloading cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+[Build/build]   | Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+[Build/build]   | Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+[Build/build]   | Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+[Build/build]   | Downloading rpds_py-2026.9.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+[Build/build]   | Downloading sse_starlette-3.7.1-py3-none-any.whl (18 kB)
+[Build/build]   | Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+[Build/build]   | Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+[Build/build]   | Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+[Build/build]   | Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+[Build/build]   | Downloading click-8.5.1-py3-none-any.whl (126 kB)
+[Build/build]   | Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+[Build/build]   | Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+[Build/build]   | Installing collected packages: typing-extensions, rpds-py, python-multipart, python-dotenv, pyjwt, pycparser, idna, httpx-sse, h11, click, certifi, attrs, annotated-types, uvicorn, typing-inspection, referencing, pydantic-core, httpcore, cffi, anyio, starlette, pydantic, jsonschema-specifications, httpx, cryptography, sse-starlette, pydantic-settings, jsonschema, mcp
+[Build/build]   | 
+[Build/build]   | Successfully installed annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 cryptography-50.0.2 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 httpx-sse-0.4.3 idna-3.20 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 mcp-1.30.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.3 pyjwt-2.15.1 python-dotenv-1.2.4 python-multipart-0.0.34 referencing-0.37.0 rpds-py-2026.9.1 sse-starlette-3.7.1 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+[Build/build]   | go: downloading github.com/rs/zerolog v1.35.1
+[Build/build]   | go: downloading github.com/google/uuid v1.6.0
+[Build/build]   | go: downloading github.com/golang-jwt/jwt/v5 v5.3.1
+[Build/build]   | go: downloading modernc.org/sqlite v1.58.0
+[Build/build]   | go: downloading github.com/prometheus/client_golang v1.24.1
+[Build/build]   | go: downloading github.com/jackc/pgx/v5 v5.11.0
+[Build/build]   | go: downloading github.com/go-chi/chi/v5 v5.3.2
+[Build/build]   | go: downloading github.com/pion/webrtc/v4 v4.2.20
+[Build/build]   | go: downloading github.com/gorilla/websocket v1.5.3
+[Build/build]   | go: downloading github.com/nats-io/nats.go v1.53.1
+[Build/build]   | go: downloading github.com/klauspost/compress v1.19.1
+[Build/build]   | go: downloading github.com/golang-migrate/migrate/v4 v4.20.1
+[Build/build]   | go: downloading github.com/mattn/go-colorable v0.1.14
+[Build/build]   | go: downloading github.com/rs/xid v1.6.0
+[Build/build]   | go: downloading github.com/mattn/go-isatty v0.0.24
+[Build/build]   | go: downloading golang.org/x/sys v0.47.0
+[Build/build]   | go: downloading github.com/cespare/xxhash/v2 v2.3.0
+[Build/build]   | go: downloading github.com/prometheus/common v0.70.1
+[Build/build]   | go: downloading github.com/prometheus/client_model v0.6.2
+[Build/build]   | go: downloading github.com/beorn7/perks v1.0.1
+[Build/build]   | go: downloading google.golang.org/protobuf v1.36.11
+[Build/build]   | go: downloading github.com/prometheus/procfs v0.21.1
+[Build/build]   | go: downloading github.com/lib/pq v1.10.9
+[Build/build]   | go: downloading github.com/nats-io/nkeys v0.4.15
+[Build/build]   | go: downloading github.com/nats-io/nuid v1.0.1
+[Build/build]   | go: downloading github.com/jackc/puddle/v2 v2.2.2
+[Build/build]   | go: downloading github.com/jackc/pgpassfile v1.0.0
+[Build/build]   | go: downloading golang.org/x/text v0.40.0
+[Build/build]   | go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+[Build/build]   | go: downloading golang.org/x/crypto v0.54.0
+[Build/build]   | go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+[Build/build]   | go: downloading golang.org/x/sync v0.22.0
+[Build/build]   | go: downloading github.com/pion/dtls/v3 v3.1.8
+[Build/build]   | go: downloading golang.org/x/net v0.57.0
+[Build/build]   | go: downloading github.com/pion/interceptor v0.1.48
+[Build/build]   | go: downloading github.com/pion/stun/v4 v4.0.0
+[Build/build]   | go: downloading github.com/pion/logging v0.2.4
+[Build/build]   | go: downloading github.com/pion/datachannel v1.6.2
+[Build/build]   | go: downloading github.com/pion/rtcp v1.2.17
+[Build/build]   | go: downloading github.com/pion/srtp/v3 v3.0.13
+[Build/build]   | go: downloading github.com/pion/sdp/v3 v3.0.19
+[Build/build]   | go: downloading github.com/pion/sctp v1.11.1
+[Build/build]   | go: downloading github.com/pion/transport/v4 v4.1.0
+[Build/build]   | go: downloading github.com/pion/rtp v1.10.5
+[Build/build]   | go: downloading github.com/pion/ice/v4 v4.4.2
+[Build/build]   | go: downloading github.com/pion/randutil v0.1.0
+[Build/build]   | go: downloading github.com/wlynxg/anet v0.0.5
+[Build/build]   | go: downloading github.com/pion/mdns/v2 v2.2.0
+[Build/build]   | go: downloading github.com/pion/turn/v5 v5.1.0
+[Build/build]   | go: downloading golang.org/x/time v0.15.0
+[Build/build]   | go: downloading modernc.org/libc v1.75.6
+[Build/build]   | go: downloading github.com/dustin/go-humanize v1.0.1
+[Build/build]   | go: downloading modernc.org/mathutil v1.7.1
+[Build/build]   | go: downloading modernc.org/memory v1.12.1
+[Build/build]   | go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+[Build/build]   | [90m4:53AM[0m [32mINF[0m [1mcanopyd starting[0m [36mdb_host=[0mlocalhost [36mhttp_addr=[0m127.0.0.1:8106 [36mversion=[0mdev
+[Build/build]   | [90m4:53AM[0m [32mINF[0m [1mweb UI not embedded — API only (build with `make build-ui` for one binary serving UI + API)[0m
+[Build/build]   | [90m4:53AM[0m [32mINF[0m [1mdev JWT user provisioned[0m [36muser_id=[0m00000000-0000-0000-0000-000000000001
+[Build/build]   | [90m4:53AM[0m [32mINF[0m [1mdev workspace + profile provisioned[0m [36mowner_id=[0m00000000-0000-0000-0000-000000000001 [36mprofile_name=[0mdev-hermes [36mworkspace_id=[0m00000000-0000-0000-0000-000000000010
+[Build/build]   | [90m4:53AM[0m [32mINF[0m [1mfile viewer storage ready[0m [36mfile_root=[0m/tmp/canopy-mcp-files
+[Build/build]   | [90m4:53AM[0m [32mINF[0m [1mHTTP server listening[0m [36maddr=[0m127.0.0.1:8106
+[Build/build]   | 2026/11/29 04:53:13 [dev/BYOM92JJwJ-000001] "GET http://127.0.0.1:8106/health HTTP/1.1" from 127.0.0.1:46512 - 200 268B in 2.267705ms
+[Build/build]   | 2026/11/29 04:53:13 [dev/BYOM92JJwJ-000002] "POST http://127.0.0.1:8106/api/v1/mcp HTTP/1.1" from 127.0.0.1:46526 - 200 169B in 1.18455ms
+[Build/build]   | 2026/11/29 04:53:13 [dev/BYOM92JJwJ-000003] "POST http://127.0.0.1:8106/api/v1/mcp HTTP/1.1" from 127.0.0.1:46526 - 202 0B in 456.386µs
+[Build/build]   | 2026/11/29 04:53:13 [dev/BYOM92JJwJ-000004] "POST http://127.0.0.1:8106/api/v1/mcp HTTP/1.1" from 127.0.0.1:46538 - 200 1727B in 586.669µs
+[Build/build]   | 2026/11/29 04:53:13 [dev/BYOM92JJwJ-000005] "POST http://127.0.0.1:8106/api/v1/mcp HTTP/1.1" from 127.0.0.1:46538 - 200 104B in 3.251045ms
+[Build/build]   | [90m4:53AM[0m [32mINF[0m [1mshutting down[0m [36msignal=[0mterminated
+[Build/build]   | [90m4:53AM[0m [32mINF[0m [1mcanopyd stopped[0m
+[Build/build]   | MCP_SDK_CANARY_OK
+[Build/build]   | {"tools":["list_trees","get_tree","create_node","list_topics","get_graph_stats","list_approvals","list_cards"],"text":"{\"trees\":[]}"}
+[Build/build]   ✅  Success - Main MCP SDK canary [1m21.902511807s]
+[Build/build] ⭐ Run Main PG-backed federation + transport tests
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/12] user= workdir=
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/federation	5.567s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/transport	2.064s
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/handler	5.995s
+[Build/build]   ✅  Success - Main PG-backed federation + transport tests [20.501127693s]
+[Build/build] ⭐ Run Main PG-backed card API integration tests
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/13] user= workdir=
+[Build/build]   | ok  	github.com/coding-hermes/hermes-canopy/internal/handler	2.271s
+[Build/build]   ✅  Success - Main PG-backed card API integration tests [4.390200955s]
+[Build/build] ⭐ Run Main actions/setup-node@v4
+[Build/build]   🐳  docker cp src=/home/bunker-4c6fb29f/.cache/act/actions-setup-node@v4/ dst=/var/run/act/actions/actions-setup-node@v4/
+[Build/build]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-node@v4/dist/setup/index.js] user= workdir=
+[Build/build]   | Attempting to download 22...
+[Build/build]   | (node:26378) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[Build/build]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[Build/build]   | Acquiring 22.23.5 - x64 from https://github.com/actions/node-versions/releases/download/22.23.5-43134205651/node-22.23.5-linux-x64.tar.gz
+[Build/build]   | Extracting ...
+[Build/build]   | [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /tmp/69f167dd-cff8-48b7-a005-62ea03427a9a -f /tmp/38102180-d690-42ad-9ec5-d0b7f4a6ded1
+[Build/build]   | Adding to the cache ...
+[Build/build]   ❓  ::group::Environment details
+[Build/build]   | node: v22.23.5
+[Build/build]   | npm: 10.9.9
+[Build/build]   | yarn: 
+[Build/build]   ❓  ::endgroup::
+[Build/build]   | [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+[Build/build]   | /root/.npm
+[Build/build]   | npm cache is not found
+[Build/build]   ❓ add-matcher /run/act/actions/actions-setup-node@v4/.github/tsc.json
+[Build/build]   ❓ add-matcher /run/act/actions/actions-setup-node@v4/.github/eslint-stylish.json
+[Build/build]   ❓ add-matcher /run/act/actions/actions-setup-node@v4/.github/eslint-compact.json
+[Build/build]   ✅  Success - Main actions/setup-node@v4 [7.202280564s]
+[Build/build]   ⚙  ::set-output:: node-version=v22.23.5
+[Build/build]   ⚙  ::set-output:: cache-hit=false
+[Build/build]   ⚙  ::add-path:: /opt/hostedtoolcache/node/22.23.5/x64/bin
+[Build/build] ⭐ Run Main Frontend — install, build, type-check
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/15] user= workdir=frontend
+[Build/build]   | 
+[Build/build]   | added 166 packages, and audited 167 packages in 7s
+[Build/build]   | 
+[Build/build]   | 40 packages are looking for funding
+[Build/build]   |   run `npm fund` for details
+[Build/build]   | 
+[Build/build]   | 6 vulnerabilities (2 moderate, 4 high)
+[Build/build]   | 
+[Build/build]   | To address issues that do not require attention, run:
+[Build/build]   |   npm audit fix
+[Build/build]   | 
+[Build/build]   | To address all issues (including breaking changes), run:
+[Build/build]   |   npm audit fix --force
+[Build/build]   | 
+[Build/build]   | Run `npm audit` for details.
+[Build/build]   | 
+[Build/build]   | > frontend@0.0.0 build
+[Build/build]   | > tsc -b && vite build && vite build --config vite.sw.config.ts
+[Build/build]   | 
+[Build/build]   | [36mvite v8.1.5 [32mbuilding client environment for production...[36m[39m
+[Build/build]   | transforming...✓ 2158 modules transformed.
+[Build/build]   | rendering chunks...
+[Build/build]   | computing gzip size...
+[Build/build]   | dist/index.html                               0.94 kB │ gzip:  0.44 kB
+[Build/build]   | dist/assets/graph-vendor-DLioOiRN.css        15.41 kB │ gzip:  2.56 kB
+[Build/build]   | dist/assets/index-D1t5By8K.css               79.40 kB │ gzip: 13.11 kB
+[Build/build]   | dist/assets/nodeShortId--0svLeGL.js           0.53 kB │ gzip:  0.33 kB
+[Build/build]   | dist/assets/rolldown-runtime-Bh1tDfsg.js      0.56 kB │ gzip:  0.36 kB
+[Build/build]   | dist/assets/useGatewayRuns-C-6LaTv-.js        5.62 kB │ gzip:  2.31 kB
+[Build/build]   | dist/assets/AgentsPage-BlWtJi5L.js            9.81 kB │ gzip:  2.75 kB
+[Build/build]   | dist/assets/WorkspacePage-B7doYrAw.js        10.05 kB │ gzip:  3.22 kB
+[Build/build]   | dist/assets/PeersPage-CX03yb9I.js            10.29 kB │ gzip:  3.10 kB
+[Build/build]   | dist/assets/TopicsPage-Dt-XG9uh.js           14.57 kB │ gzip:  3.97 kB
+[Build/build]   | dist/assets/DashboardPage-DKhhN5CQ.js        14.99 kB │ gzip:  4.13 kB
+[Build/build]   | dist/assets/ReviewPage-zUbOvnFS.js           17.20 kB │ gzip:  4.74 kB
+[Build/build]   | dist/assets/topicProposalStore-CDBCD4Iv.js   19.71 kB │ gzip:  7.55 kB
+[Build/build]   | dist/assets/TreesPage-CZKMQTxx.js            22.70 kB │ gzip:  6.30 kB
+[Build/build]   | dist/assets/ApprovalPanel-BanZAR76.js        22.82 kB │ gzip:  5.80 kB
+[Build/build]   | dist/assets/icons-vendor-CevAJzF7.js         22.86 kB │ gzip:  7.70 kB
+[Build/build]   | dist/assets/CardsPage-DMEayIp5.js            29.98 kB │ gzip:  7.89 kB
+[Build/build]   | dist/assets/NodesPage-Cv4gLIvE.js            53.07 kB │ gzip: 13.22 kB
+[Build/build]   | dist/assets/types-D10y6-wH.js                56.47 kB │ gzip: 12.91 kB
+[Build/build]   | dist/assets/index-iO1oNY3v.js               135.40 kB │ gzip: 40.06 kB
+[Build/build]   | dist/assets/TreeView-B5VkryTB.js            144.78 kB │ gzip: 40.95 kB
+[Build/build]   | dist/assets/react-vendor-lt9syuCT.js        189.64 kB │ gzip: 59.65 kB
+[Build/build]   | dist/assets/graph-vendor-BU_S_m31.js        262.31 kB │ gzip: 83.01 kB
+[Build/build]   | 
+[Build/build]   | [32m✓ built in 1.28s[39m
+[Build/build]   | [36mvite v8.1.5 [32mbuilding client environment for production...[36m[39m
+[Build/build]   | transforming...✓ 3 modules transformed.
+[Build/build]   | rendering chunks...
+[Build/build]   | computing gzip size...
+[Build/build]   | dist/sw.js  6.13 kB │ gzip: 2.25 kB
+[Build/build]   | 
+[Build/build]   | [32m✓ built in 35ms[39m
+[Build/build]   ✅  Success - Main Frontend — install, build, type-check [21.924092822s]
+[Build/build] ⭐ Run Main Install gitleaks
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/16] user= workdir=
+[Build/build]   | 8.21.2
+[Build/build]   ✅  Success - Main Install gitleaks [529.187497ms]
+[Build/build] ⭐ Run Main Gitleaks detect
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/17] user= workdir=
+[Build/build]   | 
+[Build/build]   |     ○
+[Build/build]   |     │╲
+[Build/build]   |     │ ○
+[Build/build]   |     ○ ░
+[Build/build]   |     ░    gitleaks
+[Build/build]   | 
+[Build/build]   | [90m4:54AM[0m [32mINF[0m scan completed in 3.28s
+[Build/build]   | [90m4:54AM[0m [32mINF[0m no leaks found
+[Build/build]   ✅  Success - Main Gitleaks detect [3.446598827s]
+[Build/build] ⭐ Run Main Docker build
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/18] user= workdir=
+[Build/build]   | #0 building with "default" instance using docker driver
+[Build/build]   | 
+[Build/build]   | #1 [internal] load build definition from Dockerfile
+[Build/build]   | #1 transferring dockerfile: 1.60kB done
+[Build/build]   | #1 DONE 0.0s
+[Build/build]   | 
+[Build/build]   | #2 [internal] load metadata for docker.io/library/node:22-alpine
+[Build/build]   | #2 ...
+[Build/build]   | 
+[Build/build]   | #3 [internal] load metadata for docker.io/library/alpine:3.21
+[Build/build]   | #3 DONE 0.6s
+[Build/build]   | 
+[Build/build]   | #4 [internal] load metadata for docker.io/library/golang:1.25-alpine
+[Build/build]   | #4 DONE 0.6s
+[Build/build]   | 
+[Build/build]   | #2 [internal] load metadata for docker.io/library/node:22-alpine
+[Build/build]   | #2 DONE 0.6s
+[Build/build]   | 
+[Build/build]   | #5 [internal] load .dockerignore
+[Build/build]   | #5 transferring context: 233B done
+[Build/build]   | #5 DONE 0.0s
+[Build/build]   | 
+[Build/build]   | #6 [stage-2 1/3] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+[Build/build]   | #6 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 0.0s done
+[Build/build]   | #6 DONE 0.0s
+[Build/build]   | 
+[Build/build]   | #7 [frontend-builder 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+[Build/build]   | #7 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+[Build/build]   | #7 DONE 0.0s
+[Build/build]   | 
+[Build/build]   | #8 [go-builder 1/8] FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+[Build/build]   | #8 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 0.0s done
+[Build/build]   | #8 DONE 0.0s
+[Build/build]   | 
+[Build/build]   | #9 [internal] load build context
+[Build/build]   | #9 transferring context: 53.28MB 0.5s done
+[Build/build]   | #9 DONE 0.5s
+[Build/build]   | 
+[Build/build]   | #10 [go-builder 4/8] COPY go.mod go.sum ./
+[Build/build]   | #10 CACHED
+[Build/build]   | 
+[Build/build]   | #11 [go-builder 3/8] WORKDIR /src
+[Build/build]   | #11 CACHED
+[Build/build]   | 
+[Build/build]   | #12 [go-builder 2/8] RUN apk add --no-cache git ca-certificates tzdata
+[Build/build]   | #12 CACHED
+[Build/build]   | 
+[Build/build]   | #13 [go-builder 5/8] RUN go mod download
+[Build/build]   | #13 CACHED
+[Build/build]   | 
+[Build/build]   | #14 [frontend-builder 3/6] COPY frontend/package.json frontend/package-lock.json* ./
+[Build/build]   | #14 CACHED
+[Build/build]   | 
+[Build/build]   | #15 [frontend-builder 2/6] WORKDIR /src/frontend
+[Build/build]   | #15 CACHED
+[Build/build]   | 
+[Build/build]   | #16 [frontend-builder 4/6] RUN npm ci
+[Build/build]   | #16 CACHED
+[Build/build]   | 
+[Build/build]   | #17 [frontend-builder 5/6] COPY frontend/ .
+[Build/build]   | #17 DONE 0.4s
+[Build/build]   | 
+[Build/build]   | #18 [go-builder 6/8] COPY . .
+[Build/build]   | #18 DONE 0.4s
+[Build/build]   | 
+[Build/build]   | #19 [frontend-builder 6/6] RUN npm run build
+[Build/build]   | #19 0.545 
+[Build/build]   | #19 0.545 > frontend@0.0.0 build
+[Build/build]   | #19 0.545 > tsc -b && vite build && vite build --config vite.sw.config.ts
+[Build/build]   | #19 0.545 
+[Build/build]   | #19 16.03 vite v8.1.5 building client environment for production...
+[Build/build]   | #19 16.05 transforming...✓ 2158 modules transformed.
+[Build/build]   | #19 18.79 rendering chunks...
+[Build/build]   | #19 19.00 computing gzip size...
+[Build/build]   | #19 19.01 dist/index.html                               0.94 kB │ gzip:  0.44 kB
+[Build/build]   | #19 19.01 dist/assets/graph-vendor-DLioOiRN.css        15.41 kB │ gzip:  2.56 kB
+[Build/build]   | #19 19.01 dist/assets/index-Dx5dPJSh.css               78.55 kB │ gzip: 13.01 kB
+[Build/build]   | #19 19.01 dist/assets/nodeShortId--0svLeGL.js           0.53 kB │ gzip:  0.33 kB
+[Build/build]   | #19 19.01 dist/assets/rolldown-runtime-Bh1tDfsg.js      0.56 kB │ gzip:  0.36 kB
+[Build/build]   | #19 19.01 dist/assets/useGatewayRuns-VDuUbFh1.js        5.62 kB │ gzip:  2.31 kB
+[Build/build]   | #19 19.01 dist/assets/AgentsPage-BKqtp11b.js            9.81 kB │ gzip:  2.75 kB
+[Build/build]   | #19 19.01 dist/assets/WorkspacePage-C-iVeX43.js        10.05 kB │ gzip:  3.22 kB
+[Build/build]   | #19 19.01 dist/assets/PeersPage-CZcjXWhL.js            10.29 kB │ gzip:  3.10 kB
+[Build/build]   | #19 19.01 dist/assets/TopicsPage-CeyY5a2A.js           14.57 kB │ gzip:  3.97 kB
+[Build/build]   | #19 19.01 dist/assets/DashboardPage-Btua4CkG.js        14.99 kB │ gzip:  4.14 kB
+[Build/build]   | #19 19.01 dist/assets/ReviewPage-Dm1DPoWx.js           17.20 kB │ gzip:  4.74 kB
+[Build/build]   | #19 19.01 dist/assets/topicProposalStore-BLjN-Rss.js   19.71 kB │ gzip:  7.55 kB
+[Build/build]   | #19 19.01 dist/assets/TreesPage-BRVkXsR8.js            22.70 kB │ gzip:  6.30 kB
+[Build/build]   | #19 19.01 dist/assets/ApprovalPanel-B7aaWk7R.js        22.82 kB │ gzip:  5.80 kB
+[Build/build]   | #19 19.01 dist/assets/icons-vendor-CevAJzF7.js         22.86 kB │ gzip:  7.70 kB
+[Build/build]   | #19 19.01 dist/assets/CardsPage-CNs3Ldun.js            29.98 kB │ gzip:  7.88 kB
+[Build/build]   | #19 19.01 dist/assets/NodesPage-Buh2kFum.js            53.07 kB │ gzip: 13.22 kB
+[Build/build]   | #19 19.01 dist/assets/types-D10y6-wH.js                56.47 kB │ gzip: 12.91 kB
+[Build/build]   | #19 19.01 dist/assets/index-BmBcA-xN.js               135.40 kB │ gzip: 40.05 kB
+[Build/build]   | #19 19.01 dist/assets/TreeView-BFjU8ZuC.js            144.78 kB │ gzip: 40.95 kB
+[Build/build]   | #19 19.01 dist/assets/react-vendor-lt9syuCT.js        189.64 kB │ gzip: 59.65 kB
+[Build/build]   | #19 19.01 dist/assets/graph-vendor-BU_S_m31.js        262.31 kB │ gzip: 83.01 kB
+[Build/build]   | #19 19.01 
+[Build/build]   | #19 19.01 ✓ built in 2.98s
+[Build/build]   | #19 19.49 vite v8.1.5 building client environment for production...
+[Build/build]   | #19 19.51 transforming...✓ 3 modules transformed.
+[Build/build]   | #19 19.53 rendering chunks...
+[Build/build]   | #19 19.54 computing gzip size...
+[Build/build]   | #19 19.54 dist/sw.js  6.13 kB │ gzip: 2.25 kB
+[Build/build]   | #19 19.54 
+[Build/build]   | #19 19.54 ✓ built in 46ms
+[Build/build]   | #19 DONE 19.6s
+[Build/build]   | 
+[Build/build]   | #20 [go-builder 7/8] COPY --from=frontend-builder /src/frontend/dist ./frontend/dist
+[Build/build]   | #20 DONE 0.1s
+[Build/build]   | 
+[Build/build]   | #21 [go-builder 8/8] RUN CGO_ENABLED=0 go build     -ldflags="-X main.version=dev -X main.commit=unknown -X main.buildTime=unknown"     -o /build/canopyd ./cmd/canopyd
+[Build/build]   | #21 DONE 59.9s
+[Build/build]   | 
+[Build/build]   | #22 [stage-2 2/3] RUN apk add --no-cache ca-certificates tzdata
+[Build/build]   | #22 CACHED
+[Build/build]   | 
+[Build/build]   | #23 [stage-2 3/3] COPY --from=go-builder /build/canopyd /usr/local/bin/canopyd
+[Build/build]   | #23 CACHED
+[Build/build]   | 
+[Build/build]   | #24 exporting to image
+[Build/build]   | #24 exporting layers done
+[Build/build]   | #24 exporting manifest sha256:b6e94469f5d9f76218cada1bded9523a8f553812376c399c2993b1f2a6b11933 done
+[Build/build]   | #24 exporting config sha256:c7b648d1f1d12ff9e644c237cb0e8b528836a0b5c5757afb17c736fa55a88bdc done
+[Build/build]   | #24 exporting attestation manifest sha256:179ffd8b5a4477fe13f72f2aaed91780e6c14ade437081238d4724ece6fa712b done
+[Build/build]   | #24 exporting manifest list sha256:d1cde9773dbf2b55021306bf7d4b5f2bc3f83f6086bacc9928c09314f724b1cd done
+[Build/build]   | #24 naming to docker.io/library/canopyd:latest done
+[Build/build]   | #24 unpacking to docker.io/library/canopyd:latest done
+[Build/build]   | #24 DONE 0.0s
+[Build/build]   ✅  Success - Main Docker build [1m22.349972632s]
+[Build/build] ⭐ Run Main Deploy
+[Build/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/19] user= workdir=
+[Build/build]   | deploy skipped for PR — requires merge to master
+[Build/build]   ✅  Success - Main Deploy [145.321997ms]
+[Build/build] ⭐ Run Post actions/setup-node@v4
+[Build/build]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-node@v4/dist/cache-save/index.js] user= workdir=
+[Build/build]   | (node:26983) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[Build/build]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[Build/build]   | [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/bunker-4c6fb29f/qa-hermes-canopy --files-from manifest.txt --use-compress-program zstdmt
+[Build/build]   | Cache Size: ~107 MB (112360158 B)
+[Build/build]   | Cache saved successfully
+[Build/build]   | Cache saved with the key: node-cache-Linux-x64-npm-2bccd94cfa02e358f0f9cb8872d342a697d16045a91bac99bf384a94d68a2455
+[Build/build]   ✅  Success - Post actions/setup-node@v4 [1.401663744s]
+[Build/build] ⭐ Run Post golangci-lint
+[Build/build]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/golangci-golangci-lint-action@v7/dist/post_run/index.js] user= workdir=
+[Build/build]   | (node:27038) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[Build/build]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[Build/build]   | [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/bunker-4c6fb29f/qa-hermes-canopy --files-from manifest.txt --use-compress-program zstdmt
+[Build/build]   | Cache Size: ~1 MB (616205 B)
+[Build/build]   | Cache saved successfully
+[Build/build]   | Saved cache for golangci-lint from paths '/root/.cache/golangci-lint' in 654ms
+[Build/build]   ✅  Success - Post golangci-lint [1.025858027s]
+[Build/build] ⭐ Run Post actions/setup-go@v5
+[Build/build]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-go@v5/dist/cache-save/index.js] user= workdir=
+[Build/build]   | (node:27093) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[Build/build]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[Build/build]   | [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOMODCACHE
+[Build/build]   | [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOCACHE
+[Build/build]   | /root/go/pkg/mod
+[Build/build]   | /root/.cache/go-build
+[Build/build]   | [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/bunker-4c6fb29f/qa-hermes-canopy --files-from manifest.txt --use-compress-program zstdmt
+[Build/build]   | Cache Size: ~609 MB (638590284 B)
+[Build/build]   | Cache saved successfully
+[Build/build]   | Cache saved with the key: setup-go-Linux-x64-ubuntu20-go-1.25.14-d75b371f32bc2e7718b3f9318afab1e66f162cd49975e5943af41807e7759d09
+[Build/build]   ✅  Success - Post actions/setup-go@v5 [12.876477368s]
+[Build/build] ⭐ Run Complete job
+[Build/build] Cleaning up container for job build
+[Build/build] Cleaning up services for job build
+[Build/build] Cleaning up network for job build, and network name is: act-Build-build-75c1633f7e6841be275e2c4040eaa0dd33d71ab392b6b6b2483256e051756329-build-network
+[Build/build]   ✅  Success - Complete job
+[Build/build] 🏁  Job succeeded

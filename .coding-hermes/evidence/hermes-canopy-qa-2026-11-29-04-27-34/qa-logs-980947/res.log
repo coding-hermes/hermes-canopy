@@ -1,0 +1,2253 @@
+PARENT_CAP=unlimited
+SUBSHELL_CAP=3145728
+CAP_EFFECTIVE=3145728 CAP_REQUESTED=3145728
+?   	github.com/coding-hermes/hermes-canopy	[no test files]
+ok  	github.com/coding-hermes/hermes-canopy/cmd/canopyd	0.167s
+?   	github.com/coding-hermes/hermes-canopy/cmd/release-tool	[no test files]
+ok  	github.com/coding-hermes/hermes-canopy/internal/calendar	0.035s
+ok  	github.com/coding-hermes/hermes-canopy/internal/card	0.326s
+signal: segmentation fault (core dumped)
+FAIL	github.com/coding-hermes/hermes-canopy/internal/card/duckdb	1.519s
+ok  	github.com/coding-hermes/hermes-canopy/internal/card/iteration	0.402s
+ok  	github.com/coding-hermes/hermes-canopy/internal/cardexport	0.440s
+ok  	github.com/coding-hermes/hermes-canopy/internal/collaboration	0.008s
+ok  	github.com/coding-hermes/hermes-canopy/internal/config	0.080s
+ok  	github.com/coding-hermes/hermes-canopy/internal/context	0.285s
+ok  	github.com/coding-hermes/hermes-canopy/internal/ctxaccuracy	0.083s
+ok  	github.com/coding-hermes/hermes-canopy/internal/db	0.084s
+ok  	github.com/coding-hermes/hermes-canopy/internal/db/sqlite	1.213s
+ok  	github.com/coding-hermes/hermes-canopy/internal/deploycheck	0.081s
+ok  	github.com/coding-hermes/hermes-canopy/internal/dist	0.087s
+ok  	github.com/coding-hermes/hermes-canopy/internal/federation	0.086s
+ok  	github.com/coding-hermes/hermes-canopy/internal/fileviewer	0.082s
+ok  	github.com/coding-hermes/hermes-canopy/internal/gateway	1.054s
+{"level":"error","error":"database unavailable","user_id":"ca7b15b1-0522-4b73-8f34-87ada65866e8","time":"2026-11-29T05:56:43+01:00","message":"failed to provision dev JWT user"}
+runtime/cgo: pthread_create failed: Resource temporarily unavailable
+SIGABRT: abort
+PC=0x75607369ebec m=9 sigcode=18446744073709551610
+
+goroutine 0 gp=0x1890a06f05a0 m=9 mp=0x1890a06ee808 [idle]:
+runtime: g 0 gp=0x1890a06f05a0: unknown pc 0x75607369ebec
+stack: frame={sp:0x756028f8c8e0, fp:0x0} stack=[0x75602878d250,0x756028f8ce50)
+                   7 6 5 4  3 2 1 0   f e d c  b a 9 8  0123456789abcdef
+0000756028f8c7e0: c1593aca c1593aca  c1593aca c1593aca  .:Y..:Y..:Y..:Y.
+0000756028f8c7f0: 9bf022ee 9bf022ee  9bf022ee 9bf022ee  ."..."..."..."..
+0000756028f8c800: 4ec748eb 4ec748eb  4ec748eb 4ec748eb  .H.N.H.N.H.N.H.N
+0000756028f8c810: 00000000 00000000  00000000 00000000  ................
+0000756028f8c820: 00007560 738054e0  00007560 73802ee0  .T.s`u.....s`u..
+0000756028f8c830: 00000000 00000037  00007560 28f8c940  7.......@..(`u..
+0000756028f8c840: 00007560 28f8c890  00007560 73693c9a  ...(`u...<is`u..
+0000756028f8c850: 69830cf7 69830cf7  00000000 00000037  ...i...i7.......
+0000756028f8c860: a2f2cd75 025352d3  00007560 28f8c910  .RS.u......(`u..
+0000756028f8c870: 00000000 00000037  00007560 73803030  7.......00.s`u..
+0000756028f8c880: 00000000 00000002  80000000 00000006  ................
+0000756028f8c890: 00000000 00000000  00000000 00000000  ................
+0000756028f8c8a0: 00000000 00000000  00000000 00000000  ................
+0000756028f8c8b0: 00000000 00000000  00000000 00000000  ................
+0000756028f8c8c0: 00007560 28f8ca18  00000000 00000002  ...(`u..........
+0000756028f8c8d0: 00007560 28f8ca00  00007560 7369ebde  ...(`u....is`u..
+0000756028f8c8e0: c1593aca c1593aca  42308f89 8c30a800  .:Y..:Y...0...0B
+                  ^ SP
+0000756028f8c8f0: 00007560 7365f730  00000000 00000006  0.es`u..........
+0000756028f8c900: 00007560 28f8d6c0  00001890 a05d52c0  ...(`u...R].....
+0000756028f8c910: 00001890 a06f05a0  ffffffff ffffffff  ..o.............
+0000756028f8c920: 00007560 28f8c940  00007560 7364527e  @..(`u..~Rds`u..
+0000756028f8c930: 00007560 738054e0  00007560 73805b50  .T.s`u..P[.s`u..
+0000756028f8c940: 00007560 28f8ca00  00007560 736288ff  ...(`u....bs`u..
+0000756028f8c950: 00000000 00000020  00007560 73692631   .......1&is`u..
+0000756028f8c960: 7261726f 706d6574  00007560 738054e0  temporar.T.s`u..
+0000756028f8c970: 00000000 0000000a  00007560 28f8d6c0  ...........(`u..
+0000756028f8c980: 00001890 a06f05a0  ffffffff ffffffff  ..o.............
+0000756028f8c990: 00007560 28f8c9c0  00007560 73692fb3  ...(`u.../is`u..
+0000756028f8c9a0: 00000000 00000001  00007560 738054e0  .........T.s`u..
+0000756028f8c9b0: 00000000 0000000a  00007560 28f8d6c0  ...........(`u..
+0000756028f8c9c0: 00007560 28f8ca00  00007560 7368ec22  ...(`u..".hs`u..
+0000756028f8c9d0: 0000000c 01ff1940  00007560 738056a0  @........V.s`u..
+runtime: g 0 gp=0x1890a06f05a0: unknown pc 0x75607369ebec
+stack: frame={sp:0x756028f8c8e0, fp:0x0} stack=[0x75602878d250,0x756028f8ce50)
+                   7 6 5 4  3 2 1 0   f e d c  b a 9 8  0123456789abcdef
+0000756028f8c7e0: c1593aca c1593aca  c1593aca c1593aca  .:Y..:Y..:Y..:Y.
+0000756028f8c7f0: 9bf022ee 9bf022ee  9bf022ee 9bf022ee  ."..."..."..."..
+0000756028f8c800: 4ec748eb 4ec748eb  4ec748eb 4ec748eb  .H.N.H.N.H.N.H.N
+0000756028f8c810: 00000000 00000000  00000000 00000000  ................
+0000756028f8c820: 00007560 738054e0  00007560 73802ee0  .T.s`u.....s`u..
+0000756028f8c830: 00000000 00000037  00007560 28f8c940  7.......@..(`u..
+0000756028f8c840: 00007560 28f8c890  00007560 73693c9a  ...(`u...<is`u..
+0000756028f8c850: 69830cf7 69830cf7  00000000 00000037  ...i...i7.......
+0000756028f8c860: a2f2cd75 025352d3  00007560 28f8c910  .RS.u......(`u..
+0000756028f8c870: 00000000 00000037  00007560 73803030  7.......00.s`u..
+0000756028f8c880: 00000000 00000002  80000000 00000006  ................
+0000756028f8c890: 00000000 00000000  00000000 00000000  ................
+0000756028f8c8a0: 00000000 00000000  00000000 00000000  ................
+0000756028f8c8b0: 00000000 00000000  00000000 00000000  ................
+0000756028f8c8c0: 00007560 28f8ca18  00000000 00000002  ...(`u..........
+0000756028f8c8d0: 00007560 28f8ca00  00007560 7369ebde  ...(`u....is`u..
+0000756028f8c8e0: c1593aca c1593aca  42308f89 8c30a800  .:Y..:Y...0...0B
+                  ^ SP
+0000756028f8c8f0: 00007560 7365f730  00000000 00000006  0.es`u..........
+0000756028f8c900: 00007560 28f8d6c0  00001890 a05d52c0  ...(`u...R].....
+0000756028f8c910: 00001890 a06f05a0  ffffffff ffffffff  ..o.............
+0000756028f8c920: 00007560 28f8c940  00007560 7364527e  @..(`u..~Rds`u..
+0000756028f8c930: 00007560 738054e0  00007560 73805b50  .T.s`u..P[.s`u..
+0000756028f8c940: 00007560 28f8ca00  00007560 736288ff  ...(`u....bs`u..
+0000756028f8c950: 00000000 00000020  00007560 73692631   .......1&is`u..
+0000756028f8c960: 7261726f 706d6574  00007560 738054e0  temporar.T.s`u..
+0000756028f8c970: 00000000 0000000a  00007560 28f8d6c0  ...........(`u..
+0000756028f8c980: 00001890 a06f05a0  ffffffff ffffffff  ..o.............
+0000756028f8c990: 00007560 28f8c9c0  00007560 73692fb3  ...(`u.../is`u..
+0000756028f8c9a0: 00000000 00000001  00007560 738054e0  .........T.s`u..
+0000756028f8c9b0: 00000000 0000000a  00007560 28f8d6c0  ...........(`u..
+0000756028f8c9c0: 00007560 28f8ca00  00007560 7368ec22  ...(`u..".hs`u..
+0000756028f8c9d0: 0000000c 01ff1940  00007560 738056a0  @........V.s`u..
+
+goroutine 1 gp=0x1890a01c81e0 m=nil [chan receive]:
+runtime.gopark(0x756073856de0?, 0x756029811268?, 0x88?, 0xf5?, 0x1dfaa48?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a0a09908 sp=0x1890a0a098e8 pc=0x493bea
+runtime.chanrecv(0x1890a0474a80, 0x1890a0c879ef, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/chan.go:667 +0x4ae fp=0x1890a0a09980 sp=0x1890a0a09908 pc=0x41ed0e
+runtime.chanrecv1(0x18?, 0x1e76650?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/chan.go:509 +0x12 fp=0x1890a0a099a8 sp=0x1890a0a09980 pc=0x41e832
+testing.(*T).Run(0x1890a0644488, {0x11a4c61?, 0x1890a05f7aa0?}, 0x1f1fe58)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2268 +0x4f2 fp=0x1890a0a09a80 sp=0x1890a0a099a8 pc=0x5614f2
+testing.runTests.func1(0x1890a0644488)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2744 +0x37 fp=0x1890a0a09ac0 sp=0x1890a0a09a80 pc=0x567197
+testing.tRunner(0x1890a0644488, 0x1890a05f7bc8)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2195 +0xea fp=0x1890a0a09b10 sp=0x1890a0a09ac0 pc=0x560f8a
+testing.runTests({0x11bb226, 0x26}, {0x11d9515, 0x37}, 0x1890a01d64e0, {0x1fde8b0, 0x1e4, 0x1e4}, {0xc2bb0a98f447ce80, 0x8bb7390535, ...})
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2742 +0x510 fp=0x1890a0a09bf8 sp=0x1890a0a09b10 pc=0x563550
+testing.(*M).Run(0x1890a035d5e0)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2602 +0x6af fp=0x1890a0a09e38 sp=0x1890a0a09bf8 pc=0x56210f
+main.main()
+	_testmain.go:1012 +0x9b fp=0x1890a0a09eb8 sp=0x1890a0a09e38 pc=0x1100f3b
+runtime.main()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:302 +0x427 fp=0x1890a0a09fe0 sp=0x1890a0a09eb8 pc=0x459327
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a0a09fe8 sp=0x1890a0a09fe0 pc=0x49b021
+
+goroutine 2 gp=0x1890a01c8d20 m=nil [force gc (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a0318fa8 sp=0x1890a0318f88 pc=0x493bea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.forcegchelper()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:387 +0xb3 fp=0x1890a0318fe0 sp=0x1890a0318fa8 pc=0x4595f3
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a0318fe8 sp=0x1890a0318fe0 pc=0x49b021
+created by runtime.init.7 in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:375 +0x1a
+
+goroutine 3 gp=0x1890a01c92c0 m=nil [GC sweep wait]:
+runtime.gopark(0x1?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a0319788 sp=0x1890a0319768 pc=0x493bea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.bgsweep(0x1890a0312080)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcsweep.go:324 +0x151 fp=0x1890a03197c8 sp=0x1890a0319788 pc=0x441bf1
+runtime.gcenable.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:214 +0x17 fp=0x1890a03197e0 sp=0x1890a03197c8 pc=0x488f17
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a03197e8 sp=0x1890a03197e0 pc=0x49b021
+created by runtime.gcenable in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:214 +0x66
+
+goroutine 4 gp=0x1890a01c94a0 m=nil [GC scavenge wait]:
+runtime.gopark(0x4dbd5c?, 0x4d36c9?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a0319f78 sp=0x1890a0319f58 pc=0x493bea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.(*scavengerState).park(0x1fe62c0)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcscavenge.go:425 +0x49 fp=0x1890a0319fa8 sp=0x1890a0319f78 pc=0x43f6e9
+runtime.bgscavenge(0x1890a0312080)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcscavenge.go:658 +0x59 fp=0x1890a0319fc8 sp=0x1890a0319fa8 pc=0x43fc59
+runtime.gcenable.gowrap2()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:215 +0x17 fp=0x1890a0319fe0 sp=0x1890a0319fc8 pc=0x488ed7
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a0319fe8 sp=0x1890a0319fe0 pc=0x49b021
+created by runtime.gcenable in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:215 +0xa5
+
+goroutine 18 gp=0x1890a0402000 m=nil [GOMAXPROCS updater (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a0314788 sp=0x1890a0314768 pc=0x493bea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.updateMaxProcsGoroutine()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:7146 +0xe7 fp=0x1890a03147e0 sp=0x1890a0314788 pc=0x466be7
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a03147e8 sp=0x1890a03147e0 pc=0x49b021
+created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:7134 +0x37
+
+goroutine 19 gp=0x1890a04025a0 m=nil [finalizer wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a0314e20 sp=0x1890a0314e00 pc=0x493bea
+runtime.runFinalizers()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mfinal.go:210 +0x107 fp=0x1890a0314fe0 sp=0x1890a0314e20 pc=0x432c47
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a0314fe8 sp=0x1890a0314fe0 pc=0x49b021
+created by runtime.createfing in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mfinal.go:172 +0x3d
+
+goroutine 20 gp=0x1890a0402b40 m=nil [cleanup wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a0315768 sp=0x1890a0315748 pc=0x493bea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.(*cleanupQueue).dequeue(0x1fe6820)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mcleanup.go:522 +0xd3 fp=0x1890a03157a0 sp=0x1890a0315768 pc=0x42f1f3
+runtime.runCleanups()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mcleanup.go:718 +0x45 fp=0x1890a03157e0 sp=0x1890a03157a0 pc=0x42f865
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a03157e8 sp=0x1890a03157e0 pc=0x49b021
+created by runtime.(*cleanupQueue).createGs in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mcleanup.go:672 +0xa5
+
+goroutine 50 gp=0x1890a06b8000 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06be740 sp=0x1890a06be720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06be7c8 sp=0x1890a06be740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06be7e0 sp=0x1890a06be7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06be7e8 sp=0x1890a06be7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 51 gp=0x1890a06b81e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bef40 sp=0x1890a06bef20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06befc8 sp=0x1890a06bef40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06befe0 sp=0x1890a06befc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06befe8 sp=0x1890a06befe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 52 gp=0x1890a06b83c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bf740 sp=0x1890a06bf720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bf7c8 sp=0x1890a06bf740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bf7e0 sp=0x1890a06bf7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bf7e8 sp=0x1890a06bf7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 53 gp=0x1890a06b85a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bff40 sp=0x1890a06bff20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bffc8 sp=0x1890a06bff40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bffe0 sp=0x1890a06bffc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bffe8 sp=0x1890a06bffe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 54 gp=0x1890a06b8780 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06c0740 sp=0x1890a06c0720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06c07c8 sp=0x1890a06c0740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06c07e0 sp=0x1890a06c07c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06c07e8 sp=0x1890a06c07e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 55 gp=0x1890a06b8960 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06c0f40 sp=0x1890a06c0f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06c0fc8 sp=0x1890a06c0f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06c0fe0 sp=0x1890a06c0fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06c0fe8 sp=0x1890a06c0fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 56 gp=0x1890a06b8b40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06c1740 sp=0x1890a06c1720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06c17c8 sp=0x1890a06c1740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06c17e0 sp=0x1890a06c17c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06c17e8 sp=0x1890a06c17e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 57 gp=0x1890a06b8d20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06c1f40 sp=0x1890a06c1f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06c1fc8 sp=0x1890a06c1f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06c1fe0 sp=0x1890a06c1fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06c1fe8 sp=0x1890a06c1fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 58 gp=0x1890a06b8f00 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06ba740 sp=0x1890a06ba720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06ba7c8 sp=0x1890a06ba740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06ba7e0 sp=0x1890a06ba7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06ba7e8 sp=0x1890a06ba7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 59 gp=0x1890a06b90e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06baf40 sp=0x1890a06baf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bafc8 sp=0x1890a06baf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bafe0 sp=0x1890a06bafc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bafe8 sp=0x1890a06bafe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 60 gp=0x1890a06b92c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bb740 sp=0x1890a06bb720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bb7c8 sp=0x1890a06bb740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bb7e0 sp=0x1890a06bb7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bb7e8 sp=0x1890a06bb7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 61 gp=0x1890a06b94a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bbf40 sp=0x1890a06bbf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bbfc8 sp=0x1890a06bbf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bbfe0 sp=0x1890a06bbfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bbfe8 sp=0x1890a06bbfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 62 gp=0x1890a06b9680 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bc740 sp=0x1890a06bc720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bc7c8 sp=0x1890a06bc740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bc7e0 sp=0x1890a06bc7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bc7e8 sp=0x1890a06bc7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 63 gp=0x1890a06b9860 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bcf40 sp=0x1890a06bcf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bcfc8 sp=0x1890a06bcf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bcfe0 sp=0x1890a06bcfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bcfe8 sp=0x1890a06bcfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 64 gp=0x1890a06b9a40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bd740 sp=0x1890a06bd720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bd7c8 sp=0x1890a06bd740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bd7e0 sp=0x1890a06bd7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bd7e8 sp=0x1890a06bd7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 65 gp=0x1890a06b9c20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06bdf40 sp=0x1890a06bdf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06bdfc8 sp=0x1890a06bdf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06bdfe0 sp=0x1890a06bdfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06bdfe8 sp=0x1890a06bdfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 66 gp=0x1890a06c6000 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06cc740 sp=0x1890a06cc720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cc7c8 sp=0x1890a06cc740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cc7e0 sp=0x1890a06cc7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cc7e8 sp=0x1890a06cc7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 67 gp=0x1890a06c61e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06ccf40 sp=0x1890a06ccf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06ccfc8 sp=0x1890a06ccf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06ccfe0 sp=0x1890a06ccfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06ccfe8 sp=0x1890a06ccfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 68 gp=0x1890a06c63c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06cd740 sp=0x1890a06cd720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cd7c8 sp=0x1890a06cd740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cd7e0 sp=0x1890a06cd7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cd7e8 sp=0x1890a06cd7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 69 gp=0x1890a06c65a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06cdf40 sp=0x1890a06cdf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cdfc8 sp=0x1890a06cdf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cdfe0 sp=0x1890a06cdfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cdfe8 sp=0x1890a06cdfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 70 gp=0x1890a06c6780 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06ce740 sp=0x1890a06ce720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06ce7c8 sp=0x1890a06ce740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06ce7e0 sp=0x1890a06ce7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06ce7e8 sp=0x1890a06ce7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 71 gp=0x1890a06c6960 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06cef40 sp=0x1890a06cef20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cefc8 sp=0x1890a06cef40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cefe0 sp=0x1890a06cefc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cefe8 sp=0x1890a06cefe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 72 gp=0x1890a06c6b40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06cf740 sp=0x1890a06cf720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cf7c8 sp=0x1890a06cf740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cf7e0 sp=0x1890a06cf7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cf7e8 sp=0x1890a06cf7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 73 gp=0x1890a06c6d20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06cff40 sp=0x1890a06cff20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cffc8 sp=0x1890a06cff40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cffe0 sp=0x1890a06cffc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cffe8 sp=0x1890a06cffe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 74 gp=0x1890a06c6f00 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06c8740 sp=0x1890a06c8720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06c87c8 sp=0x1890a06c8740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06c87e0 sp=0x1890a06c87c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06c87e8 sp=0x1890a06c87e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 75 gp=0x1890a06c70e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06c8f40 sp=0x1890a06c8f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06c8fc8 sp=0x1890a06c8f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06c8fe0 sp=0x1890a06c8fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06c8fe8 sp=0x1890a06c8fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 76 gp=0x1890a06c72c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06c9740 sp=0x1890a06c9720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06c97c8 sp=0x1890a06c9740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06c97e0 sp=0x1890a06c97c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06c97e8 sp=0x1890a06c97e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 77 gp=0x1890a06c74a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06c9f40 sp=0x1890a06c9f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06c9fc8 sp=0x1890a06c9f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06c9fe0 sp=0x1890a06c9fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06c9fe8 sp=0x1890a06c9fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 78 gp=0x1890a06c7680 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06ca740 sp=0x1890a06ca720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06ca7c8 sp=0x1890a06ca740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06ca7e0 sp=0x1890a06ca7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06ca7e8 sp=0x1890a06ca7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 79 gp=0x1890a06c7860 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06caf40 sp=0x1890a06caf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cafc8 sp=0x1890a06caf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cafe0 sp=0x1890a06cafc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cafe8 sp=0x1890a06cafe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 80 gp=0x1890a06c7a40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06cb740 sp=0x1890a06cb720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cb7c8 sp=0x1890a06cb740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cb7e0 sp=0x1890a06cb7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cb7e8 sp=0x1890a06cb7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 81 gp=0x1890a06c7c20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06cbf40 sp=0x1890a06cbf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06cbfc8 sp=0x1890a06cbf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06cbfe0 sp=0x1890a06cbfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06cbfe8 sp=0x1890a06cbfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 82 gp=0x1890a06d4000 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06da740 sp=0x1890a06da720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06da7c8 sp=0x1890a06da740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06da7e0 sp=0x1890a06da7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06da7e8 sp=0x1890a06da7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 83 gp=0x1890a06d41e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06daf40 sp=0x1890a06daf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06dafc8 sp=0x1890a06daf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06dafe0 sp=0x1890a06dafc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06dafe8 sp=0x1890a06dafe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 84 gp=0x1890a06d43c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06db740 sp=0x1890a06db720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06db7c8 sp=0x1890a06db740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06db7e0 sp=0x1890a06db7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06db7e8 sp=0x1890a06db7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 85 gp=0x1890a06d45a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06dbf40 sp=0x1890a06dbf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06dbfc8 sp=0x1890a06dbf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06dbfe0 sp=0x1890a06dbfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06dbfe8 sp=0x1890a06dbfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 86 gp=0x1890a06d4780 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06dc740 sp=0x1890a06dc720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06dc7c8 sp=0x1890a06dc740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06dc7e0 sp=0x1890a06dc7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06dc7e8 sp=0x1890a06dc7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 87 gp=0x1890a06d4960 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06dcf40 sp=0x1890a06dcf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06dcfc8 sp=0x1890a06dcf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06dcfe0 sp=0x1890a06dcfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06dcfe8 sp=0x1890a06dcfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 88 gp=0x1890a06d4b40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06dd740 sp=0x1890a06dd720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06dd7c8 sp=0x1890a06dd740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06dd7e0 sp=0x1890a06dd7c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06dd7e8 sp=0x1890a06dd7e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 89 gp=0x1890a06d4d20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06ddf40 sp=0x1890a06ddf20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06ddfc8 sp=0x1890a06ddf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06ddfe0 sp=0x1890a06ddfc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06ddfe8 sp=0x1890a06ddfe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 90 gp=0x1890a06d4f00 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06d6740 sp=0x1890a06d6720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06d67c8 sp=0x1890a06d6740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06d67e0 sp=0x1890a06d67c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06d67e8 sp=0x1890a06d67e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 91 gp=0x1890a06d50e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06d6f40 sp=0x1890a06d6f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06d6fc8 sp=0x1890a06d6f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06d6fe0 sp=0x1890a06d6fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06d6fe8 sp=0x1890a06d6fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 92 gp=0x1890a06d52c0 m=nil [runnable]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06d7740 sp=0x1890a06d7720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06d77c8 sp=0x1890a06d7740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06d77e0 sp=0x1890a06d77c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06d77e8 sp=0x1890a06d77e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 93 gp=0x1890a06d54a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x200c3c0?, 0x3?, 0xfd?, 0x3f?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06d7f40 sp=0x1890a06d7f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06d7fc8 sp=0x1890a06d7f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06d7fe0 sp=0x1890a06d7fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06d7fe8 sp=0x1890a06d7fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 94 gp=0x1890a06d5680 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b37aee?, 0x3?, 0x9b?, 0xa?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06d8740 sp=0x1890a06d8720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06d87c8 sp=0x1890a06d8740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06d87e0 sp=0x1890a06d87c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06d87e8 sp=0x1890a06d87e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 95 gp=0x1890a06d5860 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b29109?, 0x1?, 0x17?, 0x49?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06d8f40 sp=0x1890a06d8f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06d8fc8 sp=0x1890a06d8f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06d8fe0 sp=0x1890a06d8fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06d8fe8 sp=0x1890a06d8fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 96 gp=0x1890a06d5a40 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b3755f?, 0x3?, 0x6e?, 0x1f?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06d9740 sp=0x1890a06d9720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06d97c8 sp=0x1890a06d9740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06d97e0 sp=0x1890a06d97c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06d97e8 sp=0x1890a06d97e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 97 gp=0x1890a06d5c20 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b60a3a?, 0x1?, 0x5d?, 0xa?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06d9f40 sp=0x1890a06d9f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06d9fc8 sp=0x1890a06d9f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06d9fe0 sp=0x1890a06d9fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06d9fe8 sp=0x1890a06d9fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 98 gp=0x1890a06e0000 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b26f43?, 0x3?, 0x80?, 0xd8?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e6740 sp=0x1890a06e6720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e67c8 sp=0x1890a06e6740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e67e0 sp=0x1890a06e67c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e67e8 sp=0x1890a06e67e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 99 gp=0x1890a06e01e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b3b86a?, 0x1?, 0x50?, 0xf1?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e6f40 sp=0x1890a06e6f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e6fc8 sp=0x1890a06e6f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e6fe0 sp=0x1890a06e6fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e6fe8 sp=0x1890a06e6fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 100 gp=0x1890a06e03c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b3ba37?, 0x1?, 0xee?, 0xd6?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e7740 sp=0x1890a06e7720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e77c8 sp=0x1890a06e7740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e77e0 sp=0x1890a06e77c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e77e8 sp=0x1890a06e77e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 101 gp=0x1890a06e05a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b36cd7?, 0x1?, 0xde?, 0x1a?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e7f40 sp=0x1890a06e7f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e7fc8 sp=0x1890a06e7f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e7fe0 sp=0x1890a06e7fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e7fe8 sp=0x1890a06e7fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 102 gp=0x1890a06e0780 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b377d6?, 0x1?, 0x56?, 0xf3?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e8740 sp=0x1890a06e8720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e87c8 sp=0x1890a06e8740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e87e0 sp=0x1890a06e87c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e87e8 sp=0x1890a06e87e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 103 gp=0x1890a06e0960 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b3b770?, 0x1?, 0xe6?, 0x3b?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e8f40 sp=0x1890a06e8f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e8fc8 sp=0x1890a06e8f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e8fe0 sp=0x1890a06e8fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e8fe8 sp=0x1890a06e8fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 104 gp=0x1890a06e0b40 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b777d1?, 0x3?, 0x16?, 0x6e?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e9740 sp=0x1890a06e9720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e97c8 sp=0x1890a06e9740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e97e0 sp=0x1890a06e97c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e97e8 sp=0x1890a06e97e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 105 gp=0x1890a06e0d20 m=nil [runnable]:
+runtime.gcMarkDone()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:997 +0x3b5 fp=0x1890a06e9f40 sp=0x1890a06e9f38 pc=0x434a95
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1928 +0x2c5 fp=0x1890a06e9fc8 sp=0x1890a06e9f40 pc=0x436265
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e9fe0 sp=0x1890a06e9fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e9fe8 sp=0x1890a06e9fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 106 gp=0x1890a06e0f00 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b352f8?, 0x1?, 0x5a?, 0x25?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e2740 sp=0x1890a06e2720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e27c8 sp=0x1890a06e2740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e27e0 sp=0x1890a06e27c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e27e8 sp=0x1890a06e27e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 107 gp=0x1890a06e10e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b3c2dd?, 0x1?, 0xe?, 0x98?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e2f40 sp=0x1890a06e2f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e2fc8 sp=0x1890a06e2f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e2fe0 sp=0x1890a06e2fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e2fe8 sp=0x1890a06e2fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 108 gp=0x1890a06e12c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b60c11?, 0x1?, 0xb3?, 0x7e?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e3740 sp=0x1890a06e3720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e37c8 sp=0x1890a06e3740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e37e0 sp=0x1890a06e37c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e37e8 sp=0x1890a06e37e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 109 gp=0x1890a06e14a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x200c3c0?, 0x1?, 0x51?, 0xa4?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e3f40 sp=0x1890a06e3f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e3fc8 sp=0x1890a06e3f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e3fe0 sp=0x1890a06e3fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e3fe8 sp=0x1890a06e3fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 110 gp=0x1890a06e1680 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b2b0bd?, 0x1?, 0xd?, 0xfe?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e4740 sp=0x1890a06e4720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e47c8 sp=0x1890a06e4740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e47e0 sp=0x1890a06e47c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e47e8 sp=0x1890a06e47e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 111 gp=0x1890a06e1860 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b27f77?, 0x1?, 0xdd?, 0x81?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e4f40 sp=0x1890a06e4f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e4fc8 sp=0x1890a06e4f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e4fe0 sp=0x1890a06e4fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e4fe8 sp=0x1890a06e4fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 112 gp=0x1890a06e1a40 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b255be?, 0x1?, 0xa2?, 0x42?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e5740 sp=0x1890a06e5720 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e57c8 sp=0x1890a06e5740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e57e0 sp=0x1890a06e57c8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e57e8 sp=0x1890a06e57e0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 113 gp=0x1890a06e1c20 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af7240b2d5ec?, 0x1?, 0x91?, 0x64?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a06e5f40 sp=0x1890a06e5f20 pc=0x493bea
+runtime.gcBgMarkWorker(0x1890a06b6000)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x1890a06e5fc8 sp=0x1890a06e5f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x1890a06e5fe0 sp=0x1890a06e5fc8 pc=0x489417
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a06e5fe8 sp=0x1890a06e5fe0 pc=0x49b021
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 469 gp=0x1890a03843c0 m=5 mp=0x1890a0380008 [GC mark termination]:
+runtime.systemstack_switch()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:481 +0x8 fp=0x1890a0329968 sp=0x1890a0329958 pc=0x4994e8
+runtime.forEachP(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:2130
+runtime.gcMarkDone()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1024 +0x155 fp=0x1890a0329a08 sp=0x1890a0329968 pc=0x434835
+runtime.gcAssistAlloc(0x1890a03843c0)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcmark.go:647 +0x2e8 fp=0x1890a0329aa0 sp=0x1890a0329a08 pc=0x4389a8
+runtime.deductAssistCredit(0xa?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/malloc_stubs.go:176 +0x46 fp=0x1890a0329ac0 sp=0x1890a0329aa0 pc=0x42b2a6
+runtime.mallocgc(0x25fe0, 0x1e84e08, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/malloc.go:1116 +0xc7 fp=0x1890a0329af0 sp=0x1890a0329ac0 pc=0x4912c7
+runtime.growslice(0x1890a0cd2000, 0x1c4?, 0x1234ca8?, 0x1?, 0x1e84e08)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/slice.go:273 +0x507 fp=0x1890a0329b60 sp=0x1890a0329af0 pc=0x4967c7
+github.com/coding-hermes/hermes-canopy/internal/handler.parseSSEFrames(0x1890a057fb08, {0x1890a2612000, 0x453790})
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/handler/card_events_handler_test.go:139 +0x41c fp=0x1890a0329c88 sp=0x1890a0329b60 pc=0xfb559c
+github.com/coding-hermes/hermes-canopy/internal/handler.eventFrames(0x1890a057fb08, {0x1890a2612000, 0x453790})
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/handler/card_events_handler_test.go:148 +0x56 fp=0x1890a0329d38 sp=0x1890a0329c88 pc=0xfb56d6
+github.com/coding-hermes/hermes-canopy/internal/handler.TestCardEventsSSEBacklogLimit(0x1890a057fb08)
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/handler/card_events_handler_test.go:936 +0x96d fp=0x1890a0329f70 sp=0x1890a0329d38 pc=0xfbc3ed
+testing.tRunner(0x1890a057fb08, 0x1f1fe58)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2195 +0xea fp=0x1890a0329fc0 sp=0x1890a0329f70 pc=0x560f8a
+testing.(*T).Run.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2260 +0x1b fp=0x1890a0329fe0 sp=0x1890a0329fc0 pc=0x566f1b
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a0329fe8 sp=0x1890a0329fe0 pc=0x49b021
+created by testing.(*T).Run in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2260 +0x4d4
+
+goroutine 470 gp=0x1890a057cb40 m=nil [select]:
+runtime.gopark(0x1890a0652f88?, 0x2?, 0xf0?, 0x7?, 0x1890a0652f84?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x1890a0652e10 sp=0x1890a0652df0 pc=0x493bea
+runtime.selectgo(0x1890a0652f88, 0x1890a0652f80, 0x1890a0652fb0?, 0x0, 0x1890a057fb08?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x1890a0652f50 sp=0x1890a0652e10 pc=0x46b977
+database/sql.(*DB).connectionOpener(0x1890a07280d0, {0x1f18b38, 0x1890a068cf50})
+	/home/bunker-4c6fb29f/tools/go/src/database/sql/sql.go:1266 +0x89 fp=0x1890a0652fb8 sp=0x1890a0652f50 pc=0x8c5de9
+database/sql.OpenDB.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/database/sql/sql.go:846 +0x1f fp=0x1890a0652fe0 sp=0x1890a0652fb8 pc=0x8d081f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x1890a0652fe8 sp=0x1890a0652fe0 pc=0x49b021
+created by database/sql.OpenDB in goroutine 469
+	/home/bunker-4c6fb29f/tools/go/src/database/sql/sql.go:846 +0x135
+
+rax    0x0
+rbx    0x111be9
+rcx    0x75607369ebec
+rdx    0x6
+rdi    0x111ae9
+rsi    0x111be9
+rbp    0x756028f8c920
+rsp    0x756028f8c8e0
+r8     0x0
+r9     0x0
+r10    0x8
+r11    0x246
+r12    0x6
+r13    0x1890a05d52c0
+r14    0x16
+r15    0xffffffffffffffff
+rip    0x75607369ebec
+rflags 0x246
+cs     0x33
+fs     0x0
+gs     0x0
+FAIL	github.com/coding-hermes/hermes-canopy/internal/handler	2.390s
+ok  	github.com/coding-hermes/hermes-canopy/internal/hermes	1.392s
+ok  	github.com/coding-hermes/hermes-canopy/internal/mls	0.012s
+ok  	github.com/coding-hermes/hermes-canopy/internal/plugin	0.093s
+ok  	github.com/coding-hermes/hermes-canopy/internal/reference	0.010s
+ok  	github.com/coding-hermes/hermes-canopy/internal/relay	2.265s
+ok  	github.com/coding-hermes/hermes-canopy/internal/retrieval	0.082s
+ok  	github.com/coding-hermes/hermes-canopy/internal/search	0.079s
+ok  	github.com/coding-hermes/hermes-canopy/internal/server	4.002s
+ok  	github.com/coding-hermes/hermes-canopy/internal/service	0.085s
+ok  	github.com/coding-hermes/hermes-canopy/internal/session	0.700s
+ok  	github.com/coding-hermes/hermes-canopy/internal/sse	6.861s
+ok  	github.com/coding-hermes/hermes-canopy/internal/sync	0.078s
+ok  	github.com/coding-hermes/hermes-canopy/internal/telemetry	0.332s
+ok  	github.com/coding-hermes/hermes-canopy/internal/testutil	0.011s
+runtime/cgo: pthread_create failed: Resource temporarily unavailable
+SIGABRT: abort
+PC=0x78435989ebec m=25 sigcode=18446744073709551610
+
+goroutine 0 gp=0x82f3e2412c0 m=25 mp=0x82f3de81008 [idle]:
+runtime: g 0 gp=0x82f3e2412c0: unknown pc 0x78435989ebec
+stack: frame={sp:0x7842d1dfc8c0, fp:0x0} stack=[0x7842d15fd250,0x7842d1dfce50)
+                   7 6 5 4  3 2 1 0   f e d c  b a 9 8  0123456789abcdef
+00007842d1dfc7c0: 70096ceb 92c87a4b  a235c1e2 59059ff6  Kz...l.p...Y..5.
+00007842d1dfc7d0: 521a01e4 0ef6508f  e1659026 8b3b36b6  .P.....R.6;.&.e.
+00007842d1dfc7e0: 13bf3d4f 13bf3d4f  13bf3d4f 13bf3d4f  O=..O=..O=..O=..
+00007842d1dfc7f0: 3ccfd05d 3ccfd05d  3ccfd05d 3ccfd05d  ]..<]..<]..<]..<
+00007842d1dfc800: 8ec1c506 8ec1c506  8ec1c506 8ec1c506  ................
+00007842d1dfc810: 00000000 00000000  00000000 00000000  ................
+00007842d1dfc820: 00007842 d1dfc870  00007843 59893c9a  p...Bx...<.YCx..
+00007842d1dfc830: 3fbbd588 f2ce1ec8  00000000 00000037  .......?7.......
+00007842d1dfc840: 4133a392 00000000  00007842 d1dfc8f0  ......3A....Bx..
+00007842d1dfc850: 00000000 00000037  00007843 59a03030  7.......00.YCx..
+00007842d1dfc860: 00007842 d1dfc8f0  00007843 59a054e0  ....Bx...T.YCx..
+00007842d1dfc870: 00007842 d1dfc8b0  00007843 59860c8f  ....Bx.....YCx..
+00007842d1dfc880: 00000000 00000002  80000000 00000006  ................
+00007842d1dfc890: 00000000 00000000  00000000 00000000  ................
+00007842d1dfc8a0: 00000000 00000000  00000000 00000000  ................
+00007842d1dfc8b0: 00000000 00000000  00007843 5989ebde  ...........YCx..
+00007842d1dfc8c0: 70096ceb 92c87a4b  f0ba5a2d b1b42100  Kz...l.p.!..-Z..
+                  ^ SP
+00007842d1dfc8d0: 00007843 5985f730  00000000 00000006  0..YCx..........
+00007842d1dfc8e0: 00007842 d1dfd6c0  0000082f 3e094f00  ....Bx...O.>/...
+00007842d1dfc8f0: 0000082f 3e2412c0  ffffffff ffffffff  ..$>/...........
+00007842d1dfc900: 00007842 d1dfc920  00007843 5984527e   ...Bx..~R.YCx..
+00007842d1dfc910: 00007843 59a054e0  00007843 59a05b50  .T.YCx..P[.YCx..
+00007842d1dfc920: 00007842 d1dfc9e0  00007843 598288ff  ....Bx.....YCx..
+00007842d1dfc930: 00000000 00000020  00007843 59892631   .......1&.YCx..
+00007842d1dfc940: 7261726f 706d6574  00007843 59a054e0  temporar.T.YCx..
+00007842d1dfc950: 00000000 0000000a  00007842 d1dfd6c0  ............Bx..
+00007842d1dfc960: 0000082f 3e2412c0  ffffffff ffffffff  ..$>/...........
+00007842d1dfc970: 00007842 d1dfc9a0  00007843 59892fb3  ....Bx.../.YCx..
+00007842d1dfc980: 00000000 00000001  00007843 59a054e0  .........T.YCx..
+00007842d1dfc990: 00000000 0000000a  00007842 d1dfd6c0  ............Bx..
+00007842d1dfc9a0: 00007842 d1dfc9e0  00007843 5988ec22  ....Bx.."..YCx..
+00007842d1dfc9b0: 0000000c 00000000  00007843 59a056a0  .........V.YCx..
+runtime: g 0 gp=0x82f3e2412c0: unknown pc 0x78435989ebec
+stack: frame={sp:0x7842d1dfc8c0, fp:0x0} stack=[0x7842d15fd250,0x7842d1dfce50)
+                   7 6 5 4  3 2 1 0   f e d c  b a 9 8  0123456789abcdef
+00007842d1dfc7c0: 70096ceb 92c87a4b  a235c1e2 59059ff6  Kz...l.p...Y..5.
+00007842d1dfc7d0: 521a01e4 0ef6508f  e1659026 8b3b36b6  .P.....R.6;.&.e.
+00007842d1dfc7e0: 13bf3d4f 13bf3d4f  13bf3d4f 13bf3d4f  O=..O=..O=..O=..
+00007842d1dfc7f0: 3ccfd05d 3ccfd05d  3ccfd05d 3ccfd05d  ]..<]..<]..<]..<
+00007842d1dfc800: 8ec1c506 8ec1c506  8ec1c506 8ec1c506  ................
+00007842d1dfc810: 00000000 00000000  00000000 00000000  ................
+00007842d1dfc820: 00007842 d1dfc870  00007843 59893c9a  p...Bx...<.YCx..
+00007842d1dfc830: 3fbbd588 f2ce1ec8  00000000 00000037  .......?7.......
+00007842d1dfc840: 4133a392 00000000  00007842 d1dfc8f0  ......3A....Bx..
+00007842d1dfc850: 00000000 00000037  00007843 59a03030  7.......00.YCx..
+00007842d1dfc860: 00007842 d1dfc8f0  00007843 59a054e0  ....Bx...T.YCx..
+00007842d1dfc870: 00007842 d1dfc8b0  00007843 59860c8f  ....Bx.....YCx..
+00007842d1dfc880: 00000000 00000002  80000000 00000006  ................
+00007842d1dfc890: 00000000 00000000  00000000 00000000  ................
+00007842d1dfc8a0: 00000000 00000000  00000000 00000000  ................
+00007842d1dfc8b0: 00000000 00000000  00007843 5989ebde  ...........YCx..
+00007842d1dfc8c0: 70096ceb 92c87a4b  f0ba5a2d b1b42100  Kz...l.p.!..-Z..
+                  ^ SP
+00007842d1dfc8d0: 00007843 5985f730  00000000 00000006  0..YCx..........
+00007842d1dfc8e0: 00007842 d1dfd6c0  0000082f 3e094f00  ....Bx...O.>/...
+00007842d1dfc8f0: 0000082f 3e2412c0  ffffffff ffffffff  ..$>/...........
+00007842d1dfc900: 00007842 d1dfc920  00007843 5984527e   ...Bx..~R.YCx..
+00007842d1dfc910: 00007843 59a054e0  00007843 59a05b50  .T.YCx..P[.YCx..
+00007842d1dfc920: 00007842 d1dfc9e0  00007843 598288ff  ....Bx.....YCx..
+00007842d1dfc930: 00000000 00000020  00007843 59892631   .......1&.YCx..
+00007842d1dfc940: 7261726f 706d6574  00007843 59a054e0  temporar.T.YCx..
+00007842d1dfc950: 00000000 0000000a  00007842 d1dfd6c0  ............Bx..
+00007842d1dfc960: 0000082f 3e2412c0  ffffffff ffffffff  ..$>/...........
+00007842d1dfc970: 00007842 d1dfc9a0  00007843 59892fb3  ....Bx.../.YCx..
+00007842d1dfc980: 00000000 00000001  00007843 59a054e0  .........T.YCx..
+00007842d1dfc990: 00000000 0000000a  00007842 d1dfd6c0  ............Bx..
+00007842d1dfc9a0: 00007842 d1dfc9e0  00007843 5988ec22  ....Bx.."..YCx..
+00007842d1dfc9b0: 0000000c 00000000  00007843 59a056a0  .........V.YCx..
+
+goroutine 125 gp=0x82f3ddc54a0 m=25 mp=0x82f3de81008 [GC worker (active)]:
+runtime.systemstack_switch()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:481 +0x8 fp=0x82f3ddcbf40 sp=0x82f3ddcbf30 pc=0x4993e8
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1863 +0x1df fp=0x82f3ddcbfc8 sp=0x82f3ddcbf40 pc=0x43617f
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddcbfe0 sp=0x82f3ddcbfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddcbfe8 sp=0x82f3ddcbfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 1 gp=0x82f3db541e0 m=nil [chan receive]:
+runtime.gopark(0x784359b89ce8?, 0x784312d53848?, 0x50?, 0xe6?, 0x1cd2508?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3e885908 sp=0x82f3e8858e8 pc=0x493aea
+runtime.chanrecv(0x82f3debe480, 0x82f3e21f9ef, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/chan.go:667 +0x4ae fp=0x82f3e885980 sp=0x82f3e885908 pc=0x41ed0e
+runtime.chanrecv1(0x18?, 0x1d51100?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/chan.go:509 +0x12 fp=0x82f3e8859a8 sp=0x82f3e885980 pc=0x41e832
+testing.(*T).Run(0x82f3dec0008, {0x10a1bd3?, 0x82f3dfdfaa0?}, 0x1e01350)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2268 +0x4f2 fp=0x82f3e885a80 sp=0x82f3e8859a8 pc=0x561312
+testing.runTests.func1(0x82f3dec0008)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2744 +0x37 fp=0x82f3e885ac0 sp=0x82f3e885a80 pc=0x566fb7
+testing.tRunner(0x82f3dec0008, 0x82f3dfdfbc8)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2195 +0xea fp=0x82f3e885b10 sp=0x82f3e885ac0 pc=0x560daa
+testing.runTests({0x10b1a5b, 0x26}, {0x10c797c, 0x39}, 0x82f3debc000, {0x1eb8ff0, 0x22, 0x22}, {0xc2bb0a98f4858c71, 0x8bb73ccedd, ...})
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2742 +0x510 fp=0x82f3e885bf8 sp=0x82f3e885b10 pc=0x563370
+testing.(*M).Run(0x82f3dea6140)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2602 +0x6af fp=0x82f3e885e38 sp=0x82f3e885bf8 pc=0x561f2f
+main.main()
+	_testmain.go:114 +0x9b fp=0x82f3e885eb8 sp=0x82f3e885e38 pc=0x1009c1b
+runtime.main()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:302 +0x427 fp=0x82f3e885fe0 sp=0x82f3e885eb8 pc=0x459327
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3e885fe8 sp=0x82f3e885fe0 pc=0x49af21
+
+goroutine 2 gp=0x82f3db54d20 m=nil [force gc (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcaefa8 sp=0x82f3dcaef88 pc=0x493aea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.forcegchelper()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:387 +0xb3 fp=0x82f3dcaefe0 sp=0x82f3dcaefa8 pc=0x4595f3
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcaefe8 sp=0x82f3dcaefe0 pc=0x49af21
+created by runtime.init.7 in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:375 +0x1a
+
+goroutine 3 gp=0x82f3db552c0 m=nil [GC sweep wait]:
+runtime.gopark(0x1?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcaf788 sp=0x82f3dcaf768 pc=0x493aea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.bgsweep(0x82f3dca8080)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcsweep.go:324 +0x151 fp=0x82f3dcaf7c8 sp=0x82f3dcaf788 pc=0x441bf1
+runtime.gcenable.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:214 +0x17 fp=0x82f3dcaf7e0 sp=0x82f3dcaf7c8 pc=0x488e17
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcaf7e8 sp=0x82f3dcaf7e0 pc=0x49af21
+created by runtime.gcenable in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:214 +0x66
+
+goroutine 4 gp=0x82f3db554a0 m=nil [GC scavenge wait]:
+runtime.gopark(0x10000?, 0x7dddcb?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcaff78 sp=0x82f3dcaff58 pc=0x493aea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.(*scavengerState).park(0x1ec3c60)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcscavenge.go:425 +0x49 fp=0x82f3dcaffa8 sp=0x82f3dcaff78 pc=0x43f6e9
+runtime.bgscavenge(0x82f3dca8080)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcscavenge.go:658 +0x59 fp=0x82f3dcaffc8 sp=0x82f3dcaffa8 pc=0x43fc59
+runtime.gcenable.gowrap2()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:215 +0x17 fp=0x82f3dcaffe0 sp=0x82f3dcaffc8 pc=0x488dd7
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcaffe8 sp=0x82f3dcaffe0 pc=0x49af21
+created by runtime.gcenable in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:215 +0xa5
+
+goroutine 18 gp=0x82f3dd043c0 m=nil [GOMAXPROCS updater (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcaa788 sp=0x82f3dcaa768 pc=0x493aea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.updateMaxProcsGoroutine()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:7146 +0xe7 fp=0x82f3dcaa7e0 sp=0x82f3dcaa788 pc=0x466be7
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcaa7e8 sp=0x82f3dcaa7e0 pc=0x49af21
+created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:7134 +0x37
+
+goroutine 19 gp=0x82f3dd04960 m=nil [finalizer wait]:
+runtime.gopark(0x0?, 0x1e02020?, 0xc0?, 0xe0?, 0x2000000020?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcaae20 sp=0x82f3dcaae00 pc=0x493aea
+runtime.runFinalizers()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mfinal.go:210 +0x107 fp=0x82f3dcaafe0 sp=0x82f3dcaae20 pc=0x432c47
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcaafe8 sp=0x82f3dcaafe0 pc=0x49af21
+created by runtime.createfing in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mfinal.go:172 +0x3d
+
+goroutine 20 gp=0x82f3dd04f00 m=nil [cleanup wait]:
+runtime.gopark(0x784310154400?, 0x82f3dcab790?, 0x15?, 0x44?, 0x784310154400?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcab768 sp=0x82f3dcab748 pc=0x493aea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.(*cleanupQueue).dequeue(0x1ec4140)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mcleanup.go:522 +0xd3 fp=0x82f3dcab7a0 sp=0x82f3dcab768 pc=0x42f1f3
+runtime.runCleanups()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mcleanup.go:718 +0x45 fp=0x82f3dcab7e0 sp=0x82f3dcab7a0 pc=0x42f865
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcab7e8 sp=0x82f3dcab7e0 pc=0x49af21
+created by runtime.(*cleanupQueue).createGs in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mcleanup.go:672 +0xa5
+
+goroutine 141 gp=0x82f3dd050e0 m=nil [GC assist wait]:
+runtime.gopark(0x784359b5f920?, 0x784359b8aed8?, 0xb8?, 0x42?, 0x7842d25fddb0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dba2cd0 sp=0x82f3dba2cb0 pc=0x493aea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.gcParkAssist()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcmark.go:822 +0xf7 fp=0x82f3dba2d08 sp=0x82f3dba2cd0 pc=0x4390b7
+runtime.gcAssistAlloc(0x82f3dd050e0)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgcmark.go:672 +0x330 fp=0x82f3dba2da0 sp=0x82f3dba2d08 pc=0x4389f0
+runtime.deductAssistCredit(0x82f3dba2ddc?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/malloc_stubs.go:176 +0x46 fp=0x82f3dba2dc0 sp=0x82f3dba2da0 pc=0x42b2a6
+runtime.mallocgc(0x3a000, 0x0, 0x0)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/malloc.go:1116 +0xc7 fp=0x82f3dba2df0 sp=0x82f3dba2dc0 pc=0x4911c7
+runtime.growslice(0x82f3e620000, 0x82f3db7e000?, 0x11?, 0x11?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/slice.go:265 +0x573 fp=0x82f3dba2e60 sp=0x82f3dba2df0 pc=0x496733
+syscall.NetlinkRIB(0x16, 0x0)
+	/home/bunker-4c6fb29f/tools/go/src/syscall/netlink_linux.go:97 +0x4a6 fp=0x82f3dba2fb0 sp=0x82f3dba2e60 pc=0x4ad3c6
+net.interfaceAddrTable(0x82f3df258c8)
+	/home/bunker-4c6fb29f/tools/go/src/net/interface_linux.go:124 +0x25 fp=0x82f3dba2ff0 sp=0x82f3dba2fb0 pc=0x6a2605
+net.(*Interface).Addrs(0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/net/interface.go:82 +0x25 fp=0x82f3dba3048 sp=0x82f3dba2ff0 pc=0x6a1045
+github.com/wlynxg/anet.InterfaceAddrsByInterface(...)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/wlynxg/anet@v0.0.5/interface.go:27
+github.com/pion/transport/v4/stdnet.(*Net).UpdateInterfaces(0x82f3db631e8)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/transport/v4@v4.1.0/stdnet/net.go:51 +0x190 fp=0x82f3dba3168 sp=0x82f3dba3048 pc=0x9dcef0
+github.com/pion/transport/v4/stdnet.NewNet(...)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/transport/v4@v4.1.0/stdnet/net.go:32
+github.com/pion/ice/v4.newAgentWithConfig(0x82f3e03a408, {0x82f3df704e0, 0xe, 0x82f3df704e0?})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/ice/v4@v4.4.2/agent.go:493 +0x3d2 fp=0x82f3dba32a0 sp=0x82f3dba3168 pc=0xa3ee52
+github.com/pion/ice/v4.newAgentFromConfig(0x82f3df70340?, {0x82f3df704e0, 0xe, 0x1a})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/ice/v4@v4.4.2/agent.go:231 +0x1bc fp=0x82f3dba3498 sp=0x82f3dba32a0 pc=0xa3d1dc
+github.com/pion/ice/v4.NewAgentWithOptions(...)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/ice/v4@v4.4.2/agent.go:199
+github.com/pion/webrtc/v4.(*ICEGatherer).createAgent(0x82f3df70340)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/icegatherer.go:171 +0xfa fp=0x82f3dba36b0 sp=0x82f3dba3498 pc=0xa9cf1a
+github.com/pion/webrtc/v4.(*ICEGatherer).GetLocalParameters(0x82f3df70340)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/icegatherer.go:577 +0x2f fp=0x82f3dba3720 sp=0x82f3dba36b0 pc=0xaa004f
+github.com/pion/webrtc/v4.(*PeerConnection).generateUnmatchedSDP(0x82f3df3e008, {0x0, 0x0, 0x82f3df13470?}, 0x80?)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/peerconnection.go:2879 +0x14e fp=0x82f3dba3b58 sp=0x82f3dba3720 pc=0xabd98e
+github.com/pion/webrtc/v4.(*PeerConnection).CreateOffer(0x82f3df3e008, 0x0)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/peerconnection.go:766 +0x32c fp=0x82f3dba3c78 sp=0x82f3dba3b58 pc=0xab176c
+github.com/coding-hermes/hermes-canopy/internal/transport.(*pionPeerConnection).CreateOffer(0x82f3df364c0, {0x82f3df61570?, 0x4a817c800?})
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/transport/webrtc_production.go:79 +0x9e fp=0x82f3dba3cd0 sp=0x82f3dba3c78 pc=0xb04fbe
+github.com/coding-hermes/hermes-canopy/internal/transport.roundTripOnce(0x18?, {0x1ded0a8, 0x82f3de82008}, 0x4a817c800)
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/transport/webrtc_production_test.go:118 +0x37c fp=0x82f3dba3ef8 sp=0x82f3dba3cd0 pc=0xb0f47c
+github.com/coding-hermes/hermes-canopy/internal/transport.TestPionDataChannelRoundTrip(0x82f3def5208)
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/transport/webrtc_production_test.go:90 +0x1c7 fp=0x82f3dba3f70 sp=0x82f3dba3ef8 pc=0xb0f087
+testing.tRunner(0x82f3def5208, 0x1e01350)
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2195 +0xea fp=0x82f3dba3fc0 sp=0x82f3dba3f70 pc=0x560daa
+testing.(*T).Run.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2260 +0x1b fp=0x82f3dba3fe0 sp=0x82f3dba3fc0 pc=0x566d3b
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dba3fe8 sp=0x82f3dba3fe0 pc=0x49af21
+created by testing.(*T).Run in goroutine 1
+	/home/bunker-4c6fb29f/tools/go/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62 gp=0x82f3de84b40 m=nil [select]:
+runtime.gopark(0x82f3def1fa8?, 0x2?, 0x0?, 0x0?, 0x82f3def1f8c?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3def1e18 sp=0x82f3def1df8 pc=0x493aea
+runtime.selectgo(0x82f3def1fa8, 0x82f3def1f88, 0x0?, 0x0, 0x0?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3def1f58 sp=0x82f3def1e18 pc=0x46b977
+github.com/coding-hermes/hermes-canopy/internal/transport.(*SSEAdapter).Receive.func1()
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/transport/sse_adapter.go:179 +0xa5 fp=0x82f3def1fe0 sp=0x82f3def1f58 pc=0xb10985
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3def1fe8 sp=0x82f3def1fe0 pc=0x49af21
+created by github.com/coding-hermes/hermes-canopy/internal/transport.(*SSEAdapter).Receive in goroutine 59
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/transport/sse_adapter.go:178 +0x14e
+
+goroutine 26 gp=0x82f3de850e0 m=nil [select]:
+runtime.gopark(0x82f3ddc9730?, 0x2?, 0x5?, 0x6e?, 0x82f3ddc96ec?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddc9550 sp=0x82f3ddc9530 pc=0x493aea
+runtime.selectgo(0x82f3ddc9730, 0x82f3ddc96e8, 0x108944a?, 0x0, 0x1087bef?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3ddc9690 sp=0x82f3ddc9550 pc=0x46b977
+github.com/coding-hermes/hermes-canopy/internal/transport.(*WebRTCAdapter).handleSignals(0x82f3db900c0, {0x1df9408, 0x82f3dea42d0}, 0x82f3dcd8e70, 0x82f3dcd8ee0)
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/transport/webrtc_adapter.go:284 +0xcf fp=0x82f3ddc97a8 sp=0x82f3ddc9690 pc=0xb0254f
+github.com/coding-hermes/hermes-canopy/internal/transport.(*WebRTCAdapter).Connect.gowrap1()
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/transport/webrtc_adapter.go:265 +0x27 fp=0x82f3ddc97e0 sp=0x82f3ddc97a8 pc=0xb10e87
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddc97e8 sp=0x82f3ddc97e0 pc=0x49af21
+created by github.com/coding-hermes/hermes-canopy/internal/transport.(*WebRTCAdapter).Connect in goroutine 25
+	/home/bunker-4c6fb29f/qa-hermes-canopy/internal/transport/webrtc_adapter.go:265 +0xb4f
+
+goroutine 66 gp=0x82f3dd9a000 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3deec740 sp=0x82f3deec720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3deec7c8 sp=0x82f3deec740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3deec7e0 sp=0x82f3deec7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3deec7e8 sp=0x82f3deec7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 67 gp=0x82f3dd9a1e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3deecf40 sp=0x82f3deecf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3deecfc8 sp=0x82f3deecf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3deecfe0 sp=0x82f3deecfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3deecfe8 sp=0x82f3deecfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 68 gp=0x82f3dd9a3c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3deed740 sp=0x82f3deed720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3deed7c8 sp=0x82f3deed740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3deed7e0 sp=0x82f3deed7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3deed7e8 sp=0x82f3deed7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 69 gp=0x82f3dd9a5a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3deedf40 sp=0x82f3deedf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3deedfc8 sp=0x82f3deedf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3deedfe0 sp=0x82f3deedfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3deedfe8 sp=0x82f3deedfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 70 gp=0x82f3dd9a780 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3deee740 sp=0x82f3deee720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3deee7c8 sp=0x82f3deee740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3deee7e0 sp=0x82f3deee7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3deee7e8 sp=0x82f3deee7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 71 gp=0x82f3dd9a960 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3deeef40 sp=0x82f3deeef20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3deeefc8 sp=0x82f3deeef40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3deeefe0 sp=0x82f3deeefc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3deeefe8 sp=0x82f3deeefe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 72 gp=0x82f3dd9ab40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3deef740 sp=0x82f3deef720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3deef7c8 sp=0x82f3deef740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3deef7e0 sp=0x82f3deef7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3deef7e8 sp=0x82f3deef7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 73 gp=0x82f3dd9ad20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3deeff40 sp=0x82f3deeff20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3deeffc8 sp=0x82f3deeff40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3deeffe0 sp=0x82f3deeffc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3deeffe8 sp=0x82f3deeffe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 74 gp=0x82f3dd9af00 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda2740 sp=0x82f3dda2720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda27c8 sp=0x82f3dda2740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda27e0 sp=0x82f3dda27c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda27e8 sp=0x82f3dda27e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 75 gp=0x82f3dd9b0e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda2f40 sp=0x82f3dda2f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda2fc8 sp=0x82f3dda2f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda2fe0 sp=0x82f3dda2fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda2fe8 sp=0x82f3dda2fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 76 gp=0x82f3dd9b2c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda3740 sp=0x82f3dda3720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda37c8 sp=0x82f3dda3740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda37e0 sp=0x82f3dda37c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda37e8 sp=0x82f3dda37e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 77 gp=0x82f3dd9b4a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda3f40 sp=0x82f3dda3f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda3fc8 sp=0x82f3dda3f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda3fe0 sp=0x82f3dda3fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda3fe8 sp=0x82f3dda3fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 78 gp=0x82f3dd9b680 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda4740 sp=0x82f3dda4720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda47c8 sp=0x82f3dda4740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda47e0 sp=0x82f3dda47c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda47e8 sp=0x82f3dda47e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 79 gp=0x82f3dd9b860 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda4f40 sp=0x82f3dda4f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda4fc8 sp=0x82f3dda4f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda4fe0 sp=0x82f3dda4fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda4fe8 sp=0x82f3dda4fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 80 gp=0x82f3dd9ba40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda5740 sp=0x82f3dda5720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda57c8 sp=0x82f3dda5740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda57e0 sp=0x82f3dda57c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda57e8 sp=0x82f3dda57e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 81 gp=0x82f3dd9bc20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda5f40 sp=0x82f3dda5f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda5fc8 sp=0x82f3dda5f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda5fe0 sp=0x82f3dda5fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda5fe8 sp=0x82f3dda5fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 82 gp=0x82f3ddaa000 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dd9e740 sp=0x82f3dd9e720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dd9e7c8 sp=0x82f3dd9e740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dd9e7e0 sp=0x82f3dd9e7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dd9e7e8 sp=0x82f3dd9e7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 83 gp=0x82f3ddaa1e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dd9ef40 sp=0x82f3dd9ef20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dd9efc8 sp=0x82f3dd9ef40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dd9efe0 sp=0x82f3dd9efc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dd9efe8 sp=0x82f3dd9efe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 84 gp=0x82f3ddaa3c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dd9f740 sp=0x82f3dd9f720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dd9f7c8 sp=0x82f3dd9f740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dd9f7e0 sp=0x82f3dd9f7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dd9f7e8 sp=0x82f3dd9f7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 85 gp=0x82f3ddaa5a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dd9ff40 sp=0x82f3dd9ff20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dd9ffc8 sp=0x82f3dd9ff40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dd9ffe0 sp=0x82f3dd9ffc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dd9ffe8 sp=0x82f3dd9ffe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 86 gp=0x82f3ddaa780 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda0740 sp=0x82f3dda0720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda07c8 sp=0x82f3dda0740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda07e0 sp=0x82f3dda07c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda07e8 sp=0x82f3dda07e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 87 gp=0x82f3ddaa960 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda0f40 sp=0x82f3dda0f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda0fc8 sp=0x82f3dda0f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda0fe0 sp=0x82f3dda0fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda0fe8 sp=0x82f3dda0fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 88 gp=0x82f3ddaab40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda1740 sp=0x82f3dda1720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda17c8 sp=0x82f3dda1740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda17e0 sp=0x82f3dda17c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda17e8 sp=0x82f3dda17e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 89 gp=0x82f3ddaad20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dda1f40 sp=0x82f3dda1f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3dda1fc8 sp=0x82f3dda1f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3dda1fe0 sp=0x82f3dda1fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dda1fe8 sp=0x82f3dda1fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 90 gp=0x82f3ddaaf00 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb0740 sp=0x82f3ddb0720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb07c8 sp=0x82f3ddb0740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb07e0 sp=0x82f3ddb07c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb07e8 sp=0x82f3ddb07e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 91 gp=0x82f3ddab0e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb0f40 sp=0x82f3ddb0f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb0fc8 sp=0x82f3ddb0f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb0fe0 sp=0x82f3ddb0fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb0fe8 sp=0x82f3ddb0fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 92 gp=0x82f3ddab2c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb1740 sp=0x82f3ddb1720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb17c8 sp=0x82f3ddb1740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb17e0 sp=0x82f3ddb17c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb17e8 sp=0x82f3ddb17e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 93 gp=0x82f3ddab4a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb1f40 sp=0x82f3ddb1f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb1fc8 sp=0x82f3ddb1f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb1fe0 sp=0x82f3ddb1fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb1fe8 sp=0x82f3ddb1fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 94 gp=0x82f3ddab680 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb2740 sp=0x82f3ddb2720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb27c8 sp=0x82f3ddb2740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb27e0 sp=0x82f3ddb27c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb27e8 sp=0x82f3ddb27e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 95 gp=0x82f3ddab860 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb2f40 sp=0x82f3ddb2f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb2fc8 sp=0x82f3ddb2f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb2fe0 sp=0x82f3ddb2fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb2fe8 sp=0x82f3ddb2fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 96 gp=0x82f3ddaba40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb3740 sp=0x82f3ddb3720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb37c8 sp=0x82f3ddb3740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb37e0 sp=0x82f3ddb37c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb37e8 sp=0x82f3ddb37e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 97 gp=0x82f3ddabc20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb3f40 sp=0x82f3ddb3f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb3fc8 sp=0x82f3ddb3f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb3fe0 sp=0x82f3ddb3fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb3fe8 sp=0x82f3ddb3fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 98 gp=0x82f3ddb6000 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddac740 sp=0x82f3ddac720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddac7c8 sp=0x82f3ddac740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddac7e0 sp=0x82f3ddac7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddac7e8 sp=0x82f3ddac7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 99 gp=0x82f3ddb61e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddacf40 sp=0x82f3ddacf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddacfc8 sp=0x82f3ddacf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddacfe0 sp=0x82f3ddacfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddacfe8 sp=0x82f3ddacfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 100 gp=0x82f3ddb63c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddad740 sp=0x82f3ddad720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddad7c8 sp=0x82f3ddad740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddad7e0 sp=0x82f3ddad7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddad7e8 sp=0x82f3ddad7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 101 gp=0x82f3ddb65a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddadf40 sp=0x82f3ddadf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddadfc8 sp=0x82f3ddadf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddadfe0 sp=0x82f3ddadfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddadfe8 sp=0x82f3ddadfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 102 gp=0x82f3ddb6780 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddae740 sp=0x82f3ddae720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddae7c8 sp=0x82f3ddae740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddae7e0 sp=0x82f3ddae7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddae7e8 sp=0x82f3ddae7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 103 gp=0x82f3ddb6960 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddaef40 sp=0x82f3ddaef20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddaefc8 sp=0x82f3ddaef40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddaefe0 sp=0x82f3ddaefc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddaefe8 sp=0x82f3ddaefe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 104 gp=0x82f3ddb6b40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddaf740 sp=0x82f3ddaf720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddaf7c8 sp=0x82f3ddaf740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddaf7e0 sp=0x82f3ddaf7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddaf7e8 sp=0x82f3ddaf7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 105 gp=0x82f3ddb6d20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddaff40 sp=0x82f3ddaff20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddaffc8 sp=0x82f3ddaff40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddaffe0 sp=0x82f3ddaffc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddaffe8 sp=0x82f3ddaffe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 106 gp=0x82f3ddb6f00 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbc740 sp=0x82f3ddbc720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbc7c8 sp=0x82f3ddbc740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbc7e0 sp=0x82f3ddbc7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbc7e8 sp=0x82f3ddbc7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 107 gp=0x82f3ddb70e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbcb3ef?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbcf40 sp=0x82f3ddbcf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbcfc8 sp=0x82f3ddbcf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbcfe0 sp=0x82f3ddbcfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbcfe8 sp=0x82f3ddbcfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 108 gp=0x82f3ddb72c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721db6d8c5?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbd740 sp=0x82f3ddbd720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbd7c8 sp=0x82f3ddbd740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbd7e0 sp=0x82f3ddbd7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbd7e8 sp=0x82f3ddbd7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 109 gp=0x82f3ddb74a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbdcdbb?, 0x1?, 0xb8?, 0x1?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbdf40 sp=0x82f3ddbdf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbdfc8 sp=0x82f3ddbdf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbdfe0 sp=0x82f3ddbdfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbdfe8 sp=0x82f3ddbdfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 110 gp=0x82f3ddb7680 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbf1900?, 0x1?, 0xaf?, 0xc4?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbe740 sp=0x82f3ddbe720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbe7c8 sp=0x82f3ddbe740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbe7e0 sp=0x82f3ddbe7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbe7e8 sp=0x82f3ddbe7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 111 gp=0x82f3ddb7860 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721db6e0d5?, 0x3?, 0x7c?, 0x3f?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbef40 sp=0x82f3ddbef20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbefc8 sp=0x82f3ddbef40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbefe0 sp=0x82f3ddbefc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbefe8 sp=0x82f3ddbefe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 112 gp=0x82f3ddb7a40 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbeea1c?, 0x1?, 0xa3?, 0xfc?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbf740 sp=0x82f3ddbf720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbf7c8 sp=0x82f3ddbf740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbf7e0 sp=0x82f3ddbf7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbf7e8 sp=0x82f3ddbf7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 113 gp=0x82f3ddb7c20 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbd9fbe?, 0x1?, 0xba?, 0x58?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbff40 sp=0x82f3ddbff20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbffc8 sp=0x82f3ddbff40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbffe0 sp=0x82f3ddbffc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbffe8 sp=0x82f3ddbffe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 114 gp=0x82f3ddc4000 m=nil [GC worker (idle)]:
+runtime.gopark(0x1ee9c60?, 0x1?, 0x82?, 0xba?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb8740 sp=0x82f3ddb8720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb87c8 sp=0x82f3ddb8740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb87e0 sp=0x82f3ddb87c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb87e8 sp=0x82f3ddb87e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 115 gp=0x82f3ddc41e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbfcb14?, 0x1?, 0x73?, 0x16?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb8f40 sp=0x82f3ddb8f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb8fc8 sp=0x82f3ddb8f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb8fe0 sp=0x82f3ddb8fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb8fe8 sp=0x82f3ddb8fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 116 gp=0x82f3ddc43c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbec1b8?, 0x1?, 0x14?, 0x27?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb9740 sp=0x82f3ddb9720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb97c8 sp=0x82f3ddb9740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb97e0 sp=0x82f3ddb97c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb97e8 sp=0x82f3ddb97e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 117 gp=0x82f3ddc45a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbe3e9b?, 0x1?, 0xc0?, 0x37?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddb9f40 sp=0x82f3ddb9f20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddb9fc8 sp=0x82f3ddb9f40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddb9fe0 sp=0x82f3ddb9fc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddb9fe8 sp=0x82f3ddb9fe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 118 gp=0x82f3ddc4780 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbf09bc?, 0x1?, 0x15?, 0xdf?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddba740 sp=0x82f3ddba720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddba7c8 sp=0x82f3ddba740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddba7e0 sp=0x82f3ddba7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddba7e8 sp=0x82f3ddba7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 119 gp=0x82f3ddc4960 m=nil [GC worker (idle)]:
+runtime.gopark(0x1ee9c60?, 0x1?, 0x66?, 0x81?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbaf40 sp=0x82f3ddbaf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbafc8 sp=0x82f3ddbaf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbafe0 sp=0x82f3ddbafc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbafe8 sp=0x82f3ddbafe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 120 gp=0x82f3ddc4b40 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbc3d58?, 0x1?, 0x18?, 0xe5?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbb740 sp=0x82f3ddbb720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbb7c8 sp=0x82f3ddbb740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbb7e0 sp=0x82f3ddbb7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbb7e8 sp=0x82f3ddbb7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 121 gp=0x82f3ddc4d20 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbf44cb?, 0x3?, 0xd2?, 0xf?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddbbf40 sp=0x82f3ddbbf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddbbfc8 sp=0x82f3ddbbf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddbbfe0 sp=0x82f3ddbbfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddbbfe8 sp=0x82f3ddbbfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 122 gp=0x82f3ddc4f00 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721db80af3?, 0x3?, 0xeb?, 0x65?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddca740 sp=0x82f3ddca720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddca7c8 sp=0x82f3ddca740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddca7e0 sp=0x82f3ddca7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddca7e8 sp=0x82f3ddca7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 123 gp=0x82f3ddc50e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x1ee9c60?, 0x1?, 0x55?, 0x8e?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddcaf40 sp=0x82f3ddcaf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddcafc8 sp=0x82f3ddcaf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddcafe0 sp=0x82f3ddcafc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddcafe8 sp=0x82f3ddcafe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 124 gp=0x82f3ddc52c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbcffd3?, 0x1?, 0xa1?, 0x61?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddcb740 sp=0x82f3ddcb720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddcb7c8 sp=0x82f3ddcb740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddcb7e0 sp=0x82f3ddcb7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddcb7e8 sp=0x82f3ddcb7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 126 gp=0x82f3ddc5680 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721db8c0b6?, 0x3?, 0xfe?, 0x3f?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddcc740 sp=0x82f3ddcc720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddcc7c8 sp=0x82f3ddcc740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddcc7e0 sp=0x82f3ddcc7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddcc7e8 sp=0x82f3ddcc7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 127 gp=0x82f3ddc5860 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbfc28c?, 0x1?, 0x31?, 0x98?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddccf40 sp=0x82f3ddccf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddccfc8 sp=0x82f3ddccf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddccfe0 sp=0x82f3ddccfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddccfe8 sp=0x82f3ddccfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 128 gp=0x82f3ddc5a40 m=nil [GC worker (idle)]:
+runtime.gopark(0x66af721dbdc945?, 0x3?, 0x92?, 0x1c?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddcd740 sp=0x82f3ddcd720 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddcd7c8 sp=0x82f3ddcd740 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddcd7e0 sp=0x82f3ddcd7c8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddcd7e8 sp=0x82f3ddcd7e0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 129 gp=0x82f3ddc5c20 m=nil [GC worker (idle)]:
+runtime.gopark(0x1ee9c60?, 0x1?, 0x83?, 0xc4?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3ddcdf40 sp=0x82f3ddcdf20 pc=0x493aea
+runtime.gcBgMarkWorker(0x82f3dd96070)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1807 +0xeb fp=0x82f3ddcdfc8 sp=0x82f3ddcdf40 pc=0x43608b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0x17 fp=0x82f3ddcdfe0 sp=0x82f3ddcdfc8 pc=0x489317
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3ddcdfe8 sp=0x82f3ddcdfe0 pc=0x49af21
+created by runtime.gcBgMarkStartWorkers in goroutine 61
+	/home/bunker-4c6fb29f/tools/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 155 gp=0x82f3de85680 m=nil [select]:
+runtime.gopark(0x82f3dcbfe60?, 0x2?, 0x32?, 0x84?, 0x82f3dcbfd38?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcbfba0 sp=0x82f3dcbfb80 pc=0x493aea
+runtime.selectgo(0x82f3dcbfe60, 0x82f3dcbfd34, 0x82f3dcbff00?, 0x0, 0x0?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3dcbfce0 sp=0x82f3dcbfba0 pc=0x46b977
+github.com/pion/interceptor/pkg/nack.(*GeneratorInterceptor).loop(0x82f3de32150, {0x1dee528, 0x82f3df60af0})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/nack/generator_interceptor.go:164 +0x1d9 fp=0x82f3dcbffb8 sp=0x82f3dcbfce0 pc=0xa79079
+github.com/pion/interceptor/pkg/nack.(*GeneratorInterceptor).BindRTCPWriter.gowrap2()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/nack/generator_interceptor.go:91 +0x1f fp=0x82f3dcbffe0 sp=0x82f3dcbffb8 pc=0xa7ad1f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcbffe8 sp=0x82f3dcbffe0 pc=0x49af21
+created by github.com/pion/interceptor/pkg/nack.(*GeneratorInterceptor).BindRTCPWriter in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/nack/generator_interceptor.go:91 +0x106
+
+goroutine 156 gp=0x82f3e2414a0 m=nil [select]:
+runtime.gopark(0x82f3dcac758?, 0x2?, 0x32?, 0x84?, 0x82f3dcac714?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcac598 sp=0x82f3dcac578 pc=0x493aea
+runtime.selectgo(0x82f3dcac758, 0x82f3dcac710, 0x100000000000000?, 0x0, 0x0?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3dcac6d8 sp=0x82f3dcac598 pc=0x46b977
+github.com/pion/interceptor/pkg/report.(*ReceiverInterceptor).loop(0x82f3df33780, {0x1dee528, 0x82f3df60af0})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/receiver_interceptor.go:107 +0x16b fp=0x82f3dcac7b8 sp=0x82f3dcac6d8 pc=0xa7bdcb
+github.com/pion/interceptor/pkg/report.(*ReceiverInterceptor).BindRTCPWriter.gowrap2()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/receiver_interceptor.go:96 +0x1f fp=0x82f3dcac7e0 sp=0x82f3dcac7b8 pc=0xa7d71f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcac7e8 sp=0x82f3dcac7e0 pc=0x49af21
+created by github.com/pion/interceptor/pkg/report.(*ReceiverInterceptor).BindRTCPWriter in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/receiver_interceptor.go:96 +0x106
+
+goroutine 157 gp=0x82f3e241680 m=nil [select]:
+runtime.gopark(0x82f3dcae750?, 0x2?, 0x5?, 0x12?, 0x82f3dcae704?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcae588 sp=0x82f3dcae568 pc=0x493aea
+runtime.selectgo(0x82f3dcae750, 0x82f3dcae700, 0x0?, 0x0, 0x82f3dcae760?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3dcae6c8 sp=0x82f3dcae588 pc=0x46b977
+github.com/pion/interceptor/pkg/report.(*SenderInterceptor).loop(0x82f3df76640, {0x1dee528, 0x82f3df60af0})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/sender_interceptor.go:123 +0x1c5 fp=0x82f3dcae7b8 sp=0x82f3dcae6c8 pc=0xa7cfe5
+github.com/pion/interceptor/pkg/report.(*SenderInterceptor).BindRTCPWriter.gowrap2()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/sender_interceptor.go:107 +0x1f fp=0x82f3dcae7e0 sp=0x82f3dcae7b8 pc=0xa7de7f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcae7e8 sp=0x82f3dcae7e0 pc=0x49af21
+created by github.com/pion/interceptor/pkg/report.(*SenderInterceptor).BindRTCPWriter in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/sender_interceptor.go:107 +0x10c
+
+goroutine 158 gp=0x82f3e241860 m=nil [select]:
+runtime.gopark(0x82f3dcb0f50?, 0x2?, 0x0?, 0x0?, 0x82f3dcb0f14?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcb0d90 sp=0x82f3dcb0d70 pc=0x493aea
+runtime.selectgo(0x82f3dcb0f50, 0x82f3dcb0f10, 0x0?, 0x0, 0x0?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3dcb0ed0 sp=0x82f3dcb0d90 pc=0x46b977
+github.com/pion/interceptor/pkg/twcc.(*SenderInterceptor).loop(0x82f3de321c0, {0x1dee528, 0x82f3dea2b80})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/twcc/sender_interceptor.go:206 +0xfa fp=0x82f3dcb0fb8 sp=0x82f3dcb0ed0 pc=0xa8527a
+github.com/pion/interceptor/pkg/twcc.(*SenderInterceptor).BindRTCPWriter.gowrap2()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/twcc/sender_interceptor.go:110 +0x1f fp=0x82f3dcb0fe0 sp=0x82f3dcb0fb8 pc=0xa8675f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcb0fe8 sp=0x82f3dcb0fe0 pc=0x49af21
+created by github.com/pion/interceptor/pkg/twcc.(*SenderInterceptor).BindRTCPWriter in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/twcc/sender_interceptor.go:110 +0x150
+
+goroutine 159 gp=0x82f3e241a40 m=nil [select]:
+runtime.gopark(0x82f3dcc1e60?, 0x2?, 0xaa?, 0x83?, 0x82f3dcc1d38?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcc1ba0 sp=0x82f3dcc1b80 pc=0x493aea
+runtime.selectgo(0x82f3dcc1e60, 0x82f3dcc1d34, 0x82f3dcc1f00?, 0x0, 0x0?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3dcc1ce0 sp=0x82f3dcc1ba0 pc=0x46b977
+github.com/pion/interceptor/pkg/nack.(*GeneratorInterceptor).loop(0x82f3de32230, {0x1dee528, 0x82f3df61510})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/nack/generator_interceptor.go:164 +0x1d9 fp=0x82f3dcc1fb8 sp=0x82f3dcc1ce0 pc=0xa79079
+github.com/pion/interceptor/pkg/nack.(*GeneratorInterceptor).BindRTCPWriter.gowrap2()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/nack/generator_interceptor.go:91 +0x1f fp=0x82f3dcc1fe0 sp=0x82f3dcc1fb8 pc=0xa7ad1f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcc1fe8 sp=0x82f3dcc1fe0 pc=0x49af21
+created by github.com/pion/interceptor/pkg/nack.(*GeneratorInterceptor).BindRTCPWriter in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/nack/generator_interceptor.go:91 +0x106
+
+goroutine 160 gp=0x82f3e241c20 m=nil [select]:
+runtime.gopark(0x82f3dcb1f58?, 0x2?, 0xaa?, 0x83?, 0x82f3dcb1f14?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcc3d98 sp=0x82f3dcc3d78 pc=0x493aea
+runtime.selectgo(0x82f3dcc3f58, 0x82f3dcb1f10, 0x0?, 0x0, 0x0?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3dcc3ed8 sp=0x82f3dcc3d98 pc=0x46b977
+github.com/pion/interceptor/pkg/report.(*ReceiverInterceptor).loop(0x82f3df4c700, {0x1dee528, 0x82f3df61510})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/receiver_interceptor.go:107 +0x16b fp=0x82f3dcc3fb8 sp=0x82f3dcc3ed8 pc=0xa7bdcb
+github.com/pion/interceptor/pkg/report.(*ReceiverInterceptor).BindRTCPWriter.gowrap2()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/receiver_interceptor.go:96 +0x1f fp=0x82f3dcc3fe0 sp=0x82f3dcc3fb8 pc=0xa7d71f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcc3fe8 sp=0x82f3dcc3fe0 pc=0x49af21
+created by github.com/pion/interceptor/pkg/report.(*ReceiverInterceptor).BindRTCPWriter in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/receiver_interceptor.go:96 +0x106
+
+goroutine 161 gp=0x82f3de85860 m=nil [select]:
+runtime.gopark(0x82f3dcacf50?, 0x2?, 0x5?, 0x12?, 0x82f3dcacf04?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3df92d88 sp=0x82f3df92d68 pc=0x493aea
+runtime.selectgo(0x82f3df92f50, 0x82f3dcacf00, 0x0?, 0x0, 0x0?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3df92ec8 sp=0x82f3df92d88 pc=0x46b977
+github.com/pion/interceptor/pkg/report.(*SenderInterceptor).loop(0x82f3df76b40, {0x1dee528, 0x82f3df61510})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/sender_interceptor.go:123 +0x1c5 fp=0x82f3df92fb8 sp=0x82f3df92ec8 pc=0xa7cfe5
+github.com/pion/interceptor/pkg/report.(*SenderInterceptor).BindRTCPWriter.gowrap2()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/sender_interceptor.go:107 +0x1f fp=0x82f3df92fe0 sp=0x82f3df92fb8 pc=0xa7de7f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3df92fe8 sp=0x82f3df92fe0 pc=0x49af21
+created by github.com/pion/interceptor/pkg/report.(*SenderInterceptor).BindRTCPWriter in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/report/sender_interceptor.go:107 +0x10c
+
+goroutine 162 gp=0x82f3de85a40 m=nil [select]:
+runtime.gopark(0x82f3dcad750?, 0x2?, 0x0?, 0x0?, 0x82f3dcad714?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcad590 sp=0x82f3dcad570 pc=0x493aea
+runtime.selectgo(0x82f3dcad750, 0x82f3dcad710, 0x0?, 0x0, 0x0?, 0x1)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/select.go:351 +0xa97 fp=0x82f3dcad6d0 sp=0x82f3dcad590 pc=0x46b977
+github.com/pion/interceptor/pkg/twcc.(*SenderInterceptor).loop(0x82f3de322a0, {0x1dee528, 0x82f3dea3360})
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/twcc/sender_interceptor.go:206 +0xfa fp=0x82f3dcad7b8 sp=0x82f3dcad6d0 pc=0xa8527a
+github.com/pion/interceptor/pkg/twcc.(*SenderInterceptor).BindRTCPWriter.gowrap2()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/twcc/sender_interceptor.go:110 +0x1f fp=0x82f3dcad7e0 sp=0x82f3dcad7b8 pc=0xa8675f
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcad7e8 sp=0x82f3dcad7e0 pc=0x49af21
+created by github.com/pion/interceptor/pkg/twcc.(*SenderInterceptor).BindRTCPWriter in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/interceptor@v0.1.48/pkg/twcc/sender_interceptor.go:110 +0x150
+
+goroutine 163 gp=0x82f3de85c20 m=nil [sync.Mutex.Lock]:
+runtime.gopark(0x1ecc960?, 0x0?, 0x70?, 0x67?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:474 +0xca fp=0x82f3dcadc50 sp=0x82f3dcadc30 pc=0x493aea
+runtime.goparkunlock(...)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/proc.go:480
+runtime.semacquire1(0x82f3df3e01c, 0x0, 0x3, 0x2, 0x16)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/sema.go:192 +0x232 fp=0x82f3dcadcb8 sp=0x82f3dcadc50 pc=0x46c712
+internal/sync.runtime_SemacquireMutex(0x0?, 0x0?, 0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/runtime/sema.go:95 +0x25 fp=0x82f3dcadcf0 sp=0x82f3dcadcb8 pc=0x4951e5
+internal/sync.(*Mutex).lockSlow(0x82f3df3e018)
+	/home/bunker-4c6fb29f/tools/go/src/internal/sync/mutex.go:149 +0x15a fp=0x82f3dcadd40 sp=0x82f3dcadcf0 pc=0x4a3b7a
+internal/sync.(*Mutex).Lock(...)
+	/home/bunker-4c6fb29f/tools/go/src/internal/sync/mutex.go:70
+sync.(*Mutex).Lock(...)
+	/home/bunker-4c6fb29f/tools/go/src/sync/mutex.go:46
+sync.(*RWMutex).Lock(0x0?)
+	/home/bunker-4c6fb29f/tools/go/src/sync/rwmutex.go:150 +0x31 fp=0x82f3dcadd70 sp=0x82f3dcadd40 pc=0x4a5531
+github.com/pion/webrtc/v4.(*PeerConnection).checkNegotiationNeeded(0x82f3df3e008)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/peerconnection.go:391 +0x4c fp=0x82f3dcadf50 sp=0x82f3dcadd70 pc=0xaaf10c
+github.com/pion/webrtc/v4.(*PeerConnection).negotiationNeededOp(0x82f3df3e008)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/peerconnection.go:367 +0x58 fp=0x82f3dcadf78 sp=0x82f3dcadf50 pc=0xaaefb8
+github.com/pion/webrtc/v4.(*PeerConnection).negotiationNeededOp-fm()
+	<autogenerated>:1 +0x17 fp=0x82f3dcadf90 sp=0x82f3dcadf78 pc=0xaedad7
+github.com/pion/webrtc/v4.(*operations).start(0x82f3df13470)
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/operations.go:151 +0x52 fp=0x82f3dcadfc8 sp=0x82f3dcadf90 pc=0xaad7f2
+github.com/pion/webrtc/v4.(*operations).tryEnqueue.gowrap1()
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/operations.go:62 +0x17 fp=0x82f3dcadfe0 sp=0x82f3dcadfc8 pc=0xae4a37
+runtime.goexit({})
+	/home/bunker-4c6fb29f/tools/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0x82f3dcadfe8 sp=0x82f3dcadfe0 pc=0x49af21
+created by github.com/pion/webrtc/v4.(*operations).tryEnqueue in goroutine 141
+	/home/bunker-4c6fb29f/go/pkg/mod/github.com/pion/webrtc/v4@v4.2.20/operations.go:62 +0x1ce
+
+rax    0x0
+rbx    0x111d64
+rcx    0x78435989ebec
+rdx    0x6
+rdi    0x111af8
+rsi    0x111d64
+rbp    0x7842d1dfc900
+rsp    0x7842d1dfc8c0
+r8     0x0
+r9     0x0
+r10    0x8
+r11    0x246
+r12    0x6
+r13    0x82f3e094f00
+r14    0x16
+r15    0xffffffffffffffff
+rip    0x78435989ebec
+rflags 0x246
+cs     0x33
+fs     0x0
+gs     0x0
+FAIL	github.com/coding-hermes/hermes-canopy/internal/transport	1.788s
+ok  	github.com/coding-hermes/hermes-canopy/internal/updater	0.094s
+ok  	github.com/coding-hermes/hermes-canopy/internal/wailsbridge	1.052s
+ok  	github.com/coding-hermes/hermes-canopy/internal/webui	0.085s
+ok  	github.com/coding-hermes/hermes-canopy/migrations	0.213s
+FAIL
