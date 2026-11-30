@@ -29,7 +29,7 @@ LDFLAGS   = -ldflags="-X main.version=$(VERSION) -X main.commit=$(COMMIT) -X mai
 HTTP_ADDR ?= :8091
 DB_PORT   ?= 5437
 
-.PHONY: all build deploy install-deploy-timer build-embed build-ui test test-short test-chaos-disconnect test-proxy validate-release-manifest-publication validate-wails-desktop test-wails-desktop-contract build-wails docs-check docs-check-test ci-pin-check vet lint tidy clean run docker
+.PHONY: all build deploy install-deploy-timer build-embed build-ui test test-short test-chaos-disconnect test-proxy validate-release-manifest-publication validate-wails-desktop test-wails-desktop-contract test-wails-version build-wails docs-check docs-check-test ci-pin-check vet lint tidy clean run docker
 
 all: build test vet lint
 
@@ -138,6 +138,22 @@ validate-wails-desktop:
 test-wails-desktop-contract:
 	cd cmd/canopy-desktop && CGO_ENABLED=0 go test -tags server,production ./... -count=1
 
+# DF-HERMES-CANOPY-104: assert the desktop binary's stamped version identity.
+# Same host-independent compile cell as build-wails, then runs -version and
+# fails loud if the binary still reports the unstamped defaults ("dev",
+# empty commit). Runs offline in seconds; no Wails download, no native build.
+test-wails-version:
+	cd cmd/canopy-desktop && CGO_ENABLED=0 go build $(LDFLAGS) -tags server,production -o ../../bin/canopy-desktop-version-check .
+	@out=$$($(BIN_DIR)/canopy-desktop-version-check -version); \
+	echo "$$out"; \
+	if echo "$$out" | grep -q 'dev'; then \
+		echo "FAIL: version identity is still 'dev'"; exit 1; \
+	fi; \
+	if ! echo "$$out" | grep -Eq 'commit [0-9a-f]{6,}'; then \
+		echo "FAIL: no commit identity"; exit 1; \
+	fi; \
+	echo "OK: version identity stamped"
+
 # Native Wails build (FTR-06 Phase 5, mode B). Explicit and fail-loud: every
 # prerequisite is checked first and a missing one aborts with the install
 # action — never a silent fallback to the embed build. Requires the platform
@@ -162,11 +178,11 @@ build-wails: validate-wails-desktop
 			echo "  Debian/Ubuntu: sudo apt install libsoup-3.0-dev"; \
 			exit 1; }; \
 	fi
-	@cd cmd/canopy-desktop && CGO_ENABLED=0 go build -tags server,production -o ../../bin/canopy-desktop-server-check . \
+	@cd cmd/canopy-desktop && CGO_ENABLED=0 go build $(LDFLAGS) -tags server,production -o ../../bin/canopy-desktop-server-check . \
 		&& echo "OK: server-mode desktop binary compiled (host-independent cell)" \
 		|| { echo "FAIL: server-mode desktop build failed."; exit 1; }
 	@echo "NEXT: native window build needs the WebView SDKs above; on a provisioned host run:"
-	@echo "  cd cmd/canopy-desktop && go build -tags production -o ../../bin/canopy-desktop ."
+	@echo "  cd cmd/canopy-desktop && go build $(LDFLAGS) -tags production -o ../../bin/canopy-desktop ."
 	@echo "  (packaging to .dmg/.msi and code signing are NOT part of this target; see docs/DESKTOP-WAILS.md)"
 
 vet:
