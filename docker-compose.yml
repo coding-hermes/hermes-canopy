@@ -1,8 +1,8 @@
 # Canopy — Production deployment
 # Start: docker compose -f docker-compose.yml up -d
-# Multi-stage deploy/Dockerfile builds the frontend release artifact (frontend/dist)
-# alongside the canopyd API binary; canopyd is API-only in MVP — serve the PWA
-# separately (e.g. a static file server in front of the API host).
+# Multi-stage deploy/Dockerfile embeds the built SPA into the canopyd binary
+# (-tags embedui): one process serves both the UI on / and the API, so no
+# separate static file server is needed in front of the API host.
 
 services:
   postgres:
