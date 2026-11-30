@@ -430,6 +430,121 @@ func TestResolveBackendBinary(t *testing.T) {
 	}
 }
 
+// stubShellDir points the shell-directory seam at a fixture directory so the
+// sibling lookup is exercised against a temp dir instead of the directory
+// holding the real test binary. An empty dir name makes executablePath fail,
+// which skips the sibling arm — the pre-change resolution shape.
+func stubShellDir(t *testing.T, dir string) {
+	t.Helper()
+	prev := executablePath
+	executablePath = func() (string, error) {
+		if dir == "" {
+			return "", fmt.Errorf("no shell executable")
+		}
+		return filepath.Join(dir, "canopy-desktop"), nil
+	}
+	t.Cleanup(func() { executablePath = prev })
+}
+
+// writeSibling writes a canopyd sibling into dir with the given mode.
+func writeSibling(t *testing.T, dir string, mode os.FileMode) string {
+	t.Helper()
+	path := filepath.Join(dir, "canopyd")
+	if err := os.WriteFile(path, []byte("#!/bin/sh\nexit 0\n"), mode); err != nil {
+		t.Fatalf("write sibling fixture: %v", err)
+	}
+	return path
+}
+
+// TestResolveBackendBinarySiblingAndPATH pins the resolution order the
+// -canopyd help promises: next to this binary first, then PATH, and an error
+// naming BOTH places when both miss.
+func TestResolveBackendBinarySiblingAndPATH(t *testing.T) {
+	// A PATH with no canopyd, used for every miss arm so a PATH hit can
+	// never be credited to the host environment.
+	emptyPATH := t.TempDir()
+
+	t.Run("sibling next to shell wins over PATH", func(t *testing.T) {
+		shellDir := t.TempDir()
+		sibling := writeSibling(t, shellDir, 0o755)
+		stubShellDir(t, shellDir)
+		t.Setenv("PATH", emptyPATH) // PATH alone cannot satisfy the lookup
+
+		got, err := ResolveBackendBinary("")
+		if err != nil {
+			t.Fatalf("ResolveBackendBinary: %v", err)
+		}
+		if got != sibling {
+			t.Fatalf("resolved %q, want sibling %q", got, sibling)
+		}
+	})
+
+	t.Run("non-executable sibling falls back to PATH", func(t *testing.T) {
+		shellDir := t.TempDir()
+		_ = writeSibling(t, shellDir, 0o644) // exists but not executable
+		stubShellDir(t, shellDir)
+		pathDir := t.TempDir()
+		pathCanopyd := writeSibling(t, pathDir, 0o755)
+		t.Setenv("PATH", pathDir)
+
+		got, err := ResolveBackendBinary("")
+		if err != nil {
+			t.Fatalf("ResolveBackendBinary: %v", err)
+		}
+		if got != pathCanopyd {
+			t.Fatalf("resolved %q, want PATH hit %q", got, pathCanopyd)
+		}
+	})
+
+	t.Run("no sibling falls back to PATH", func(t *testing.T) {
+		shellDir := t.TempDir() // no canopyd inside
+		stubShellDir(t, shellDir)
+		pathDir := t.TempDir()
+		pathCanopyd := writeSibling(t, pathDir, 0o755)
+		t.Setenv("PATH", pathDir)
+
+		got, err := ResolveBackendBinary("")
+		if err != nil {
+			t.Fatalf("ResolveBackendBinary: %v", err)
+		}
+		if got != pathCanopyd {
+			t.Fatalf("resolved %q, want PATH hit %q", got, pathCanopyd)
+		}
+	})
+
+	t.Run("both misses name sibling dir and PATH", func(t *testing.T) {
+		shellDir := t.TempDir()
+		stubShellDir(t, shellDir)
+		t.Setenv("PATH", emptyPATH)
+
+		_, err := ResolveBackendBinary("")
+		if err == nil {
+			t.Fatal("canopyd resolved from nowhere; want refusal")
+		}
+		if !strings.Contains(err.Error(), shellDir) {
+			t.Fatalf("error %q does not name the checked sibling directory", err)
+		}
+		if !strings.Contains(err.Error(), "PATH") {
+			t.Fatalf("error %q does not name PATH", err)
+		}
+	})
+
+	t.Run("unknown shell executable skips sibling arm", func(t *testing.T) {
+		stubShellDir(t, "") // executablePath fails; sibling arm skipped
+		pathDir := t.TempDir()
+		pathCanopyd := writeSibling(t, pathDir, 0o755)
+		t.Setenv("PATH", pathDir)
+
+		got, err := ResolveBackendBinary("")
+		if err != nil {
+			t.Fatalf("ResolveBackendBinary: %v", err)
+		}
+		if got != pathCanopyd {
+			t.Fatalf("resolved %q, want PATH hit %q", got, pathCanopyd)
+		}
+	})
+}
+
 func TestPollBackendHealthReadyAndTimeout(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)

@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"sync"
@@ -220,12 +221,33 @@ func PollBackendHealth(ctx context.Context, addr string, timeout time.Duration) 
 	return fmt.Errorf("wailsbridge: backend %s not healthy within %s: %w", addr, timeout, lastErr)
 }
 
+// executablePath is the shell-directory seam: ResolveBackendBinary looks for
+// the canopyd sibling next to the running shell executable, and tests stub
+// this instead of writing fixtures next to the real test binary.
+var executablePath = os.Executable
+
 // ResolveBackendBinary is the binary-resolution seam for the shell: an
-// explicit path wins, else "canopyd" (canopyd.exe on Windows) is looked up
-// on PATH. An explicit path must exist, be a regular file, and be
-// executable; a bad path is refused here with a descriptive error instead
+// explicit path wins; otherwise — matching the -canopyd help text ("default:
+// next to this binary, then PATH") — the shell's own directory is checked
+// for a canopyd sibling (the documented bin/ layout: bin/canopy-desktop next
+// to bin/canopyd), and only then is "canopyd" (canopyd.exe on Windows) looked
+// up on PATH. A sibling must exist, be a regular file, and be executable
+// (POSIX); the same gate applies to an explicit path. A missing binary is
+// refused here with a descriptive error naming both checked places instead
 // of surfacing later as an opaque exec failure from cmd.Start.
 func ResolveBackendBinary(explicit string) (string, error) {
+	shellDir := ""
+	if exe, err := executablePath(); err == nil {
+		shellDir = filepath.Dir(exe)
+	}
+	return resolveBackendBinary(explicit, shellDir)
+}
+
+// resolveBackendBinary implements the resolution order with the shell
+// directory injected so tests can drive the sibling check without touching
+// the directory that holds the real test binary. shellDir == "" skips the
+// sibling arm entirely (the shell could not locate its own executable).
+func resolveBackendBinary(explicit, shellDir string) (string, error) {
 	name := strings.TrimSpace(explicit)
 	if name == "" {
 		if runtime.GOOS == "windows" {
@@ -240,8 +262,17 @@ func ResolveBackendBinary(explicit string) (string, error) {
 		}
 		return name, nil
 	}
+	if shellDir != "" {
+		sibling := filepath.Join(shellDir, name)
+		if err := validateExplicitBinary(sibling); err == nil {
+			return sibling, nil
+		}
+	}
 	path, err := exec.LookPath(name)
 	if err != nil {
+		if shellDir != "" {
+			return "", fmt.Errorf("wailsbridge: resolve %s: looked next to this binary (%s) and on PATH: %w (install canopyd on PATH or pass -canopyd)", name, shellDir, err)
+		}
 		return "", fmt.Errorf("wailsbridge: resolve %s: %w (install canopyd on PATH or pass -canopyd)", name, err)
 	}
 	return path, nil
