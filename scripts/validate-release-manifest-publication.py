@@ -50,10 +50,20 @@ def main() -> int:
 
     workflow_path = root / ".github/workflows/release.yml"
     updater_path = root / "internal/updater/updater.go"
+    verify_path = root / "internal/updater/verify.go"
+    packager_path = root / "internal/dist/packager.go"
     main_path = root / "cmd/canopyd/main.go"
     readme_path = root / "README.md"
     makefile_path = root / "Makefile"
-    for path in (workflow_path, updater_path, main_path, readme_path, makefile_path):
+    for path in (
+        workflow_path,
+        updater_path,
+        verify_path,
+        packager_path,
+        main_path,
+        readme_path,
+        makefile_path,
+    ):
         if not path.is_file():
             fail(f"required file does not exist: {path}")
 
@@ -74,6 +84,30 @@ def main() -> int:
     default_url = f"{default_match.group(1)}/%s/latest.json"
     if default_url != DEFAULT_URL:
         fail(f"updater default URL is {default_url!r}, want {DEFAULT_URL!r}")
+
+    # REL-SIG-01: an unsigned latest.json must be refused at BOTH ends of the
+    # publication contract — the release workflow refuses to publish one, and
+    # the release-pipeline (dist) verifier plus the client-side updater both
+    # reject an empty manifest signature.
+    require(
+        workflow,
+        "refusing to publish unsigned latest.json",
+        "release workflow unsigned-manifest refusal guard",
+    )
+    require(
+        packager := packager_path.read_text(encoding="utf-8"),
+        'errors.New("dist: manifest signature is required")',
+        "dist.VerifyManifest non-empty signature requirement",
+    )
+    require(
+        verify := verify_path.read_text(encoding="utf-8"),
+        'ErrUnsignedManifest = errors.New("updater: manifest_signature is required for a signed manifest")',
+        "updater client-side unsigned-manifest sentinel",
+    )
+    if "AllowUnsigned" not in verify:
+        fail("updater unsigned-manifest leniency must be an explicit AllowUnsigned option")
+    if "return VerifyManifestSignatureWithOptions(publicKey, manifest, ManifestVerifyOptions{})" not in verify:
+        fail("VerifyManifestSignature must default to zero options (strict) and delegate to VerifyManifestSignatureWithOptions")
 
     require(updater, "url := u.ManifestURL", "updater override assignment")
     require(updater, 'if url == "" {', "updater empty-override branch")

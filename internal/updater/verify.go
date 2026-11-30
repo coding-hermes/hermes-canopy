@@ -32,12 +32,40 @@ func VerifySHA256Signature(publicKey ed25519.PublicKey, sha256Hex string, signat
 	return err == nil && VerifySignature(publicKey, digest, signature)
 }
 
-// VerifyManifestSignature verifies the optional signature over the SHA-256 of
-// the canonical JSON manifest with manifest_signature omitted. Empty
-// signatures are allowed so local/test manifests can be used for checking;
-// when present, a public key and a valid signature are mandatory.
+// ErrUnsignedManifest is returned when a manifest with an empty
+// manifest_signature is verified without an explicit AllowUnsigned opt-in.
+// Published stable manifests are always signed, so an unsigned fetched
+// manifest is a contract violation, not an "up to date" answer (REL-SIG-01).
+var ErrUnsignedManifest = errors.New("updater: manifest_signature is required for a signed manifest")
+
+// ManifestVerifyOptions controls leniency in manifest signature verification.
+type ManifestVerifyOptions struct {
+	// AllowUnsigned preserves the historical behavior of accepting a manifest
+	// with an empty manifest_signature (local/test manifests). It is an
+	// explicit opt-in: the default is strict and rejects unsigned manifests
+	// with ErrUnsignedManifest. When a signature IS present it is fully
+	// verified regardless of this flag.
+	AllowUnsigned bool
+}
+
+// VerifyManifestSignature verifies the signature over the SHA-256 of the
+// canonical JSON manifest with manifest_signature omitted. An empty signature
+// is rejected with ErrUnsignedManifest; callers that deliberately verify
+// unsigned local/test manifests must opt in through
+// VerifyManifestSignatureWithOptions with ManifestVerifyOptions{AllowUnsigned:
+// true}. When a signature is present, a public key and a valid signature are
+// mandatory.
 func VerifyManifestSignature(publicKey ed25519.PublicKey, manifest ReleaseManifest) error {
+	return VerifyManifestSignatureWithOptions(publicKey, manifest, ManifestVerifyOptions{})
+}
+
+// VerifyManifestSignatureWithOptions is VerifyManifestSignature with an
+// explicit leniency option (see ManifestVerifyOptions).
+func VerifyManifestSignatureWithOptions(publicKey ed25519.PublicKey, manifest ReleaseManifest, opts ManifestVerifyOptions) error {
 	if len(manifest.ManifestSignature) == 0 {
+		if !opts.AllowUnsigned {
+			return ErrUnsignedManifest
+		}
 		return nil
 	}
 	if len(publicKey) != ed25519.PublicKeySize {
