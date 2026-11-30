@@ -1,0 +1,78 @@
+{
+  "tick_id": "hermes-canopy-foreman-2026-11-30-03-09-37",
+  "project": "hermes-canopy",
+  "mode": "wave (5 independent ready rows; WAVE_BUDGET=12)",
+  "wave_budget": 12,
+  "base_sha": "7cb46405935080955aee63826a672830c128cb7f",
+  "cos_review": "CHANGES (4 mechanical corrections) from a fresh hermes -z reviewer (skills coding-hermes-cos,coding-hermes-writing): (1) DF-103 acceptance gate failed 'names no runnable command' -> GATE ARM appended to the row, re-audit 19/19; (2) DF-102/DF-104 docs overlap -> 104 scoped Makefile-only and 102's documented block carries the ldflags; (3) REL-SIG-01 AC4 rescoped to the offline validate-release-manifest-publication contract (live workflow run = follow-up row); (4) QA-063 AC3 (bunker battery) moved to a separate QA-lane row; worker does AC1+AC2 locally. Corrections applied before dispatch.",
+  "workers": [
+    {
+      "task_id": "DF-HERMES-CANOPY-102",
+      "priority": "P1",
+      "worktree": "/home/kara/worktrees/hermes-canopy-DF-HERMES-CANOPY-102",
+      "branch": "wt/DF-HERMES-CANOPY-102",
+      "files": ["docs/DESKTOP-WAILS.md", "cmd/canopy-desktop/preflight.go", "cmd/canopy-desktop/main.go", "scripts/repro-df102-desktop-spa.sh"],
+      "model": "glm-5.3-flash",
+      "provider": "opencode-go-2",
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-102.txt"
+    },
+    {
+      "task_id": "DF-HERMES-CANOPY-103",
+      "priority": "P2",
+      "worktree": "/home/kara/worktrees/hermes-canopy-DF-HERMES-CANOPY-103",
+      "branch": "wt/DF-HERMES-CANOPY-103",
+      "files": ["internal/wailsbridge/backend.go", "internal/wailsbridge/wailsbridge_test.go"],
+      "model": "glm-5.3-flash",
+      "provider": "opencode-go-2",
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-103.txt"
+    },
+    {
+      "task_id": "REL-SIG-01",
+      "priority": "P2",
+      "worktree": "/home/kara/worktrees/hermes-canopy-REL-SIG-01",
+      "branch": "wt/REL-SIG-01",
+      "files": ["internal/updater/verify.go", "internal/updater/updater.go", "internal/updater/updater_test.go", "internal/dist/packager_test.go", "scripts/validate-release-manifest-publication.py"],
+      "model": "glm-5.3-flash",
+      "provider": "opencode-go-2",
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-REL-SIG-01.txt"
+    },
+    {
+      "task_id": "QA-HERMES-CANOPY-063",
+      "priority": "P2",
+      "worktree": "/home/kara/worktrees/hermes-canopy-QA-HERMES-CANOPY-063",
+      "branch": "wt/QA-HERMES-CANOPY-063",
+      "files": ["deploy/Dockerfile", "docker-compose.yml", ".dockerignore"],
+      "model": "glm-5.3-flash",
+      "provider": "opencode-go-2",
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-QA-HERMES-CANOPY-063.txt"
+    },
+    {
+      "task_id": "DF-HERMES-CANOPY-104",
+      "priority": "P3",
+      "worktree": "/home/kara/worktrees/hermes-canopy-DF-HERMES-CANOPY-104",
+      "branch": "wt/DF-HERMES-CANOPY-104",
+      "files": ["Makefile"],
+      "model": "glm-5.3-flash",
+      "provider": "opencode-go-2",
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-104.txt"
+    }
+  ],
+  "excluded": {
+    "QA-HERMES-CANOPY-45": "dedi-2 host cannot start containers — bunker-ops/ops lane",
+    "QA-HERMES-CANOPY-50": "bunker destroy hang on dedi-2/bunker-las-02 — bunker CLI + remote host, ops lane",
+    "QA-HERMES-CANOPY-57": "bunkerd journal + controller lock — qa/ops lane (sudo/journal perms)",
+    "QA-HERMES-CANOPY-52": "bunker-qa.sh lint-cell lock collision — qa lane harness file (~/.hermes/scripts)",
+    "QA-HERMES-CANOPY-53": "bunker-qa.sh docker-deploy skip on live host — qa lane harness file",
+    "QA-HERMES-CANOPY-062": "bunker-qa.sh node bootstrap — qa lane harness file",
+    "QA-HERMES-CANOPY-DOCS-1": "docs battery collect pass — qa lane",
+    "QA-HERMES-CANOPY-README-3": "readme battery collect pass — qa lane",
+    "QA-HERMES-CANOPY-43-R2": "needs a fresh JIT agent + full-suite ulimit battery — qa lane",
+    "TRACE-001": "parked by PM for an owner evidence-artifact close decision",
+    "CAN-HON-01": "P0 owner decision (demo-vs-back)",
+    "RELEASE-READINESS-2026-10-27": "owner-gated release authorization",
+    "CAN-OPS-006": "sudo auditctl consent-gated",
+    "DF-HERMES-CANOPY-25": "deferred: needs a maintenance window (ops)"
+  },
+  "merge_plan": "serial in dispatch order; per-merge go build+vet+touched-package tests; final full go test + guard on the merged tree before push",
+  "started_at": "2026-11-30T03:15:00Z"
+}

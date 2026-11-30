@@ -4630,3 +4630,60 @@ tasks:
     with verified assets; FAILIF: any arm still FAIL'
   status: pending
   created_at: '2026-11-29T18:25:43.301425+00:00'
+- id: DF-HERMES-CANOPY-102
+  title: 'P1 desktop (Mode B): documented provisioning builds an SPA-serving canopyd;
+    shell preflights GET / instead of opening a 404 window'
+  criteria:
+  - 'PASS if docs/DESKTOP-WAILS.md provisioning adds the embedui SPA build (make build-ui
+    or explicit staging + -tags embedui) and says the shell only wraps an SPA-serving
+    canopyd; the desktop shell preflights the supervised child GET / and on non-200/non-text-html
+    exits with an actionable message naming -tags embedui; a committed repro proves
+    API-only child -> 404 and embedui child -> 200 text/html against the same shell
+    binary. FAILIF: the shell still opens a window on a 404 or no repro evidence exists.'
+  status: in_progress
+  created_at: '2026-11-30T03:23:33.417346+00:00'
+- id: DF-HERMES-CANOPY-103
+  title: 'P2 desktop: -canopyd defaults to sibling lookup as its help promises (PATH-only
+    today)'
+  criteria:
+  - 'PASS if ResolveBackendBinary checks the executing shell''s own directory for
+    canopyd before falling back to PATH, a unit test covers the sibling hit and the
+    PATH-miss error text, go test ./internal/wailsbridge -count=1 exits 0, and a repro
+    shows resolution succeeds with canopyd present next to the shell and absent from
+    PATH. FAILIF: PATH-only resolution remains or no test/repro exists.'
+  status: in_progress
+  created_at: '2026-11-30T03:23:34.647098+00:00'
+- id: REL-SIG-01
+  title: VerifyManifestSignature must reject an empty manifest_signature; leniency
+    is an explicit AllowUnsigned option
+  criteria:
+  - 'PASS if VerifyManifestSignature returns ErrUnsignedManifest for an empty signature
+    and an explicit ManifestVerifyOptions{AllowUnsigned:true} preserves local/test
+    leniency, a test red-proves the rejection against pre-change code, go test ./internal/updater
+    ./internal/dist -count=1 exits 0, and scripts/validate-release-manifest-publication.py
+    fails when the unsigned-publication guard disappears. FAILIF: an empty signature
+    still verifies or the tests are absent.'
+  status: in_progress
+  created_at: '2026-11-30T03:23:40.941124+00:00'
+- id: QA-HERMES-CANOPY-063
+  title: Production image must build canopyd with -tags embedui so the compose stack
+    serves the SPA at /
+  criteria:
+  - 'PASS if deploy/Dockerfile builds canopyd with -tags embedui and stages frontend/dist
+    at internal/webui/dist, the built image answers GET / with 200 text/html while
+    /health and /api/v1/* still answer and are not shadowed by the SPA fallback, and
+    the build plus curl numbers are quoted. FAILIF: the image is API-only (GET / 404)
+    or the measurement is absent.'
+  status: in_progress
+  created_at: '2026-11-30T03:23:44.071338+00:00'
+- id: DF-HERMES-CANOPY-104
+  title: 'Desktop build must ship version identity: build-wails/documented build inject
+    version/commit/buildTime ldflags'
+  criteria:
+  - 'PASS if make build-wails and the documented native build pass the same version/commit/buildTime
+    ldflags cmd/canopyd uses, a make target asserts canopy-desktop -version is not
+    ''dev'' and carries a real commit, and before/after -version output is recorded.
+    FAILIF: the documented build still prints ''canopy-desktop dev (commit , built
+    )'' or no assertion target exists.'
+  status: in_progress
+  created_at: '2026-11-30T03:23:45.461391+00:00'
