@@ -14,7 +14,11 @@
       "files": ["docs/DESKTOP-WAILS.md", "cmd/canopy-desktop/preflight.go", "cmd/canopy-desktop/main.go", "scripts/repro-df102-desktop-spa.sh"],
       "model": "glm-5.3-flash",
       "provider": "opencode-go-2",
-      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-102.txt"
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-102.txt",
+      "commit": "ceec3165",
+      "merge_commit": "99a617c6587a4a082f2d4892c37aeff8ea0d0926",
+      "merge": "merged",
+      "judge": {"run_id": "f9ea9236", "verdict": "PASS", "verdict_file": ".gitreins/history/2026-11-30/f9ea9236/verdict.json"}
     },
     {
       "task_id": "DF-HERMES-CANOPY-103",
@@ -24,7 +28,11 @@
       "files": ["internal/wailsbridge/backend.go", "internal/wailsbridge/wailsbridge_test.go"],
       "model": "glm-5.3-flash",
       "provider": "opencode-go-2",
-      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-103.txt"
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-103.txt",
+      "commit": "fb8e2600",
+      "merge_commit": "807e225fc05490982f6362928c5e9c100059b40e",
+      "merge": "merged",
+      "judge": {"run_id": "fcab7e33", "verdict": "PASS", "verdict_file": ".gitreins/history/2026-11-30/fcab7e33/verdict.json"}
     },
     {
       "task_id": "REL-SIG-01",
@@ -34,7 +42,11 @@
       "files": ["internal/updater/verify.go", "internal/updater/updater.go", "internal/updater/updater_test.go", "internal/dist/packager_test.go", "scripts/validate-release-manifest-publication.py"],
       "model": "glm-5.3-flash",
       "provider": "opencode-go-2",
-      "brief_file": "/home/kara/.hermes/cache/scratch/brief-REL-SIG-01.txt"
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-REL-SIG-01.txt",
+      "commit": "3b57d333",
+      "merge_commit": "fe82d7eb6dabfa453abeb9c363ca2838aed07d40",
+      "merge": "merged",
+      "judge": {"run_id": "7dd55db1", "verdict": "PASS", "verdict_file": ".gitreins/history/2026-11-30/7dd55db1/verdict.json"}
     },
     {
       "task_id": "QA-HERMES-CANOPY-063",
@@ -44,7 +56,11 @@
       "files": ["deploy/Dockerfile", "docker-compose.yml", ".dockerignore"],
       "model": "glm-5.3-flash",
       "provider": "opencode-go-2",
-      "brief_file": "/home/kara/.hermes/cache/scratch/brief-QA-HERMES-CANOPY-063.txt"
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-QA-HERMES-CANOPY-063.txt",
+      "commit": "e520d450",
+      "merge_commit": "b316c36b4ee0408086f322391686dc116ec0a4dd",
+      "merge": "merged",
+      "judge": {"run_id": "b809f8c6", "verdict": "PASS", "verdict_file": ".gitreins/history/2026-11-30/b809f8c6/verdict.json"}
     },
     {
       "task_id": "DF-HERMES-CANOPY-104",
@@ -54,7 +70,11 @@
       "files": ["Makefile"],
       "model": "glm-5.3-flash",
       "provider": "opencode-go-2",
-      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-104.txt"
+      "brief_file": "/home/kara/.hermes/cache/scratch/brief-DF-HERMES-CANOPY-104.txt",
+      "commit": "6ed38790",
+      "merge_commit": "5888eb2080e8690195bfd4998a46dfc7db97a8b1",
+      "merge": "merged",
+      "judge": {"run_id": "6ea65c31", "verdict": "PASS", "verdict_file": ".gitreins/history/2026-11-30/6ea65c31/verdict.json"}
     }
   ],
   "excluded": {
@@ -74,5 +94,17 @@
     "DF-HERMES-CANOPY-25": "deferred: needs a maintenance window (ops)"
   },
   "merge_plan": "serial in dispatch order; per-merge go build+vet+touched-package tests; final full go test + guard on the merged tree before push",
-  "started_at": "2026-11-30T03:15:00Z"
+  "started_at": "2026-11-30T03:15:00Z",
+  "recovery": {
+    "tick_id": "hermes-canopy-foreman-2026-11-30-06-35-42",
+    "classification": "ALREADY-LANDED (wave recovery block sha=/judge=unknown were the dead tick's last write, not live state)",
+    "evidence": {
+      "merges": "all 5 branch tips are ancestors of master with ahead=0; per-branch merge commits 99a617c6/807e225f/fe82d7eb/b316c36b/5888eb20 (git merge-base --is-ancestor verified 2026-11-30)",
+      "board": "events.jsonl 20261466-20261470 task_completed for all 5 rows; tasks.jsonl rows status=complete with detail.evidence run ids",
+      "judges": "verdict.json passed=true for all 5 evidence run ids under .gitreins/history/2026-11-30/",
+      "cleanup": "5 prunable worktrees git-worktree-pruned; 5 merged branches deleted; non-wave worktrees preserved"
+    },
+    "residual_rows": ["QA-HERMES-CANOPY-063-R2", "REL-SIG-01-FU1"]
+  },
+  "finished_at": "2026-11-30T06:50:00Z"
 }
