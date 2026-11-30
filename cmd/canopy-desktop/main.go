@@ -115,6 +115,18 @@ func main() {
 	}
 	defer func() { _ = backend.Stop() }()
 
+	// Pre-flight the SPA before opening the window. The child answers /health
+	// whether or not it carries the embedded UI, so health alone cannot catch
+	// an API-only canopyd (built without -tags embedui) — the window would
+	// open straight onto the API's 404 at /. The preflight requires 200 +
+	// text/html on GET / and stops the shell with an actionable message
+	// naming the fix instead (DF-HERMES-CANOPY-102).
+	if err := PreflightSPA(ctx, backend.Addr()); err != nil {
+		fmt.Fprintf(os.Stderr, "canopy-desktop: %v\n", err)
+		_ = backend.Stop()
+		os.Exit(3)
+	}
+
 	app := application.New(application.Options{
 		Name:        "Hermes Canopy",
 		Description: "Graph-native collaboration surface for human-agent work",

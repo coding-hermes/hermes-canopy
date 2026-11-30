@@ -113,14 +113,72 @@ bytes (SHA-256 digest + Ed25519 signature over the digest — exactly what
   app layout (the helper binary expects an installed app bundle), so it is
   verified upstream-on-host, not in this repo's CI.
 
+## Mode B provisioning: build the SPA-serving canopyd AND the shell
+
+The desktop shell does not embed or serve the web UI itself. It is a thin
+wrapper: it supervises an ordinary `canopyd serve` child and opens a native
+window on that child's URL. The window therefore shows an SPA **only if the
+supervised canopyd was built with the SPA compiled in** — i.e. with
+`-tags embedui` (internal/webui/spa_embed.go). A canopyd built by a plain
+`make build` / `go build` is API-only: it answers `/health` fine (which is
+why the shell's backend health poll passes) but GET `/` returns the API's
+404 (text/plain), and the desktop window would open directly onto that 404.
+Both parts must be built and installed together:
+
+```bash
+# 1. the SPA-serving backend the shell will supervise (this is `make build-ui`):
+make build-ui
+#    — or, explicitly (staging the Vite output where spa_embed.go's
+#    //go:embed expects it, with the Makefile's identity ldflags):
+#    rm -rf internal/webui/dist && mkdir -p bin && \
+#    cp -R frontend/dist internal/webui/dist && \
+#    go build -ldflags="-X main.version=$(git describe --tags --always --dirty 2>/dev/null || echo dev) \
+#      -X main.commit=$(git rev-parse --short=8 HEAD 2>/dev/null || echo unknown) \
+#      -X main.buildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+#      -tags embedui -o bin/canopyd ./cmd/canopyd && rm -rf internal/webui/dist
+#
+# 2. the native shell (same -ldflags identity flags as canopyd, so the
+#    Wails updater's CurrentVersion is truthful):
+cd cmd/canopy-desktop && go build \
+  -ldflags="-X main.version=$(git describe --tags --always --dirty 2>/dev/null || echo dev) \
+    -X main.commit=$(git rev-parse --short=8 HEAD 2>/dev/null || echo unknown) \
+    -X main.buildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  -tags production -o ../../bin/canopy-desktop .
+```
+
+The `-ldflags` identity injection (the Makefile's `$(LDFLAGS)`: version,
+commit, build time) is not cosmetic: `canopyd -version`, `GET /version`,
+`GET /health`, and — for the shell — the Wails updater's `CurrentVersion`
+all read these values, so an unstamped build lies about its identity and
+can never match a release feed entry. Carry `$(LDFLAGS)` in every
+documented canopyd/desktop build.
+
+As a guard against the API-only trap above, the shell now preflights the
+child before opening the window (`cmd/canopy-desktop/preflight.go`):
+`PreflightSPA` GETs `http://<backend>/` with a 5-second timeout and
+requires HTTP 200 AND a Content-Type beginning with `text/html`. Anything
+else (404 text/plain from an API-only canopyd, a JSON endpoint, an
+unreachable backend) stops the launch with an actionable message naming
+the `-tags embedui` build instead of opening a window on a 404.
+
 ## Provisioning a host for the native build (Debian/Ubuntu)
 
 ```bash
 sudo apt install libgtk-4-dev libwebkitgtk-6.0-dev libsoup-3.0-dev
 CGO_ENABLED=0 go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0-beta.34
 make build-wails                     # now passes its prerequisite checks
-cd cmd/canopy-desktop
-go build -tags production -o ../../bin/canopy-desktop .
+```
+
+Then follow the "Mode B provisioning" block above to build both
+`bin/canopyd` (SPA-serving) and `bin/canopy-desktop`. The native shell
+build command inside that block is exactly:
+
+```bash
+cd cmd/canopy-desktop && go build \
+  -ldflags="-X main.version=$(git describe --tags --always --dirty 2>/dev/null || echo dev) \
+    -X main.commit=$(git rev-parse --short=8 HEAD 2>/dev/null || echo unknown) \
+    -X main.buildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  -tags production -o ../../bin/canopy-desktop .
 ```
 
 macOS: Xcode + `xcode-select --install`; Windows: WebView2 runtime (preinstalled
