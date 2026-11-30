@@ -120,6 +120,12 @@ type Updater struct {
 	// BinaryPath overrides the executable path used for swapping.
 	BinaryPath string
 
+	// manifestVerifier lets tests inject a lenient verifier. Production code
+	// leaves it nil, which keeps the strict VerifyManifestSignature: a fetched
+	// manifest with an empty manifest_signature fails Check with
+	// ErrUnsignedManifest (REL-SIG-01).
+	manifestVerifier func(ed25519.PublicKey, ReleaseManifest) error
+
 	checkMu sync.Mutex
 }
 
@@ -163,7 +169,14 @@ func (u *Updater) CheckForUpdate(ctx context.Context) (*ReleaseArtifact, bool, e
 	if manifest.Channel != "" && manifest.Channel != channel {
 		return nil, false, fmt.Errorf("updater: manifest channel %q does not match requested channel %q", manifest.Channel, channel)
 	}
-	if err := VerifyManifestSignature(u.PublicKey, manifest); err != nil {
+	// Strict by default: VerifyManifestSignature rejects an empty
+	// manifest_signature with ErrUnsignedManifest (REL-SIG-01). Tests may
+	// inject a verifier through manifestVerifier; production never does.
+	verifyManifest := VerifyManifestSignature
+	if u.manifestVerifier != nil {
+		verifyManifest = u.manifestVerifier
+	}
+	if err := verifyManifest(u.PublicKey, manifest); err != nil {
 		return nil, false, err
 	}
 

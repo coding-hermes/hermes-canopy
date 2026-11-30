@@ -8,6 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -44,10 +45,13 @@ func TestDefaultManifestURL(t *testing.T) {
 			Request:    req,
 		}, nil
 	})}
+	// Unsigned fixture: opt into the historical leniency via the verifier
+	// seam (REL-SIG-01: the production default is strict).
 	u := &Updater{
-		CurrentVersion: "0.1.0",
-		Channel:        ChannelBeta,
-		HTTPClient:     client,
+		CurrentVersion:   "0.1.0",
+		Channel:          ChannelBeta,
+		HTTPClient:       client,
+		manifestVerifier: lenientManifestVerifier,
 	}
 	artifact, available, err := u.CheckForUpdate(context.Background())
 	if err != nil {
@@ -83,7 +87,7 @@ func TestCheckForUpdateSelectsNewerArtifactForPlatform(t *testing.T) {
 	}))
 	defer server.Close()
 
-	u := &Updater{CurrentVersion: "v0.1.0", Channel: ChannelStable, ManifestURL: server.URL}
+	u := &Updater{CurrentVersion: "v0.1.0", Channel: ChannelStable, ManifestURL: server.URL, manifestVerifier: lenientManifestVerifier}
 	artifact, available, err := u.CheckForUpdate(context.Background())
 	if err != nil {
 		t.Fatalf("CheckForUpdate: %v", err)
@@ -104,7 +108,7 @@ func TestCheckForUpdateTreatsOlderAndEqualVersionsAsCurrent(t *testing.T) {
 			}}}
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _ = json.NewEncoder(w).Encode(manifest) }))
 			defer server.Close()
-			u := &Updater{CurrentVersion: "0.1.0", Channel: ChannelStable, ManifestURL: server.URL}
+			u := &Updater{CurrentVersion: "0.1.0", Channel: ChannelStable, ManifestURL: server.URL, manifestVerifier: lenientManifestVerifier}
 			artifact, available, err := u.CheckForUpdate(context.Background())
 			if err != nil {
 				t.Fatalf("CheckForUpdate: %v", err)
@@ -316,12 +320,118 @@ func TestResolvePublicKey(t *testing.T) {
 	}
 }
 
+// TestVerifyManifestSignatureRejectsEmpty pins REL-SIG-01: a manifest without
+// manifest_signature is rejected by default. Leniency for unsigned local/test
+// manifests is only reachable through an explicit
+// ManifestVerifyOptions{AllowUnsigned: true} opt-in, which must still fully
+// verify any manifest that DOES carry a signature.
+func TestVerifyManifestSignatureRejectsEmpty(t *testing.T) {
+	publicKey, _, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifest := ReleaseManifest{
+		Channel: ChannelStable,
+		Artifacts: []ReleaseArtifact{
+			{Version: "0.2.0", Platform: TargetPlatform{OS: runtime.GOOS, Arch: runtime.GOARCH, Mode: "embed"}, Channel: ChannelStable, URL: "https://example.invalid/canopyd"},
+		},
+	}
+	if err := VerifyManifestSignature(publicKey, manifest); !errors.Is(err, ErrUnsignedManifest) {
+		t.Fatalf("strict verify of an unsigned manifest: err = %v, want ErrUnsignedManifest", err)
+	}
+	// Explicit opt-in: the unsigned manifest is accepted.
+	if err := VerifyManifestSignatureWithOptions(publicKey, manifest, ManifestVerifyOptions{AllowUnsigned: true}); err != nil {
+		t.Fatalf("AllowUnsigned verify of an unsigned manifest: %v", err)
+	}
+}
+
+// TestVerifyManifestSignatureWithOptionsSignedBehavior proves the option does
+// not weaken verification of a PRESENT signature: a tampered manifest fails
+// under both strict and AllowUnsigned options, and a correctly signed one
+// passes under both.
+func TestVerifyManifestSignatureWithOptionsSignedBehavior(t *testing.T) {
+	publicKey, privateKey, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifest := ReleaseManifest{
+		Channel: ChannelStable,
+		Artifacts: []ReleaseArtifact{
+			{Version: "0.2.0", Platform: TargetPlatform{OS: runtime.GOOS, Arch: runtime.GOARCH, Mode: "embed"}, Channel: ChannelStable, URL: "https://example.invalid/canopyd"},
+		},
+	}
+	// Canonicalization must mirror verify.go: marshal with manifest_signature
+	// omitted, sign the SHA-256 digest.
+	unsigned := manifest
+	canonical, err := json.Marshal(unsigned)
+	if err != nil {
+		t.Fatal(err)
+	}
+	digest := sha256.Sum256(canonical)
+	manifest.ManifestSignature = ed25519.Sign(privateKey, digest[:])
+
+	for _, name := range []string{"strict", "allow_unsigned"} {
+		var opts ManifestVerifyOptions
+		if name == "allow_unsigned" {
+			opts.AllowUnsigned = true
+		}
+		if err := VerifyManifestSignatureWithOptions(publicKey, manifest, opts); err != nil {
+			t.Fatalf("valid signature under %s options: %v", name, err)
+		}
+	}
+
+	// Tamper: the signature no longer covers the manifest content.
+	manifest.Artifacts[0].Version = "9.9.9"
+	for _, name := range []string{"strict", "allow_unsigned"} {
+		var opts ManifestVerifyOptions
+		if name == "allow_unsigned" {
+			opts.AllowUnsigned = true
+		}
+		if err := VerifyManifestSignatureWithOptions(publicKey, manifest, opts); !errors.Is(err, ErrInvalidSignature) {
+			t.Fatalf("tampered manifest under %s options: err = %v, want ErrInvalidSignature", name, err)
+		}
+	}
+}
+
+// lenientManifestVerifier is the test-only verifier seam for CheckForUpdate:
+// it reproduces the historical behavior for unsigned local/test fixtures via
+// the explicit AllowUnsigned opt-in, so the production default (strict,
+// ErrUnsignedManifest on an empty signature) stays untouched at the call site.
+func lenientManifestVerifier(publicKey ed25519.PublicKey, manifest ReleaseManifest) error {
+	return VerifyManifestSignatureWithOptions(publicKey, manifest, ManifestVerifyOptions{AllowUnsigned: true})
+}
+
+// TestCheckForUpdateRejectsUnsignedManifest proves the check path is strict
+// by default: a fetched manifest with no manifest_signature fails with
+// ErrUnsignedManifest even when a public key is configured.
+func TestCheckForUpdateRejectsUnsignedManifest(t *testing.T) {
+	publicKey, _, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifest := ReleaseManifest{
+		Channel: ChannelStable,
+		Artifacts: []ReleaseArtifact{
+			{Version: "0.2.0", Platform: TargetPlatform{OS: runtime.GOOS, Arch: runtime.GOARCH, Mode: "embed"}, Channel: ChannelStable, URL: "https://example.invalid/canopyd"},
+		},
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(manifest)
+	}))
+	defer server.Close()
+
+	u := &Updater{CurrentVersion: "v0.1.0", Channel: ChannelStable, ManifestURL: server.URL, PublicKey: publicKey}
+	if _, _, err := u.CheckForUpdate(context.Background()); !errors.Is(err, ErrUnsignedManifest) {
+		t.Fatalf("CheckForUpdate on an unsigned manifest: err = %v, want ErrUnsignedManifest", err)
+	}
+}
+
 // TestUpdaterInitializesWithEmbeddedKeyAndManifestURL proves AC6: an Updater
 // built with the embedded key and an explicit manifest URL initializes and
 // completes a check against a served manifest. The manifest carries no
-// manifest_signature, which VerifyManifestSignature allows for local/test
-// manifests, so this exercises initialization and plumbing without needing the
-// placeholder key's private half (which is deliberately not in the repo).
+// manifest_signature, so the test opts into the historical unsigned-manifest
+// leniency through the explicit AllowUnsigned seam (REL-SIG-01: strict is the
+// default and the embedded placeholder key has no private half in the repo).
 func TestUpdaterInitializesWithEmbeddedKeyAndManifestURL(t *testing.T) {
 	manifest := ReleaseManifest{
 		Channel: ChannelStable,
@@ -341,10 +451,11 @@ func TestUpdaterInitializesWithEmbeddedKeyAndManifestURL(t *testing.T) {
 		t.Fatalf("DefaultPublicKey: %v", err)
 	}
 	u := &Updater{
-		CurrentVersion: "v0.1.0",
-		Channel:        ChannelStable,
-		ManifestURL:    server.URL,
-		PublicKey:      publicKey,
+		CurrentVersion:   "v0.1.0",
+		Channel:          ChannelStable,
+		ManifestURL:      server.URL,
+		PublicKey:        publicKey,
+		manifestVerifier: lenientManifestVerifier,
 	}
 	artifact, available, err := u.CheckForUpdate(context.Background())
 	if err != nil {

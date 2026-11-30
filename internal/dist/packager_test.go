@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -79,6 +80,27 @@ func TestGenerateManifestIsStableAndSorted(t *testing.T) {
 	}
 	if err := VerifyArtifact(publicKey, linux, []byte("linux")); err != nil {
 		t.Fatalf("VerifyArtifact: %v", err)
+	}
+}
+
+// TestVerifyManifestRejectsUnsignedManifest pins the publication contract
+// (REL-SIG-01): dist.VerifyManifest is the release-pipeline verifier and must
+// refuse a manifest that was never signed — CI cannot publish an unsigned
+// latest.json.
+func TestVerifyManifestRejectsUnsignedManifest(t *testing.T) {
+	publicKey, privateKey := testKey(t)
+	artifact := signedArtifact(t, privateKey, "canopyd_linux_amd64", "linux", "amd64", []byte("binary"))
+	manifest, err := GenerateManifest(testMetadata(), []updater.ReleaseArtifact{artifact})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Deliberately no SignManifest call: the manifest_signature is empty.
+	err = VerifyManifest(publicKey, manifest)
+	if err == nil {
+		t.Fatal("VerifyManifest accepted an unsigned manifest")
+	}
+	if !strings.Contains(err.Error(), "manifest signature is required") {
+		t.Fatalf("error = %v, want the manifest-signature-required refusal", err)
 	}
 }
 
